@@ -1,0 +1,13 @@
+{
+  "recordedAt": "2026-12-11T11:46:08.017Z",
+  "chainId": 84532,
+  "label": "sepolia-wallet-publisher-gas",
+  "transactionHash": "0xf19d32e592d2c2eba3b5c83bb3c79d1c2a6b0bf29ad70699fbab075b7f846981",
+  "blockNumber": 70338492,
+  "blockHash": "0x775d08d8217c6c5cc1fa36b4efaefe224e7693cfe53cf9f14cb39c9fe715d16c",
+  "contractAddress": null,
+  "from": "0xbf6301D7bca9F23A63A2d1Ed513d5120Dbb2288E",
+  "to": "0xc0776f316474467bab519DB09795C3B6F414a2D9",
+  "gasUsed": "21000",
+  "logs": []
+}

@@ -1,0 +1,23 @@
+{
+  "recordedAt": "2026-12-11T09:27:01.510Z",
+  "chainId": 84532,
+  "label": "publisher-authorization",
+  "transactionHash": "0xe95e7fb32dfd0ebbb2b8d7e96f2baaead9d45420eb0ff4ba612a2c950fc9f644",
+  "blockNumber": 70296759,
+  "blockHash": "0xd34f031f34ef30547ace92e2751d1e956500c0580582cc966406a8b87ca40e27",
+  "contractAddress": null,
+  "from": "0xbf6301D7bca9F23A63A2d1Ed513d5120Dbb2288E",
+  "to": "0x2790567bCdA65648b89177581A9F95730Ca247dF",
+  "gasUsed": "47846",
+  "logs": [
+    {
+      "address": "0x2790567bCdA65648b89177581A9F95730Ca247dF",
+      "topics": [
+        "0xdfd87d205b27ab761c75f0d3d9fcc6f0a6c8aefb93971bf081775600091fc998",
+        "0x000000000000000000000000bf6301d7bca9f23a63a2d1ed513d5120dbb2288e"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "index": 2
+    }
+  ]
+}

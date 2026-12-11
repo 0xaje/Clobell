@@ -20,6 +20,13 @@
     "test:sdk": "npm run test -w @clobell/sdk",
     "test:contracts": "npm run test -w @clobell/contracts",
     "typecheck": "npm run typecheck -w @clobell/sdk && npm run typecheck -w @clobell/web",
-    "probe": "npm run probe -w @clobell/sdk"
+    "probe": "npm run probe -w @clobell/sdk",
+    "test:policy": "npm run test:policy -w @clobell/contracts",
+    "test:reference": "npm run test -w @clobell/reference",
+    "dev:reference": "npm run dev -w @clobell/reference"
+  },
+  "overrides": {
+    "ws": "8.23.2",
+    "tmp": "0.2.7"
   }
 }

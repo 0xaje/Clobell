@@ -1,0 +1,5 @@
+# Borrowing calculation
+
+Reference value uses the configured Chainlink NVDAc NAV, divided by the Chainlink USDC/USD rate and rounded down to USDC base units. The conventional additional limit applies a 50% LTV and subtracts current debt. The new cap is the greatest candidate that passes among the two tested amounts. It is not a search for a mathematical maximum.
+
+The illustrative policy drops NAV by 50%, flags liquidation above 70% stressed LTV, repays 100% of post-borrow debt and applies a 10% bonus. Required collateral is rounded up. The benchmark for the execution discount is the same-block pool spot multiplied by sale quantity. Proceeds must cover the stressed repayment and the discount cannot exceed 20%. The discount incorporates fee and impact; no second fee deduction is made. The observed pool curve is replayed at its actual historical block, without assuming liquidity under an actual future price shock. Gas, MEV, competition among liquidators and aggregate protocol positions are outside the model.

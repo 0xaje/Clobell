@@ -5,6 +5,9 @@ const forkUrl = process.env.BASE_RPC_URL ?? 'https://mainnet.base.org';
 
 export default defineConfig({
   plugins: [hardhatToolboxViemPlugin],
+  // test/ also holds the policy stack's solc fixtures (compiled by scripts/compile.mjs, not Hardhat).
+  // This project has no Solidity tests, so point Hardhat's Solidity test root at an empty folder.
+  paths: { tests: { solidity: './test-sol' } },
   solidity: {
     profiles: {
       default: {

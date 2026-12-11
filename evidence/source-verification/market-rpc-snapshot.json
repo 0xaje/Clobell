@@ -1,0 +1,166 @@
+{
+  "asset": "NVDAc",
+  "chainId": 8453,
+  "requestedAmount": "1",
+  "retrievedAt": "2026-12-10T22:40:15.763Z",
+  "network": {
+    "status": "available",
+    "source": "Base mainnet RPC (eth_call pinned to block)",
+    "chainId": 8453,
+    "retrievedAt": "2026-12-10T22:40:15.763Z",
+    "maxAgeSeconds": 120,
+    "data": {
+      "blockNumber": "68760210",
+      "blockHash": "0x0e49692687eb41005322ecaf08a0061736437465e25fc1efbba16982de4a65ba",
+      "blockTimestamp": "2026-12-10T22:40:17.000Z"
+    },
+    "blockNumber": "68760210",
+    "blockHash": "0x0e49692687eb41005322ecaf08a0061736437465e25fc1efbba16982de4a65ba",
+    "observedAt": "2026-12-10T22:40:17.000Z",
+    "ageSeconds": -1
+  },
+  "token": {
+    "status": "available",
+    "source": "Base mainnet RPC (eth_call pinned to block)",
+    "address": "0xb20000000000000000000078ee7ce2fE4908108C",
+    "chainId": 8453,
+    "retrievedAt": "2026-12-10T22:40:15.763Z",
+    "maxAgeSeconds": 120,
+    "data": {
+      "name": "NVIDIA Corporation",
+      "symbol": "NVDAc",
+      "decimals": 8,
+      "totalSupplyRaw": "10659375964439",
+      "multiplierWad": "1000537939576369481",
+      "registryMultiplierWad": "1000537939576369481",
+      "oraclePaused": false
+    },
+    "blockNumber": "68760210",
+    "blockHash": "0x0e49692687eb41005322ecaf08a0061736437465e25fc1efbba16982de4a65ba",
+    "observedAt": "2026-12-10T22:40:17.000Z",
+    "ageSeconds": 0
+  },
+  "reference": {
+    "status": "available",
+    "source": "Chainlink Coinbase NVDA 24/5",
+    "address": "0x04689a41629776563E6822F76f2e57D148d28513",
+    "chainId": 8453,
+    "retrievedAt": "2026-12-10T22:40:15.763Z",
+    "maxAgeSeconds": 86400,
+    "data": {
+      "answerRaw": "12619785031",
+      "decimals": 8,
+      "price": "126.19785031",
+      "denomination": "USD/token",
+      "roundId": "36893488147419105694",
+      "updatedAtSeconds": "1796941014",
+      "description": "Coinbase NVDA"
+    },
+    "blockNumber": "68760210",
+    "blockHash": "0x0e49692687eb41005322ecaf08a0061736437465e25fc1efbba16982de4a65ba",
+    "observedAt": "2026-12-10T22:16:54.000Z",
+    "ageSeconds": 1403
+  },
+  "usdc": {
+    "status": "available",
+    "source": "Chainlink USDC / USD",
+    "address": "0x7e860098F58bBFC8648a4311b374B1D669a2bc6B",
+    "chainId": 8453,
+    "retrievedAt": "2026-12-10T22:40:15.763Z",
+    "maxAgeSeconds": 86400,
+    "data": {
+      "answerRaw": "99984343",
+      "decimals": 8,
+      "price": "0.99984343",
+      "denomination": "USD/USDC",
+      "roundId": "55340232221128654961",
+      "updatedAtSeconds": "1796908072",
+      "description": "USDC / USD"
+    },
+    "blockNumber": "68760210",
+    "blockHash": "0x0e49692687eb41005322ecaf08a0061736437465e25fc1efbba16982de4a65ba",
+    "observedAt": "2026-12-10T13:07:52.000Z",
+    "ageSeconds": 34345
+  },
+  "pool": {
+    "status": "available",
+    "source": "Aerodrome Slipstream Gauges V3",
+    "address": "0x853F5f1B92b16714Fe6CDA67CAad0856B83C7ab9",
+    "chainId": 8453,
+    "retrievedAt": "2026-12-10T22:40:15.763Z",
+    "maxAgeSeconds": 120,
+    "data": {
+      "token0": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "token1": "0xb20000000000000000000078ee7ce2fE4908108C",
+      "tickSpacing": 10,
+      "feeMillionths": 500,
+      "liquidityRaw": "769495747",
+      "sqrtPriceX96": "70614171363778863914254139124",
+      "spotUsdcPerToken": "125.885419986589697251"
+    },
+    "blockNumber": "68760210",
+    "blockHash": "0x0e49692687eb41005322ecaf08a0061736437465e25fc1efbba16982de4a65ba",
+    "observedAt": "2026-12-10T22:40:17.000Z",
+    "ageSeconds": 0
+  },
+  "quote": {
+    "status": "available",
+    "source": "Aerodrome Slipstream V3 Quoter eth_call",
+    "address": "0x514c8B5f54112481E28028F1166Bd78501089259",
+    "chainId": 8453,
+    "retrievedAt": "2026-12-10T22:40:15.763Z",
+    "maxAgeSeconds": 30,
+    "data": {
+      "amountInRaw": "100000000",
+      "amountIn": "1",
+      "amountOutRaw": "27600369",
+      "amountOutUsdc": "27.600369",
+      "ticksCrossed": 5,
+      "gasEstimate": "639834",
+      "sqrtPriceAfterX96": "521937087630283780656671030974",
+      "execution": "read-only quotation; no trade executed"
+    },
+    "blockNumber": "68760210",
+    "blockHash": "0x0e49692687eb41005322ecaf08a0061736437465e25fc1efbba16982de4a65ba",
+    "observedAt": "2026-12-10T22:40:17.000Z",
+    "ageSeconds": 5
+  },
+  "issuerApi": {
+    "status": "unavailable",
+    "source": "https://api.coinbase.com/v1/tokenized-stocks?page_size=500",
+    "chainId": 8453,
+    "retrievedAt": "2026-12-10T22:40:15.763Z",
+    "maxAgeSeconds": 86400,
+    "data": null,
+    "error": "Source query or validation failed; no substitute data used."
+  },
+  "sequencer": {
+    "status": "available",
+    "source": "Chainlink Base sequencer uptime",
+    "address": "0xBCF85224fc0756B9Fa45aA7892530B47e10b6433",
+    "chainId": 8453,
+    "retrievedAt": "2026-12-10T22:40:15.763Z",
+    "maxAgeSeconds": 120,
+    "data": {
+      "up": true,
+      "recoveryAtSeconds": "1782491507",
+      "updatedAtSeconds": "1796924153",
+      "roundId": "18446744073709551636"
+    },
+    "blockNumber": "68760210",
+    "blockHash": "0x0e49692687eb41005322ecaf08a0061736437465e25fc1efbba16982de4a65ba",
+    "observedAt": "2026-12-10T22:40:17.000Z",
+    "ageSeconds": 0
+  },
+  "session": {
+    "state": "UNKNOWN",
+    "reason": "An authoritative exchange calendar is not yet integrated. No calendar-based healthy state is inferred."
+  },
+  "limitations": [
+    "Single verified pool, not an aggregate best-execution route.",
+    "Quote includes pool trading fee and price impact, excludes gas and MEV, and is not guaranteed execution.",
+    "24/5 NAV already includes the issuer multiplier; do not multiply it again.",
+    "Read-only public data does not establish a partnership or issuer creditworthiness.",
+    "Authoritative market-session calendar is not yet verified; session remains UNKNOWN."
+  ]
+}

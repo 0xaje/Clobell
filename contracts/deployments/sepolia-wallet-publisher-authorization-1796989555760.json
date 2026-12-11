@@ -1,0 +1,23 @@
+{
+  "recordedAt": "2026-12-11T11:45:55.760Z",
+  "chainId": 84532,
+  "label": "sepolia-wallet-publisher-authorization",
+  "transactionHash": "0x03aa5b63bcdc244a3598e0620a38b749736587418dd63118110594c40e697ae8",
+  "blockNumber": 70338431,
+  "blockHash": "0xb676f06c833210292be85a2a1b903ee0bb1662d7979492a9648a60e7c765902f",
+  "contractAddress": null,
+  "from": "0xbf6301D7bca9F23A63A2d1Ed513d5120Dbb2288E",
+  "to": "0x2790567bCdA65648b89177581A9F95730Ca247dF",
+  "gasUsed": "47846",
+  "logs": [
+    {
+      "address": "0x2790567bCdA65648b89177581A9F95730Ca247dF",
+      "topics": [
+        "0xdfd87d205b27ab761c75f0d3d9fcc6f0a6c8aefb93971bf081775600091fc998",
+        "0x000000000000000000000000c0776f316474467bab519db09795c3b6f414a2d9"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "index": 1
+    }
+  ]
+}

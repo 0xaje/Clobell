@@ -1,0 +1,38 @@
+{
+  "verifiedAt": "2026-12-11T12:21:30.374Z",
+  "network": "Base Sepolia",
+  "chainId": 84532,
+  "vault": "0xEb7897b13019c41311f520025E6B18c67de4e73D",
+  "borrower": "0x0F8E29b86159c363878A06EA98cCEFd1177DD1F9",
+  "deposit": {
+    "hash": "0x499bcfaf55d99eb6f34611c7e6d7f87220790f45b11c5363c7a492b43d2b47a8",
+    "block": 70336168,
+    "collateralRaw": "5000000"
+  },
+  "borrow": {
+    "hash": "0xf33ace3df004866da98706ef0af60da9e92e5ca33abdc855f2ca0233f8a2e81c",
+    "block": 70348027,
+    "testUsdcRaw": "250000",
+    "debtRaw": "250000",
+    "minedAt": "2026-12-11T12:17:54.000Z",
+    "sourceChainId": 8453,
+    "sourceBlock": "69005370",
+    "marketHash": "0xb17d5769b4b8759fe6e1903a1e8e79674b62cab6f5844d89c288f76d8bac585e",
+    "quoteValidUntil": "2026-12-11T12:17:59.000Z"
+  },
+  "rejectedReadOnly": {
+    "block": 70347962,
+    "requestedUsdcRaw": "250001",
+    "error": "LiquidityCapExceeded",
+    "selector": "0x57626763",
+    "reproduced": true
+  },
+  "repayment": {
+    "hash": "0xd391de52dba2db0d9f70390cc0af1eb6e4532ff4544c0dc28ff943294589f2f9",
+    "block": 70348504,
+    "testUsdcRaw": "250000",
+    "debtRaw": "0",
+    "reserveUsdcRaw": "500000"
+  },
+  "evidence": "evidence/transactions/base-sepolia-vault.json"
+}

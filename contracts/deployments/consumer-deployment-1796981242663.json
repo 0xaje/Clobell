@@ -1,0 +1,13 @@
+{
+  "recordedAt": "2026-12-11T09:27:22.663Z",
+  "chainId": 84532,
+  "label": "consumer-deployment",
+  "transactionHash": "0x5898b69472c4a1729cadda74fb74fe9ba304bcbfec494153edcd6f8cbd646b14",
+  "blockNumber": 70296867,
+  "blockHash": "0xbb512fc2f339cdeb0d9285f6549d76b3c9469aa9878678d5440225c7b91f904b",
+  "contractAddress": "0x4AF9Fc72A81674bB2E86678906B49DB007EF22De",
+  "from": "0xbf6301D7bca9F23A63A2d1Ed513d5120Dbb2288E",
+  "to": null,
+  "gasUsed": "834711",
+  "logs": []
+}

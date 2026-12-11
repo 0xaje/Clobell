@@ -1,0 +1,19 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Rim · signature: wallet-owned position ledger · v2.0.0 */
+/* Hallmark · critique: keep network and wallet approval visible next to the transaction controls. */
+.vault-controls {display:flex;flex-wrap:wrap;gap:var(--space-sm);align-items:center;}
+.vault-controls button,.vault-controls select {min-height:44px;}
+.vault-controls select {max-width:100%;background:var(--color-paper-3);color:var(--color-ink);border:1px solid var(--color-muted);padding:var(--space-xs) var(--space-sm);}
+.vault-address,.vault-status {overflow-wrap:anywhere;}
+.vault-status {margin-block:var(--space-md);}
+.vault-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-xl);}
+.vault-actions form {display:grid;align-content:start;justify-items:start;gap:var(--space-sm);}
+.vault-actions .field,.vault-actions label {min-width:0;max-width:100%;}
+.vault-actions input:invalid:not(:user-invalid) {border-color:var(--color-muted);}
+.vault-actions input:disabled {opacity:.55;cursor:not-allowed;}
+.vault-actions h2 {margin:0;}
+.vault-actions p {color:var(--color-muted);}
+.vault-page h1,.vault-page h2 {text-wrap:balance;}
+.vault-page :focus-visible {outline:2px solid var(--color-focus);outline-offset:2px;}
+.vault-page button:active {transform:translateY(1px);}
+.vault-page button:disabled {opacity:.55;cursor:not-allowed;transform:none;}
+@media(max-width:44rem){.vault-actions{grid-template-columns:minmax(0,1fr);}}

@@ -1,0 +1,24 @@
+{
+  "recordedAt": "2026-12-11T12:19:30.948Z",
+  "chainId": 84532,
+  "kind": "Confirmed onchain repayment",
+  "actor": "0x0F8E29b86159c363878A06EA98cCEFd1177DD1F9",
+  "vault": "0xEb7897b13019c41311f520025E6B18c67de4e73D",
+  "transactionHash": "0xd391de52dba2db0d9f70390cc0af1eb6e4532ff4544c0dc28ff943294589f2f9",
+  "blockNumber": 70348504,
+  "beforeBlock": 70348322,
+  "before": {
+    "collateral": "5000000",
+    "debt": "250000",
+    "revision": "2",
+    "actorUsdc": "250000",
+    "reserveUsdc": "250000"
+  },
+  "after": {
+    "collateral": "5000000",
+    "debt": "0",
+    "revision": "3",
+    "actorUsdc": "0",
+    "reserveUsdc": "500000"
+  }
+}

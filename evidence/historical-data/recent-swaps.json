@@ -1,0 +1,29 @@
+{
+  "status": "unavailable",
+  "chainId": 8453,
+  "poolAddress": "0x853F5f1B92b16714Fe6CDA67CAad0856B83C7ab9",
+  "retrievedAt": "2026-12-10T22:43:03.912Z",
+  "source": "Base mainnet RPC eth_getLogs; verified Aerodrome Slipstream Swap events",
+  "eventAbiSource": "https://github.com/aerodrome-finance/slipstream/blob/main/contracts/core/interfaces/pool/ICLPoolEvents.sol",
+  "coverage": {
+    "fromBlock": "68759052",
+    "toBlock": "68761051",
+    "toBlockHash": "0x7fe42c70648a9fd0d7b7f1db9fef23f081eb37761c67e0e09bb549edda60cebb",
+    "fromTimestamp": "2026-12-10T22:36:26.000Z",
+    "toTimestamp": "2026-12-10T22:43:05.000Z",
+    "requestedBlocks": 2000,
+    "totalLogs": 0,
+    "returnedLogs": 0,
+    "truncated": false,
+    "finalized": false
+  },
+  "records": [],
+  "limitations": [
+    "One pool and a bounded recent 2000-block window only; not complete market history.",
+    "Newest 40 events returned. Signed amounts are changes to pool balances, not wallet balances.",
+    "Price is the post-swap pool spot in USDC per raw NVDAc token, not a USD reference price or guaranteed execution price.",
+    "No historical Clobell action, prevented loss, liquidation or oracle divergence is implied.",
+    "Recent blocks are not finalized and can reorganize. Results may be cached for 30 seconds with their original retrieval timestamp."
+  ],
+  "error": "Historical RPC retrieval or identity validation failed. No substitute records were used."
+}

@@ -1,0 +1,25 @@
+{
+  "summary": {
+    "fails": 0,
+    "reflex": 0,
+    "warns": 1,
+    "waived": 0,
+    "rejected": 0,
+    "answered": 0,
+    "dismissed": 0,
+    "notes": 0,
+    "files": 7,
+    "render": "ran"
+  },
+  "findings": [
+    {
+      "gate": "F5",
+      "grade": "WARN",
+      "tier": "finish",
+      "file": "app\\landing.css",
+      "line": 37,
+      "evidence": "icon-in-coloured-circle coin: .stock-icon",
+      "fix": "Drop the tinted coin; set the icon at text size in currentColor"
+    }
+  ]
+}

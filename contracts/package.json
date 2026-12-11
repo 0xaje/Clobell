@@ -2,21 +2,27 @@
   "name": "@clobell/contracts",
   "version": "0.1.0",
   "private": true,
-  "description": "Clobell on-chain risk engine, oracle adapters and demo lending vault for tokenized stocks on Base.",
+  "description": "Clobell onchain contracts: the risk engine, oracle adapters and demo vault (Hardhat), and the policy registry, borrowing guard and reference vault deployed on Base Sepolia (solc + Anvil).",
   "license": "MIT",
   "type": "module",
   "scripts": {
     "build": "hardhat build",
-    "test": "hardhat test nodejs",
+    "test": "hardhat test nodejs test/engine.test.ts test/vault.test.ts test/fork.test.ts",
     "test:fork": "cross-env FORK=1 hardhat test nodejs test/fork.test.ts",
     "deploy:local": "hardhat run scripts/deploy.ts",
-    "deploy:sepolia": "hardhat run scripts/deploy.ts --network baseSepolia"
+    "deploy:sepolia": "hardhat run scripts/deploy.ts --network baseSepolia",
+    "compile:policy": "node scripts/compile.mjs",
+    "test:policy": "node scripts/test.mjs",
+    "deploy:policy:sepolia": "node scripts/deploy.mjs",
+    "publish:policy:sepolia": "node scripts/publish.mjs"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox-viem": "5.0.7",
     "@openzeppelin/contracts": "^5.4.0",
     "cross-env": "^10.0.0",
+    "ethers": "6.17.0",
     "hardhat": "3.25.0",
+    "solc": "0.8.39",
     "viem": "2.58.13"
   }
 }

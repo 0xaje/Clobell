@@ -1,0 +1,24 @@
+{
+  "environment": "Local Anvil, chain 31337",
+  "sourceBlock": "68760210",
+  "marketHash": "0x44c0b46ab0cee509d6dfc09332b66f0c75cca0fad13e4e8ec0df83b3fc28c78e",
+  "conventionalRaw": "13383937",
+  "capRaw": "9500000",
+  "cases": [
+    {
+      "request": "9.5",
+      "kind": "eth_call",
+      "result": "Returned the adjusted cap"
+    },
+    {
+      "request": "12",
+      "kind": "eth_call",
+      "result": "Reverted with LiquidityCapExceeded"
+    }
+  ],
+  "localReplayTest": {
+    "kind": "mined Anvil transaction",
+    "hash": "0xad44b7107ae4935c7de1e1e390f4bb90ca60aa9c27114d34fb3c82a871c5cfa2",
+    "blockNumber": 6
+  }
+}

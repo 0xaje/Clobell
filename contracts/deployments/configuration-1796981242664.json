@@ -1,0 +1,13 @@
+{
+  "recordedAt": "2026-12-11T09:27:22.664Z",
+  "chainId": 84532,
+  "registry": "0x2790567bCdA65648b89177581A9F95730Ca247dF",
+  "consumer": "0x4AF9Fc72A81674bB2E86678906B49DB007EF22De",
+  "owner": "0xbf6301D7bca9F23A63A2d1Ed513d5120Dbb2288E",
+  "publisher": "0xbf6301D7bca9F23A63A2d1Ed513d5120Dbb2288E",
+  "asset": "0xb20000000000000000000078ee7ce2fE4908108C",
+  "sourceChainId": 8453,
+  "compiler": "0.8.39+commit.ce47f2c8.Emscripten.clang",
+  "verificationStatus": "not submitted",
+  "audited": false
+}

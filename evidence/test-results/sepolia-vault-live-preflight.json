@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-12-11T12:05:51.614Z",
+  "sourceBlock": "69001880",
+  "roundId": "36893488147419105715",
+  "oracleUpdatedAt": "2026-12-11T10:17:48.000Z",
+  "ageSeconds": 6483,
+  "limitSeconds": 3600,
+  "personalCollateralRaw": "0",
+  "personalDebtRaw": "0",
+  "demoCollateralRaw": "5000000",
+  "demoDebtRaw": "0",
+  "status": "borrowing blocked by the NVDAc reference freshness limit",
+  "transactionBroadcast": false
+}

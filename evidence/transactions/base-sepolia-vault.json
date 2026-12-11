@@ -1,0 +1,111 @@
+{
+  "destinationChainId": 84532,
+  "marketSourceChainId": 8453,
+  "testCollateral": {
+    "kind": "Confirmed Base Sepolia B20 test collateral creation",
+    "symbol": "CLNVDT",
+    "token": "0xB20000000000000000000016337112fD80F32De7",
+    "decimals": 8,
+    "initialUnitsRaw": "100000000",
+    "transactionHash": "0x5eab0b20bb420fa221bc5d577307651445d4c3073eb8031410d167854f19a03b",
+    "blockNumber": 70324395,
+    "equityClaim": false
+  },
+  "deployment": {
+    "actor": "0x0F8E29b86159c363878A06EA98cCEFd1177DD1F9",
+    "vault": "0xEb7897b13019c41311f520025E6B18c67de4e73D",
+    "operator": "0xbf6301D7bca9F23A63A2d1Ed513d5120Dbb2288E",
+    "registry": "0x2790567bCdA65648b89177581A9F95730Ca247dF",
+    "consumer": "0x4AF9Fc72A81674bB2E86678906B49DB007EF22De",
+    "collateral": "0xB20000000000000000000016337112fD80F32De7",
+    "settlement": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+    "sourceAsset": "0xb20000000000000000000078ee7ce2fE4908108C",
+    "compiler": "0.8.39+commit.ce47f2c8.Emscripten.clang",
+    "transactionHash": "0x456be2f60e4e79123be3bbf36da9a34088d5142a8446ce4e325d31579ed0701a",
+    "blockNumber": 70335392
+  },
+  "deposit": {
+    "kind": "Confirmed onchain collateral deposit",
+    "actor": "0x0F8E29b86159c363878A06EA98cCEFd1177DD1F9",
+    "vault": "0xEb7897b13019c41311f520025E6B18c67de4e73D",
+    "transactionHash": "0x499bcfaf55d99eb6f34611c7e6d7f87220790f45b11c5363c7a492b43d2b47a8",
+    "blockNumber": 70336168,
+    "beforeBlock": 70336109,
+    "before": {
+      "collateral": "0",
+      "debt": "0",
+      "revision": "0",
+      "actorUsdc": "0",
+      "reserveUsdc": "0"
+    },
+    "after": {
+      "collateral": "5000000",
+      "debt": "0",
+      "revision": "1",
+      "actorUsdc": "0",
+      "reserveUsdc": "0"
+    },
+    "amountRaw": "5000000"
+  },
+  "borrow": {
+    "kind": "Confirmed onchain borrow",
+    "actor": "0x0F8E29b86159c363878A06EA98cCEFd1177DD1F9",
+    "vault": "0xEb7897b13019c41311f520025E6B18c67de4e73D",
+    "transactionHash": "0xf33ace3df004866da98706ef0af60da9e92e5ca33abdc855f2ca0233f8a2e81c",
+    "blockNumber": 70348027,
+    "beforeBlock": 70347874,
+    "before": {
+      "collateral": "5000000",
+      "debt": "0",
+      "revision": "1",
+      "actorUsdc": "0",
+      "reserveUsdc": "500000"
+    },
+    "after": {
+      "collateral": "5000000",
+      "debt": "250000",
+      "revision": "2",
+      "actorUsdc": "250000",
+      "reserveUsdc": "250000"
+    },
+    "requestedRaw": "250000",
+    "conventionalRaw": "3155315",
+    "adjustedRaw": "250000",
+    "marketHash": "0xb17d5769b4b8759fe6e1903a1e8e79674b62cab6f5844d89c288f76d8bac585e",
+    "marketEvidenceUtf8": "{\n  \"asset\": \"0xb20000000000000000000078ee7ce2fE4908108C\",\n  \"vault\": \"0xEb7897b13019c41311f520025E6B18c67de4e73D\",\n  \"borrower\": \"0x0F8E29b86159c363878A06EA98cCEFd1177DD1F9\",\n  \"destinationChainId\": 84532,\n  \"configuration\": \"0x1a69ab2498fba9e4ffdfa2c0947c50367b87b811f92375e1b5a83a5c76e8f275\",\n  \"report\": {\n    \"observedAt\": 1796991449,\n    \"validUntil\": 1796991479,\n    \"sourceBlock\": \"69005370\",\n    \"sourceChainId\": 8453,\n    \"maxBorrowBps\": 2500,\n    \"haircutBps\": 66,\n    \"state\": 1\n  },\n  \"observations\": {\n    \"scenario\": {\n      \"collateral\": \"0.05\",\n      \"debt\": \"0\",\n      \"requests\": [\n        \"0.25\"\n      ],\n      \"ltvBps\": 5000,\n      \"declineBps\": 5000,\n      \"liquidationThresholdBps\": 7000,\n      \"bonusBps\": 1000,\n      \"closeFactorBps\": 10000,\n      \"maxExecutionDiscountBps\": 2000\n    },\n    \"market\": {\n      \"asset\": \"NVDAc\",\n      \"chainId\": 8453,\n      \"requestedAmount\": \"0.05\",\n      \"retrievedAt\": \"2026-12-11T12:17:27.813Z\",\n      \"network\": {\n        \"status\": \"available\",\n        \"source\": \"Base mainnet RPC (eth_call pinned to block)\",\n        \"chainId\": 8453,\n        \"retrievedAt\": \"2026-12-11T12:17:27.813Z\",\n        \"maxAgeSeconds\": 120,\n        \"data\": {\n          \"blockNumber\": \"69005370\",\n          \"blockHash\": \"0x602c5b401bc15e9b4cc76dab167f622d7f24eb0b70cb7abbdbbdf09144381f50\",\n          \"blockTimestamp\": \"2026-12-11T12:17:29.000Z\"\n        },\n        \"blockNumber\": \"69005370\",\n        \"blockHash\": \"0x602c5b401bc15e9b4cc76dab167f622d7f24eb0b70cb7abbdbbdf09144381f50\",\n        \"observedAt\": \"2026-12-11T12:17:29.000Z\",\n        \"ageSeconds\": -1\n      },\n      \"token\": {\n        \"status\": \"available\",\n        \"source\": \"Base mainnet RPC (eth_call pinned to block)\",\n        \"address\": \"0xb20000000000000000000078ee7ce2fE4908108C\",\n        \"chainId\": 8453,\n        \"retrievedAt\": \"2026-12-11T12:17:27.813Z\",\n        \"maxAgeSeconds\": 120,\n        \"data\": {\n          \"name\": \"NVIDIA Corporation\",\n          \"symbol\": \"NVDAc\",\n          \"decimals\": 8,\n          \"totalSupplyRaw\": \"10804497897632\",\n          \"multiplierWad\": \"1000537939576369481\",\n          \"registryMultiplierWad\": \"1000537939576369481\",\n          \"oraclePaused\": false\n        },\n        \"blockNumber\": \"69005370\",\n        \"blockHash\": \"0x602c5b401bc15e9b4cc76dab167f622d7f24eb0b70cb7abbdbbdf09144381f50\",\n        \"observedAt\": \"2026-12-11T12:17:29.000Z\",\n        \"ageSeconds\": 0\n      },\n      \"reference\": {\n        \"status\": \"available\",\n        \"source\": \"Chainlink Coinbase NVDA 24/5\",\n        \"address\": \"0x04689a41629776563E6822F76f2e57D148d28513\",\n        \"chainId\": 8453,\n        \"retrievedAt\": \"2026-12-11T12:17:27.813Z\",\n        \"maxAgeSeconds\": 86400,\n        \"data\": {\n          \"answerRaw\": \"12619284762\",\n          \"decimals\": 8,\n          \"price\": \"126.19284762\",\n          \"denomination\": \"USD/token\",\n          \"roundId\": \"36893488147419105716\",\n          \"updatedAtSeconds\": \"1796991292\",\n          \"description\": \"Coinbase NVDA\"\n        },\n        \"blockNumber\": \"69005370\",\n        \"blockHash\": \"0x602c5b401bc15e9b4cc76dab167f622d7f24eb0b70cb7abbdbbdf09144381f50\",\n        \"observedAt\": \"2026-12-11T12:14:52.000Z\",\n        \"ageSeconds\": 157\n      },\n      \"usdc\": {\n        \"status\": \"available\",\n        \"source\": \"Chainlink USDC / USD\",\n        \"address\": \"0x7e860098F58bBFC8648a4311b374B1D669a2bc6B\",\n        \"chainId\": 8453,\n        \"retrievedAt\": \"2026-12-11T12:17:27.813Z\",\n        \"maxAgeSeconds\": 86400,\n        \"data\": {\n          \"answerRaw\": \"99984343\",\n          \"decimals\": 8,\n          \"price\": \"0.99984343\",\n          \"denomination\": \"USD/USDC\",\n          \"roundId\": \"55340232221128654961\",\n          \"updatedAtSeconds\": \"1796908072\",\n          \"description\": \"USDC / USD\"\n        },\n        \"blockNumber\": \"69005370\",\n        \"blockHash\": \"0x602c5b401bc15e9b4cc76dab167f622d7f24eb0b70cb7abbdbbdf09144381f50\",\n        \"observedAt\": \"2026-12-10T13:07:52.000Z\",\n        \"ageSeconds\": 83377\n      },\n      \"pool\": {\n        \"status\": \"available\",\n        \"source\": \"Aerodrome Slipstream Gauges V3\",\n        \"address\": \"0x853F5f1B92b16714Fe6CDA67CAad0856B83C7ab9\",\n        \"chainId\": 8453,\n        \"retrievedAt\": \"2026-12-11T12:17:27.813Z\",\n        \"maxAgeSeconds\": 120,\n        \"data\": {\n          \"token0\": \"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\n          \"token1\": \"0xb20000000000000000000078ee7ce2fE4908108C\",\n          \"tickSpacing\": 10,\n          \"feeMillionths\": 500,\n          \"liquidityRaw\": \"767890379\",\n          \"sqrtPriceX96\": \"70480462465897628950172829187\",\n          \"spotUsdcPerToken\": \"126.363508983734466362\"\n        },\n        \"blockNumber\": \"69005370\",\n        \"blockHash\": \"0x602c5b401bc15e9b4cc76dab167f622d7f24eb0b70cb7abbdbbdf09144381f50\",\n        \"observedAt\": \"2026-12-11T12:17:29.000Z\",\n        \"ageSeconds\": 0\n      },\n      \"quote\": {\n        \"status\": \"available\",\n        \"source\": \"Aerodrome Slipstream V3 Quoter eth_call\",\n        \"address\": \"0x514c8B5f54112481E28028F1166Bd78501089259\",\n        \"chainId\": 8453,\n        \"retrievedAt\": \"2026-12-11T12:17:27.813Z\",\n        \"maxAgeSeconds\": 30,\n        \"data\": {\n          \"amountInRaw\": \"5000000\",\n          \"amountIn\": \"0.05\",\n          \"amountOutRaw\": \"6269152\",\n          \"amountOutUsdc\": \"6.269152\",\n          \"ticksCrossed\": 0,\n          \"gasEstimate\": \"151628\",\n          \"sqrtPriceAfterX96\": \"70996086509371985368856043203\",\n          \"execution\": \"read-only quotation; no trade executed\"\n        },\n        \"blockNumber\": \"69005370\",\n        \"blockHash\": \"0x602c5b401bc15e9b4cc76dab167f622d7f24eb0b70cb7abbdbbdf09144381f50\",\n        \"observedAt\": \"2026-12-11T12:17:29.000Z\",\n        \"ageSeconds\": 5\n      },\n      \"issuerApi\": {\n        \"status\": \"unavailable\",\n        \"source\": \"https://api.coinbase.com/v1/tokenized-stocks?page_size=500\",\n        \"chainId\": 8453,\n        \"retrievedAt\": \"2026-12-11T12:17:27.813Z\",\n        \"maxAgeSeconds\": 86400,\n        \"data\": null,\n        \"error\": \"Source query or validation failed; no substitute data used.\"\n      },\n      \"sequencer\": {\n        \"status\": \"available\",\n        \"source\": \"Chainlink Base sequencer uptime\",\n        \"address\": \"0xBCF85224fc0756B9Fa45aA7892530B47e10b6433\",\n        \"chainId\": 8453,\n        \"retrievedAt\": \"2026-12-11T12:17:27.813Z\",\n        \"maxAgeSeconds\": 120,\n        \"data\": {\n          \"up\": true,\n          \"recoveryAtSeconds\": \"1782491507\",\n          \"updatedAtSeconds\": \"1796924153\",\n          \"roundId\": \"18446744073709551636\"\n        },\n        \"blockNumber\": \"69005370\",\n        \"blockHash\": \"0x602c5b401bc15e9b4cc76dab167f622d7f24eb0b70cb7abbdbbdf09144381f50\",\n        \"observedAt\": \"2026-12-11T12:17:29.000Z\",\n        \"ageSeconds\": 0\n      },\n      \"session\": {\n        \"state\": \"UNKNOWN\",\n        \"reason\": \"An authoritative exchange calendar is not yet integrated. No calendar-based healthy state is inferred.\"\n      },\n      \"limitations\": [\n        \"Single verified pool, not an aggregate best-execution route.\",\n        \"Quote includes pool trading fee and price impact, excludes gas and MEV, and is not guaranteed execution.\",\n        \"24/5 NAV already includes the issuer multiplier; do not multiply it again.\",\n        \"Read-only public data does not establish a partnership or issuer creditworthiness.\",\n        \"Authoritative market-session calendar is not yet verified; session remains UNKNOWN.\"\n      ]\n    },\n    \"candidates\": [\n      {\n        \"request\": \"0.25\",\n        \"amountRaw\": \"250000\",\n        \"postDebt\": \"0.25\",\n        \"saleAmount\": \"0\",\n        \"repayment\": \"0\",\n        \"quote\": null,\n        \"discount\": null,\n        \"reasons\": [],\n        \"passes\": true,\n        \"scenarioResult\": \"No liquidation under the configured stress.\"\n      }\n    ],\n    \"collateralValueRaw\": \"6310630\",\n    \"conventionalRaw\": \"3155315\",\n    \"capRaw\": \"250000\",\n    \"generatedAt\": \"2026-12-11T12:17:34.401Z\",\n    \"operationalExpiry\": 1796991479,\n    \"scope\": \"operational-position\",\n    \"observedAt\": 1796991449,\n    \"assessment\": {\n      \"state\": \"CAUTION\",\n      \"borrowingAllowed\": true,\n      \"maxLtvBps\": 2500,\n      \"haircutBps\": 66,\n      \"divergenceBps\": 12,\n      \"executionDiscountBps\": 66,\n      \"referenceValueUsd\": \"630964238\",\n      \"proceedsUsd\": \"626817043\",\n      \"reasons\": [\n        \"Exchange schedule not verified; conservative caution applies.\"\n      ],\n      \"expiresAt\": 1796991479,\n      \"methodology\": \"experimental-v1\"\n    }\n  }\n}\n",
+    "rejected": {
+      "kind": "Read-only contract call",
+      "blockNumber": 70347962,
+      "amountRaw": "250001",
+      "call": {
+        "from": "0xbf6301D7bca9F23A63A2d1Ed513d5120Dbb2288E",
+        "to": "0x0F8E29b86159c363878A06EA98cCEFd1177DD1F9",
+        "data": "0x1025adc80000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000006b1be9d9000000000000000000000000000000000000000000000000000000006b1be9f700000000000000000000000000000000000000000000000000000000041cf03a000000000000000000000000000000000000000000000000000000000000210500000000000000000000000000000000000000000000000000000000000009c400000000000000000000000000000000000000000000000000000000000000420000000000000000000000000000000000000000000000000000000000000001b17d5769b4b8759fe6e1903a1e8e79674b62cab6f5844d89c288f76d8bac585e000000000000000000000000000000000000000000000000000000000003d0910000000000000000000000000000000000000000000000000000000000604ae6000000000000000000000000000000000000000000000000000000000003d090"
+      },
+      "error": "LiquidityCapExceeded",
+      "errorData": "0x57626763"
+    }
+  },
+  "repay": {
+    "kind": "Confirmed onchain repayment",
+    "actor": "0x0F8E29b86159c363878A06EA98cCEFd1177DD1F9",
+    "vault": "0xEb7897b13019c41311f520025E6B18c67de4e73D",
+    "transactionHash": "0xd391de52dba2db0d9f70390cc0af1eb6e4532ff4544c0dc28ff943294589f2f9",
+    "blockNumber": 70348504,
+    "beforeBlock": 70348322,
+    "before": {
+      "collateral": "5000000",
+      "debt": "250000",
+      "revision": "2",
+      "actorUsdc": "250000",
+      "reserveUsdc": "250000"
+    },
+    "after": {
+      "collateral": "5000000",
+      "debt": "0",
+      "revision": "3",
+      "actorUsdc": "0",
+      "reserveUsdc": "500000"
+    }
+  }
+}
