@@ -91,6 +91,10 @@ npm run typecheck
 npm run build
 ```
 
+### Hosting (Vercel)
+
+Import the repository and set **Root Directory** to `apps/web`; Vercel detects Next.js and installs from the workspace root. Keep "Include files outside the root directory" on, because the Evidence page imports records from the repo-root `evidence/` folder. No environment variables are required. Optionally set `BASE_RPC_URL`, `BASE_SEPOLIA_RPC_URL`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID`, and the `NEXT_PUBLIC_CLOBELL_*` addresses once the risk-engine vaults are deployed.
+
 ### Contracts on Base Sepolia
 
 ```bash
