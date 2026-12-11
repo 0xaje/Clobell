@@ -1,0 +1,25 @@
+{
+  "name": "clobell",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Clobell (Closing Bell): programmable risk infrastructure for tokenized stocks on Base. The stock market closes. DeFi doesn't.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "contracts",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @clobell/web",
+    "build": "npm run build -w @clobell/web",
+    "start": "npm run start -w @clobell/web",
+    "test": "npm run test -w @clobell/sdk && npm run test -w @clobell/contracts",
+    "test:sdk": "npm run test -w @clobell/sdk",
+    "test:contracts": "npm run test -w @clobell/contracts",
+    "typecheck": "npm run typecheck -w @clobell/sdk && npm run typecheck -w @clobell/web",
+    "probe": "npm run probe -w @clobell/sdk"
+  }
+}
