@@ -27,7 +27,8 @@ const isAddress = (v: string | undefined): v is Hex => !!v && /^0x[0-9a-fA-F]{40
 const opt = (v: string | undefined) => (isAddress(v) ? v : undefined);
 
 export interface Deployment {
-  chainId: number;
+  /** Base Sepolia (84532) or Base mainnet (8453): the two chains wagmi is configured for. */
+  chainId: 8453 | 84532;
   engine: Hex;
   collateral: Hex;
   debtToken: Hex;
@@ -43,8 +44,10 @@ export function getDeployment(): Deployment | null {
   const { engine, collateral, debtToken, vaultProtected, vaultNaive, vaultFrozen } = env;
   if (!isAddress(engine) || !isAddress(collateral) || !isAddress(debtToken)) return null;
   if (!isAddress(vaultProtected) || !isAddress(vaultNaive) || !isAddress(vaultFrozen)) return null;
+  const chainId = Number(env.chainId ?? BASE_SEPOLIA);
+  if (chainId !== 8453 && chainId !== 84532) return null;
   return {
-    chainId: Number(env.chainId ?? BASE_SEPOLIA),
+    chainId,
     engine,
     collateral,
     debtToken,
