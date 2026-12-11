@@ -45,7 +45,7 @@ export function BorrowingPreview() {
         <div className="min-w-0">
           <dl className="divide-y divide-line">
             {facts.map(([k, v, href]) => (
-              <div key={k} className="grid grid-cols-[9rem_1fr] gap-4 py-2.5 text-[13.5px]">
+              <div key={k} className="grid grid-cols-[7rem_1fr] gap-3 py-2.5 sm:grid-cols-[9rem_1fr] sm:gap-4 text-[13.5px]">
                 <dt className="text-muted">{k}</dt>
                 <dd className="min-w-0 font-mono text-[12.5px] text-fg-2">
                   {href ? (

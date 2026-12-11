@@ -126,7 +126,7 @@ function Live({ r }: { r: LiveRegistry }) {
         <div className="eyebrow">latestReport(NVDAc), raw</div>
         <dl className="mt-5 divide-y divide-line">
           {rows.map(([k, v]) => (
-            <div key={k} className="grid grid-cols-[9.5rem_1fr] gap-4 py-2.5 text-[13.5px]">
+            <div key={k} className="grid grid-cols-[7rem_1fr] gap-3 py-2.5 sm:grid-cols-[9.5rem_1fr] sm:gap-4 text-[13.5px]">
               <dt className="text-muted">{k}</dt>
               <dd className="min-w-0 font-mono text-[12.5px] text-fg-2">{v}</dd>
             </div>

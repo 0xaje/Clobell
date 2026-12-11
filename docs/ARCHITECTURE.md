@@ -5,7 +5,7 @@ Updated 2026-12-10. Selected design; individual verification gates are tracked s
 ```text
 Base RPC + official source metadata
     -> server-side market adapter (pinned block, units, provenance)
-    -> deterministic lib/risk.ts assessment
+    -> deterministic apps/reference/lib/risk.ts assessment
     -> Risk Terminal + evidence serialization/hash
     -> authorized publisher (separate credential boundary)
     -> ClobellPolicyRegistry -> reference ClobellPolicyConsumer

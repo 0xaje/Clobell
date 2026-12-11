@@ -5,7 +5,7 @@ const GROUPS = [
   {
     label: 'Built on',
     items: [
-      { name: 'Base', icon: <BaseMark className="size-6" />, note: 'Mainnet reads · Sepolia demo' },
+      { name: 'Base', icon: <BaseMark className="size-6" />, note: 'Mainnet reads · Sepolia contracts' },
       { name: 'Coinbase tokenized stocks', icon: <BrandIcon name="coinbase" className="size-6 text-[#0052FF]" />, note: 'TSLAc · NVDAc · AAPLc' },
     ],
   },

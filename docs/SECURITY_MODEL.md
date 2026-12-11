@@ -20,7 +20,7 @@ RPC providers, issuer metadata, reference-feed operators and the offchain publis
 
 ## Explicit tradeoffs
 
-`lib/risk.ts` uses experimental thresholds, not calibrated probabilities. UNKNOWN session currently produces CAUTION when critical inputs are otherwise valid; this is not a verified calendar. Missing critical financial inputs gives UNAVAILABLE. Reopening/protection suppress risk-increasing borrowing. The reference guard does not block repayment/collateral addition and does not implement a liquidation freeze.
+`apps/reference/lib/risk.ts` uses experimental thresholds, not calibrated probabilities. UNKNOWN session currently produces CAUTION when critical inputs are otherwise valid; this is not a verified calendar. Missing critical financial inputs gives UNAVAILABLE. Reopening/protection suppress risk-increasing borrowing. The reference guard does not block repayment/collateral addition and does not implement a liquidation freeze.
 
 ## Release gates
 

@@ -28,7 +28,7 @@ const FAQ = [
   },
   {
     q: 'What is deployed?',
-    a: 'The engine, adapters and demo vaults are Solidity contracts with a parity suite against the SDK and a fork test against live Base mainnet pools. The demo vaults deploy to Base Sepolia; the Vault page shows real addresses once they exist and says so plainly when they do not.',
+    a: 'On Base Sepolia today: a policy registry, a borrowing guard and a reference vault. That vault has completed a deposit, a liquidity-capped borrow and a full repayment, and every receipt is on the Evidence page. The on-chain risk engine, adapters and three-mode demo vaults have a parity suite against the SDK and a fork test against live Base mainnet pools, but are not deployed from this build yet; the Vault page says so plainly.',
   },
 ];
 

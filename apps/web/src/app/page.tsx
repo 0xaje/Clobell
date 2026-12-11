@@ -4,6 +4,7 @@ import { EngineFlow } from '@/components/landing/engine-flow';
 import { Faq } from '@/components/landing/faq';
 import { Hero } from '@/components/landing/hero';
 import { Integrations } from '@/components/landing/integrations';
+import { OnchainProof } from '@/components/landing/onchain-proof';
 import { Problem } from '@/components/landing/problem';
 import { Receipts } from '@/components/landing/receipts';
 import { ScenarioTeaser } from '@/components/landing/scenario-teaser';
@@ -21,6 +22,7 @@ export default function Home() {
       <States />
       <EngineFlow />
       <ScenarioTeaser />
+      <OnchainProof />
       <DevSection />
       <Integrations />
       <Faq />

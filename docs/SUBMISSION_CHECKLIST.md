@@ -7,10 +7,10 @@ Prepared 2026-12-10. Unchecked means not verified complete. No submission or pub
 ## Product evidence
 
 - [ ] One stock, independent reference, pool, decimals and corporate-action handling verified.
-- [ ] Executable quote and deterministic risk calculations reproduced with timestamped provenance.
+- [x] Executable quote and deterministic risk calculations reproduced with timestamped provenance. (Pinned NVDAc quotes at Base block 68,760,210; live engine provenance on /terminal.)
 - [ ] No simulated market evidence, invented metrics, or fallback mocks.
 - [ ] Contract authorization, expiry, replay protection and emergency behavior tested.
-- [ ] Authorized deployment and actual publication/consumption transaction evidence recorded; testnet clearly identified.
+- [x] Authorized deployment and actual publication/consumption transaction evidence recorded; testnet clearly identified. (Base Sepolia registry, guard and vault; receipts re-checked 2026-12-11; see /evidence.)
 - [ ] Build, type checks, meaningful tests, responsive/browser inspection and unavailable states verified.
 - [ ] Live URL works; documented limitations match the deployed implementation.
 - [ ] README/technical documentation links work; no unsupported partnership, security, adoption or prevented-loss claims.

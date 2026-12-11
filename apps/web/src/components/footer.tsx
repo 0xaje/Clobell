@@ -17,7 +17,7 @@ export function Footer() {
               Risk that knows <em className="font-serif font-normal italic">when the bell rings.</em>
             </p>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted">
-              Built for Base’s {SITE.hackathon.name} ({SITE.hackathon.track}). Read-only on mainnet; demo vaults run on Base Sepolia.
+              Built for Base’s {SITE.hackathon.name} ({SITE.hackathon.track}). Read-only on mainnet; the policy vault runs on Base Sepolia.
             </p>
             <div className="mt-7">
               <BellClock />

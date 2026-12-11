@@ -43,18 +43,18 @@ All value and debt arguments must be independently verified by the integrating a
 
 ## Reproducible tests
 
-From `contracts/`:
+From the repository root (one npm workspace install covers `contracts/`):
 
 ```
-npm ci
-npm run compile
-npm test
-npm audit
+npm install
+npm run compile:policy -w @clobell/contracts
+npm run test:policy -w @clobell/contracts
+npm run verify:policy:bytecode -w @clobell/contracts   # read-only Base Sepolia check
 ```
 
 The tests require an installed `anvil` executable, `ANVIL_PATH`, or the local Windows binary at `contracts/.tools/bin/anvil.exe`. Install Foundry using the [official installer](https://www.getfoundry.sh/introduction/installation/). This workspace installed Foundry v1.10.1 through official Windows foundryup; its Sigstore bundle and binary attestation checks succeeded. The tools directory is ignored by Git and is not portable deployment evidence.
 
-The test runner starts a fresh Anvil instance on a dynamically selected loopback port, chain ID 31337, Shanghai EVM, and stops it after tests. It never connects to a public network and never uses a real private key. Solidity compilation uses pinned solc 0.8.39, optimizer 200, Shanghai target. Ethers is pinned at 6.17.0; patched `ws` and `tmp` dependency overrides are pinned in the lockfile. Current logs are in `contracts/test-results/` and are engineering evidence only. Neither local EVM receipts nor controlled test inputs are displayed as actual financial activity.
+The test runner starts a fresh Anvil instance on a dynamically selected loopback port, chain ID 31337, Shanghai EVM, and stops it after tests. It never connects to a public network and never uses a real private key. Solidity compilation uses pinned solc 0.8.39, optimizer 200, Shanghai target. Ethers is pinned at 6.17.0; patched `ws` and `tmp` dependency overrides are pinned in the lockfile. In this monorepo, `contracts/` also holds the Hardhat risk-engine stack (`contracts/contracts`); the policy compiler writes to `contracts/policy-artifacts/` so the two never share an artifacts folder. Current logs are in `contracts/test-results/` and are engineering evidence only. Neither local EVM receipts nor controlled test inputs are displayed as actual financial activity.
 
 ## Authorized Base Sepolia deployment through Hatchway
 
@@ -69,9 +69,9 @@ Configure locally:
 - `CLOBELL_REGISTRY`: actual deployed Sepolia registry address, for publication only.
 
 ```
-npm run deploy:sepolia
+npm run deploy:policy:sepolia -w @clobell/contracts
 # After explicit deployment authorization and funding of the selected testnet wallet:
-npm run deploy:sepolia -- --broadcast
+npm run deploy:policy:sepolia -w @clobell/contracts -- --broadcast
 ```
 
 Without `--broadcast`, deployment prints a preflight plan and sends no transactions. Broadcasting deploys the registry with the connected account as owner, authorizes the specified publisher, enables the source asset identifier and deploys the consumer. Each successful transaction is recorded immediately under `contracts/deployments/`, so partial progress remains identifiable. Do not rerun a partially completed deployment blindly: inspect existing receipts and finish configuration of the existing registry. Source-code explorer verification is separate and is never claimed automatically.
@@ -91,8 +91,8 @@ For publication, prepare a real captured evidence envelope:
 The schema above documents input fields; it is not a usable market report. Use the implemented data and risk engines to populate actual values. `publish.mjs` loads the current onchain sequence, hashes exact input bytes, validates publication with an eth_call, and sends only with `--broadcast`:
 
 ```
-npm run publish:sepolia -- <actual-evidence.json>
-npm run publish:sepolia -- <actual-evidence.json> --broadcast
+npm run publish:policy:sepolia -w @clobell/contracts -- <actual-evidence.json>
+npm run publish:policy:sepolia -w @clobell/contracts -- <actual-evidence.json> --broadcast
 ```
 
 Keep the exact original evidence bytes to reproduce its hash. The recorded publication includes its source envelope and exact UTF-8 content. Expired observations must be refreshed, not restamped. Wallet approval, network gas, publisher authorization, actual bridge compatibility and source verification remain deployment gates. No mainnet or customer-fund deployment is authorized by these scripts.
@@ -104,8 +104,8 @@ Keep the exact original evidence bytes to reproduce its hash. The recorded publi
 The vault reads collateral, debt and a position revision from its own storage. The authorized publisher supplies the valuation and liquidity evidence. A borrow calls the consumer before increasing debt and transferring the settlement token. The authorization binds the chain, consumer, vault, borrower, asset, position revision, cap and evidence digest. A state change requires a new quote even if the balances later return to the same values. Position authorizations coexist for multiple borrowers and still depend on a valid asset-level report. Expiry, emergency mode, asset disablement, publisher revocation and one-time consumption can invalidate authorization.
 
 1. Verify issuer-published Base Sepolia collateral and settlement contracts before setting `CLOBELL_SEPOLIA_COLLATERAL` and `CLOBELL_SEPOLIA_SETTLEMENT`. The deployment verifies that the contracts are present and use eight and six decimals respectively. Those checks do not establish issuer identity.
-2. With a connected Base Sepolia Hatchway session, run `npm --prefix contracts run deploy:sepolia -- --with-vault` to inspect the configuration and then add `--broadcast` only for an authorized deployment.
-3. After a real vault position exists, collect fresh evidence with `npx tsx scripts/quote-position.ts VAULT BORROWER AMOUNT_USDC [AMOUNT_USDC ...]`. The command reads the vault state and retrieves Base Mainnet market observations. Save its output without editing the evidence. Quotes retain their original short expiry, so an expired quote needs to be regenerated.
+2. With a connected Base Sepolia Hatchway session, run `npm run deploy:policy:sepolia -w @clobell/contracts -- --with-vault` to inspect the configuration and then add `--broadcast` only for an authorized deployment.
+3. After a real vault position exists, collect fresh evidence with `npx tsx scripts/quote-position.ts VAULT BORROWER AMOUNT_USDC [AMOUNT_USDC ...]` from `apps/reference`. The command reads the vault state and retrieves Base Mainnet market observations. Save its output without editing the evidence. Quotes retain their original short expiry, so an expired quote needs to be regenerated.
 4. Publish an asset-level policy using the existing publisher and run `node contracts/scripts/publish.mjs EVIDENCE.json --position` to check the position-specific commitment. Add `--broadcast` for an authorized publication. The publisher checks the current position and rejects stale or historical artifacts. The borrower calls `borrow` with the amount, quoted collateral value, approved cap and published market digest before expiration.
 5. Verify success with the actual receipt and balances. Retain the rejection as an explicitly identified read-only call or reverted transaction, as applicable.
 

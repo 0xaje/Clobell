@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { ASSETS, BASE_CONTRACTS, DEFAULT_PARAMS, explorerAddress, FLAG_BITS, FLAG_COPY, shortAddress } from '@clobell/sdk';
 import { ArrowUpRight } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -6,6 +7,7 @@ import { DocsNav } from '@/components/docs-nav';
 import { PageHero } from '@/components/page-hero';
 import { Container, STATE_COLOR, Tag } from '@/components/ui';
 import { getDeployment } from '@/lib/deployments';
+import { CONTRACTS as POLICY_CONTRACTS } from '@/lib/evidence';
 import { highlight } from '@/lib/highlight';
 import { SNIPPETS } from '@/lib/snippets';
 
@@ -354,7 +356,23 @@ export default async function DevelopersPage() {
             <H2 id="addresses" kicker="Operate">
               Addresses
             </H2>
-            <h3 className="mt-8 text-[15px] font-semibold">Clobell contracts</h3>
+            <h3 className="mt-8 text-[15px] font-semibold">Policy registry stack · Base Sepolia</h3>
+            <p className="mt-2 text-[14px] text-muted">
+              Deployed. Use <code className="font-mono text-[13px] text-fg">effectivePolicy(asset)</code> on the registry, never the raw report. Receipts and bytecode checks are on{' '}
+              <Link href="/evidence" className="link-underline text-fg-2">Evidence</Link>.
+            </p>
+            <Table head={['Contract', 'Address']}>
+              {POLICY_CONTRACTS.map((c) => (
+                <tr key={c.name}>
+                  <td>{c.name}</td>
+                  <td>
+                    <Addr a={c.address} chainId={84532} />
+                  </td>
+                </tr>
+              ))}
+            </Table>
+
+            <h3 className="mt-10 text-[15px] font-semibold">Risk engine stack</h3>
             {d ? (
               <Table head={['Contract', 'Address']}>
                 {[
