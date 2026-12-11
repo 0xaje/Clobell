@@ -38,19 +38,23 @@ export function BandGauge({ a }: { a: LiveAssetSnapshot }) {
   return (
     <div className="select-none">
       <div className="relative h-36">
-        {/* cap range */}
-        <motion.div
-          className="hatch absolute top-10 h-14 rounded-md border border-dashed border-line-strong"
-          initial={false}
-          animate={{ left: `${X(capLo)}%`, width: `${X(capHi) - X(capLo)}%` }}
-          transition={{ type: 'spring', stiffness: 120, damping: 22 }}
-        />
-        <div className="absolute top-[108px] font-mono text-[10px] text-faint" style={{ left: `${X(capLo)}%` }}>
-          cap −{fmtBps(r.capBps, { dp: 1 })}
-        </div>
-        <div className="absolute top-[108px] -translate-x-full font-mono text-[10px] text-faint" style={{ left: `${X(capHi)}%` }}>
-          +{fmtBps(r.capBps, { dp: 1 })}
-        </div>
+        {/* cap range: only meaningful while the reference is frozen */}
+        {r.capBps > 0 && (
+          <>
+            <motion.div
+              className="hatch absolute top-10 h-14 rounded-md border border-dashed border-line-strong"
+              initial={false}
+              animate={{ left: `${X(capLo)}%`, width: `${X(capHi) - X(capLo)}%` }}
+              transition={{ type: 'spring', stiffness: 120, damping: 22 }}
+            />
+            <div className="absolute top-[118px] font-mono text-[10px] text-faint" style={{ left: `${X(capLo)}%` }}>
+              cap −{fmtBps(r.capBps, { dp: 1 })}
+            </div>
+            <div className="absolute top-[118px] -translate-x-full font-mono text-[10px] text-faint" style={{ left: `${X(capHi)}%` }}>
+              +{fmtBps(r.capBps, { dp: 1 })}
+            </div>
+          </>
+        )}
 
         {/* band */}
         <motion.div

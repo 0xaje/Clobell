@@ -68,6 +68,8 @@ export function GapChart({ w, compact = false }: { w: WeekendReplay; compact?: b
 
   const { x, y } = geo;
   const hp = hover !== null ? geo.valid[hover] : null;
+  // Is the Monday 9:30 print drawn above the reopen print? (SVG y grows downward.)
+  const mondayAbove = !!(w.mondayOpen && w.reopenPrint && w.mondayOpen.price >= w.reopenPrint.price);
 
   return (
     <div className="relative">
@@ -146,12 +148,12 @@ export function GapChart({ w, compact = false }: { w: WeekendReplay; compact?: b
         {!compact &&
           geo.valid.map((p, i) => <circle key={p.t} cx={x(p.t)} cy={y(p.dex!)} r={hover === i ? 5 : 2.6} fill={p.state ? STATE_COLOR[p.state] : 'var(--chain)'} stroke="var(--bg)" strokeWidth="1.5" />)}
 
-        {/* Reopen + Monday prints */}
+        {/* Reopen + Monday prints. Labels go on opposite sides so they never collide. */}
         {w.reopenPrint && (
           <g>
             <circle cx={x(w.reopenPrint.updatedAt)} cy={y(w.reopenPrint.price)} r={compact ? 3 : 6} fill="var(--fg)" stroke="var(--bg)" strokeWidth="2" />
             {!compact && (
-              <text x={x(w.reopenPrint.updatedAt) + 9} y={y(w.reopenPrint.price) - 8} className="fill-fg font-mono" fontSize="10.5">
+              <text x={x(w.reopenPrint.updatedAt) + 9} y={y(w.reopenPrint.price) + (mondayAbove ? 18 : -8)} className="fill-fg font-mono" fontSize="10.5">
                 reopen {fmtUsd(w.reopenPrint.price)}
               </text>
             )}
@@ -160,7 +162,7 @@ export function GapChart({ w, compact = false }: { w: WeekendReplay; compact?: b
         {!compact && w.mondayOpen && w.mondayOpen.updatedAt < geo.t1 && (
           <g>
             <rect x={x(w.mondayOpen.updatedAt) - 4.5} y={y(w.mondayOpen.price) - 4.5} width="9" height="9" fill="var(--ember)" transform={`rotate(45 ${x(w.mondayOpen.updatedAt)} ${y(w.mondayOpen.price)})`} />
-            <text x={x(w.mondayOpen.updatedAt) - 8} y={y(w.mondayOpen.price) + 18} textAnchor="end" className="fill-muted font-mono" fontSize="10">
+            <text x={x(w.mondayOpen.updatedAt) - 8} y={y(w.mondayOpen.price) + (mondayAbove ? -10 : 18)} textAnchor="end" className="fill-muted font-mono" fontSize="10">
               9:30 open {fmtUsd(w.mondayOpen.price)}
             </text>
           </g>

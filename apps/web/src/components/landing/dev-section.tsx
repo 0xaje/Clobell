@@ -48,7 +48,7 @@ export async function DevSection() {
               </div>
             </Reveal>
           </div>
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} className="min-w-0">
             <CodeTabs
               tabs={[
                 { id: 'sol', label: 'Solidity', file: 'StockLendingMarket.sol', html: sol, raw: SNIPPETS.solidity },

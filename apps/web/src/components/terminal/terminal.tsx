@@ -19,7 +19,7 @@ const TONE: Record<'info' | 'warn' | 'danger' | 'good', string> = { info: 'var(-
 
 function Card({ title, children, className, right }: { title: string; children: React.ReactNode; className?: string; right?: React.ReactNode }) {
   return (
-    <section className={cn('panel-solid p-5 sm:p-6', className)}>
+    <section className={cn('panel-solid min-w-0 p-5 sm:p-6', className)}>
       <div className="mb-5 flex items-center justify-between gap-3">
         <h2 className="eyebrow">{title}</h2>
         {right}
@@ -168,7 +168,7 @@ function StateCard({ a }: { a: LiveAssetSnapshot }) {
   const r = a.report;
   const color = STATE_COLOR[r.state];
   return (
-    <section className="panel-solid relative overflow-hidden p-6 sm:p-8 lg:col-span-8">
+    <section className="panel-solid relative min-w-0 overflow-hidden p-6 sm:p-8 lg:col-span-8">
       <div className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full blur-3xl" style={{ background: `color-mix(in oklab, ${color} 16%, transparent)` }} />
       <div className="relative flex flex-wrap items-start justify-between gap-4">
         <div>

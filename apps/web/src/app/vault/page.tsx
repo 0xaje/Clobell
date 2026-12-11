@@ -131,7 +131,7 @@ export default async function VaultPage() {
               when an action is off.
             </p>
           </div>
-          <div className="panel-solid overflow-hidden p-1">
+          <div className="panel-solid min-w-0 overflow-hidden p-1">
             <div className="shiki-wrap overflow-x-auto p-5 text-[13px]" dangerouslySetInnerHTML={{ __html: code }} />
           </div>
         </section>

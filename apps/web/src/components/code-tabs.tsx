@@ -18,7 +18,7 @@ export function CodeTabs({ tabs, className }: { tabs: CodeTab[]; className?: str
   const [copied, setCopied] = useState(false);
   const tab = tabs.find((t) => t.id === active)!;
   return (
-    <div className={cn('panel-solid overflow-hidden', className)}>
+    <div className={cn('panel-solid min-w-0 overflow-hidden', className)}>
       <div className="flex items-center justify-between gap-3 border-b border-line px-3 py-2">
         <div className="flex items-center gap-1">
           {tabs.map((t) => (
