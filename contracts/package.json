@@ -14,7 +14,8 @@
     "compile:policy": "node scripts/compile.mjs",
     "test:policy": "node scripts/test.mjs",
     "deploy:policy:sepolia": "node scripts/deploy.mjs",
-    "publish:policy:sepolia": "node scripts/publish.mjs"
+    "publish:policy:sepolia": "node scripts/publish.mjs",
+    "verify:policy:bytecode": "node scripts/verify-bytecode.mjs"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox-viem": "5.0.7",

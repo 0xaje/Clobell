@@ -14,6 +14,7 @@ export const NAV = [
   { href: '/gaps', label: 'Gap Lab', blurb: 'Weekend DEX vs Friday close, reconstructed on-chain' },
   { href: '/simulator', label: 'Scenario Lab', blurb: 'Three vaults, five weekends, one engine' },
   { href: '/vault', label: 'Vault', blurb: 'The protected lending vault on Base Sepolia' },
+  { href: '/evidence', label: 'Evidence', blurb: 'Sepolia receipts, live registry read, bytecode checks' },
   { href: '/developers', label: 'Developers', blurb: 'SDK, Solidity interface and adapters' },
 ] as const;
 
@@ -23,6 +24,7 @@ export const FOOTER_LINKS = {
     { href: '/gaps', label: 'Weekend Gap Lab' },
     { href: '/simulator', label: 'Scenario Lab' },
     { href: '/vault', label: 'Demo Vault' },
+    { href: '/evidence', label: 'Evidence' },
   ],
   Build: [
     { href: '/developers', label: 'Developer docs' },

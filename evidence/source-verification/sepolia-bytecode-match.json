@@ -1,0 +1,64 @@
+{
+  "kind": "Runtime bytecode comparison (read-only)",
+  "recordedAt": "2026-12-11T23:07:12.333Z",
+  "chainId": 84532,
+  "rpc": "https://sepolia.base.org",
+  "block": 70542815,
+  "compiler": "0.8.39+commit.ce47f2c8.Emscripten.clang",
+  "settings": "solc-js, optimizer 200, evmVersion shanghai (contracts/scripts/compile.mjs)",
+  "method": "Zero bytes in local deployedBytecode are immutable placeholders; bytes inside the CBOR tail are the metadata hash. Any other difference is an executable-code mismatch.",
+  "results": {
+    "ClobellPolicyRegistry": {
+      "address": "0x2790567bCdA65648b89177581A9F95730Ca247dF",
+      "localBytes": 6379,
+      "deployedBytes": 6379,
+      "sameLength": true,
+      "differingBytes": {
+        "immutablePlaceholders": 0,
+        "metadataHash": 0,
+        "executableCode": 0
+      },
+      "executableCodeMatches": true,
+      "exactMatch": true
+    },
+    "ClobellPolicyConsumer": {
+      "address": "0x4AF9Fc72A81674bB2E86678906B49DB007EF22De",
+      "localBytes": 3595,
+      "deployedBytes": 3595,
+      "sameLength": true,
+      "differingBytes": {
+        "immutablePlaceholders": 100,
+        "metadataHash": 32,
+        "executableCode": 0
+      },
+      "executableCodeMatches": true,
+      "exactMatch": false
+    },
+    "ClobellReferenceVault": {
+      "address": "0xEb7897b13019c41311f520025E6B18c67de4e73D",
+      "localBytes": 4566,
+      "deployedBytes": 4566,
+      "sameLength": true,
+      "differingBytes": {
+        "immutablePlaceholders": 200,
+        "metadataHash": 32,
+        "executableCode": 0
+      },
+      "executableCodeMatches": true,
+      "exactMatch": false
+    },
+    "ClobellSepoliaDemo": {
+      "address": "0x0F8E29b86159c363878A06EA98cCEFd1177DD1F9",
+      "localBytes": 4356,
+      "deployedBytes": 4356,
+      "sameLength": true,
+      "differingBytes": {
+        "immutablePlaceholders": 480,
+        "metadataHash": 32,
+        "executableCode": 0
+      },
+      "executableCodeMatches": true,
+      "exactMatch": false
+    }
+  }
+}

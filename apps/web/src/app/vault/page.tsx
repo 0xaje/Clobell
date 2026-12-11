@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
-import { Check, Terminal as TerminalIcon } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, Check, Terminal as TerminalIcon } from 'lucide-react';
 import { PageHero } from '@/components/page-hero';
 import { Container, SectionHeading, Tag } from '@/components/ui';
+import { BorrowingPreview } from '@/components/vault/borrowing-preview';
 import { PositionSandbox } from '@/components/vault/position-sandbox';
 import { VaultLive } from '@/components/vault/vault-live';
 import { getDeployment } from '@/lib/deployments';
 import { highlight } from '@/lib/highlight';
+import { LIFECYCLE, txUrl } from '@/lib/evidence';
 
 export const metadata: Metadata = {
   title: 'Demo Vault',
@@ -55,7 +58,8 @@ export default async function VaultPage() {
         lede="ClobellLendingVault is a minimal single-collateral market deployed three times, identical except for where it gets its price. Use it on Base Sepolia, or run your own position through a simulated weekend right here."
       >
         <div className="flex flex-wrap gap-2">
-          <Tag tone={d ? 'good' : 'warn'}>{d ? 'Live on Base Sepolia' : 'Testnet deploy pending'}</Tag>
+          <Tag tone="good">Policy vault live on Base Sepolia</Tag>
+          <Tag tone={d ? 'good' : 'warn'}>{d ? 'Risk-engine vaults live' : 'Risk-engine vaults: deploy pending'}</Tag>
           <Tag>Demo tokens only · no value</Tag>
           <Tag>Not audited</Tag>
         </div>
@@ -75,6 +79,37 @@ export default async function VaultPage() {
           ))}
         </section>
 
+        <section id="preview" className="scroll-mt-28">
+          <SectionHeading
+            eyebrow="Borrowing preview"
+            title="How much can this position really borrow?"
+            lede="A loan-to-value rule says one number. The pool a liquidator would have to sell into says another. Here are both, at one pinned Base mainnet block."
+          />
+          <div className="mt-10">
+            <BorrowingPreview />
+          </div>
+        </section>
+
+        <section>
+          <SectionHeading
+            eyebrow="Already on chain"
+            title="The policy vault, borrowed and repaid."
+            lede="ClobellReferenceVault runs every borrow through the policy registry’s guard with a liquidity-checked cap. It has already completed a full cycle on Base Sepolia."
+          />
+          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {LIFECYCLE.filter((s) => ['vault', 'deposit', 'borrow', 'repay'].includes(s.key)).map((s) => (
+              <a key={s.key} href={txUrl(s.hash)} target="_blank" rel="noreferrer" className="panel-solid group p-5 transition-colors hover:border-line-strong">
+                <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-faint">block {s.block.toLocaleString('en-US')}</div>
+                <div className="mt-2 text-[15px] font-medium group-hover:text-ember">{s.title}</div>
+                <div className="mt-2 font-mono text-[12px] text-muted">{s.hash.slice(0, 10)}…{s.hash.slice(-6)} ↗</div>
+              </a>
+            ))}
+          </div>
+          <Link href="/evidence#lifecycle" className="link-underline mt-6 inline-flex items-center gap-1.5 text-[14px] text-fg-2 hover:text-fg">
+            Every step, the live registry read and the bytecode checks <ArrowRight className="size-3.5" />
+          </Link>
+        </section>
+
         <section>
           <SectionHeading eyebrow="On-chain" title="Use the vaults" lede="Mint demo collateral, deposit, borrow and watch each vault’s quote move with the engine." />
           <div className="mt-10">
@@ -84,7 +119,7 @@ export default async function VaultPage() {
               <div className="panel-solid grid gap-8 p-8 lg:grid-cols-[1fr_1fr]">
                 <div>
                   <Tag tone="warn">Pending deploy</Tag>
-                  <h3 className="mt-4 font-display text-[26px] font-semibold tracking-tight">The Sepolia contracts aren’t deployed from this build yet.</h3>
+                  <h3 className="mt-4 font-display text-[26px] font-semibold tracking-tight">The risk-engine vaults aren’t deployed from this build yet.</h3>
                   <p className="mt-3 text-[14px] leading-relaxed text-muted">
                     The UI reads every address from the environment the deploy script prints, so it never points at a contract we didn’t deploy. Once they are set, this panel
                     becomes a live wallet flow:
