@@ -1,0 +1,29 @@
+import { Cta } from '@/components/landing/cta';
+import { DevSection } from '@/components/landing/dev-section';
+import { EngineFlow } from '@/components/landing/engine-flow';
+import { Faq } from '@/components/landing/faq';
+import { Hero } from '@/components/landing/hero';
+import { Integrations } from '@/components/landing/integrations';
+import { Problem } from '@/components/landing/problem';
+import { ScenarioTeaser } from '@/components/landing/scenario-teaser';
+import { States } from '@/components/landing/states';
+import { TickerTape } from '@/components/landing/ticker-tape';
+import { WeekendStory } from '@/components/landing/weekend-story';
+
+export default function Home() {
+  return (
+    <>
+      <Hero />
+      <TickerTape />
+      <Problem />
+      <WeekendStory />
+      <States />
+      <EngineFlow />
+      <ScenarioTeaser />
+      <DevSection />
+      <Integrations />
+      <Faq />
+      <Cta />
+    </>
+  );
+}
