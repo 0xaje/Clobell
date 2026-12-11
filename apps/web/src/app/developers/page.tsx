@@ -41,10 +41,10 @@ const API: Array<{ fn: string; sol: string; ts: string; what: string }> = [
 ];
 
 const STATES = [
-  { s: 'NORMAL' as const, code: 0, enter: 'Fresh reference, sequencer up, no hard flags.', borrow: 'Yes', withdraw: 'Yes', liq: 'Standard (band-gated if the reference isn’t fresh)', haircut: '—', bits: '0b00111' },
-  { s: 'CAUTION' as const, code: 1, enter: 'Frozen reference with usable depth, or confidence below 70.', borrow: 'Yes, at lower bound', withdraw: 'Yes', liq: 'Band-gated at upper bound', haircut: '500 bps', bits: '0b01011' },
-  { s: 'PROTECTION' as const, code: 2, enter: 'Thin depth, manipulation evidence, stale reference, sequencer down or confidence below 45.', borrow: 'No', withdraw: 'No', liq: 'Paused, or band-gated if the move is sustained and clean', haircut: '1,000 bps', bits: '0b10000' },
-  { s: 'REOPENING' as const, code: 3, enter: 'First hour after the reference resumes, until a fresh round lands.', borrow: 'No', withdraw: 'No', liq: 'Band-gated if a fresh round landed, else paused', haircut: '500 bps', bits: '0b01000' },
+  { s: 'NORMAL' as const, code: 0, enter: 'Fresh reference with no hard flags, or a frozen reference with a calm, deep, agreeing blend.', borrow: 'Yes', withdraw: 'Yes', liq: 'Standard (band-gated if the reference isn’t fresh)', haircut: '—', bits: '0b00111' },
+  { s: 'CAUTION' as const, code: 1, enter: 'Frozen reference and an uncertain blend: confidence below 70, cap binding, venues disagreeing, a sustained move, or divergence past half the cap.', borrow: 'Yes, at lower bound', withdraw: 'Yes', liq: 'Band-gated at upper bound', haircut: '500 bps', bits: '0b01011' },
+  { s: 'PROTECTION' as const, code: 2, enter: 'Thin depth, manipulation, a hard flag (missing or stale reference, sequencer) or confidence below 45. A clean sustained move stays in CAUTION.', borrow: 'No', withdraw: 'No', liq: 'Paused, or band-gated if the move is sustained and clean', haircut: '1,000 bps', bits: '0b10000' },
+  { s: 'REOPENING' as const, code: 3, enter: 'Within an hour of the reference resuming.', borrow: 'No', withdraw: 'No', liq: 'Band-gated if a fresh round landed, else paused', haircut: '500 bps', bits: '0b01000' },
 ];
 
 const ACTIONS = [

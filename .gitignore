@@ -43,3 +43,6 @@ Thumbs.db
 .hallmark/
 
 contracts/deployments/31337.json
+
+# local agent/preview tooling
+.claude/
