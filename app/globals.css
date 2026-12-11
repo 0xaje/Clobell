@@ -101,5 +101,6 @@ pre {padding:var(--space-lg);background:var(--color-paper-3);color:var(--color-i
 :root { --color-paper:#010206; --color-paper-2:#090e13; --color-paper-3:#030408; --color-ink:#f4f6fb; --color-ink-2:#dadfe9; --color-muted:#b4bccc; --color-rule:#2a3446; --color-rule-2:#202838; --color-accent:#f4f6fb; --color-accent-ink:#010206; --color-accent-2:#a6caff; --color-focus:#a6caff; --font-display:system-ui, sans-serif; --font-body:var(--font-display); }
 .masthead {min-height:72px;gap:var(--space-lg);justify-content:space-between;}
 .masthead nav,.footer nav {gap:var(--space-md);}
+@media(max-width:40rem){.masthead nav{justify-content:flex-start;column-gap:var(--space-md);row-gap:0}}
 main p.measure {overflow-wrap:anywhere;}
 .preview-case {scroll-margin-top:var(--space-xl);}

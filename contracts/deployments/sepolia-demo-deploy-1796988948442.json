@@ -1,0 +1,13 @@
+{
+  "recordedAt": "2026-12-11T11:35:48.442Z",
+  "chainId": 84532,
+  "label": "sepolia-demo-deploy",
+  "transactionHash": "0x456be2f60e4e79123be3bbf36da9a34088d5142a8446ce4e325d31579ed0701a",
+  "blockNumber": 70335392,
+  "blockHash": "0x128bd3bb41448662a30468f08a40bfe4f65ac6142c00e80bf208ea398f3388d4",
+  "contractAddress": "0x0F8E29b86159c363878A06EA98cCEFd1177DD1F9",
+  "from": "0xbf6301D7bca9F23A63A2d1Ed513d5120Dbb2288E",
+  "to": null,
+  "gasUsed": "2046742",
+  "logs": []
+}

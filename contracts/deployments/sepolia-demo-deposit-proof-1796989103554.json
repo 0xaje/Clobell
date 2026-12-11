@@ -1,0 +1,25 @@
+{
+  "recordedAt": "2026-12-11T11:38:23.554Z",
+  "chainId": 84532,
+  "kind": "Confirmed onchain collateral deposit",
+  "actor": "0x0F8E29b86159c363878A06EA98cCEFd1177DD1F9",
+  "vault": "0xEb7897b13019c41311f520025E6B18c67de4e73D",
+  "transactionHash": "0x499bcfaf55d99eb6f34611c7e6d7f87220790f45b11c5363c7a492b43d2b47a8",
+  "blockNumber": 70336168,
+  "beforeBlock": 70336109,
+  "before": {
+    "collateral": "0",
+    "debt": "0",
+    "revision": "0",
+    "actorUsdc": "0",
+    "reserveUsdc": "0"
+  },
+  "after": {
+    "collateral": "5000000",
+    "debt": "0",
+    "revision": "1",
+    "actorUsdc": "0",
+    "reserveUsdc": "0"
+  },
+  "amountRaw": "5000000"
+}

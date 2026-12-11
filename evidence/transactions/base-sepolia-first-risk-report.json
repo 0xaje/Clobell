@@ -1,0 +1,45 @@
+{
+  "verifiedAt": "2026-12-11T09:35:19.170Z",
+  "registry": "0x2790567bCdA65648b89177581A9F95730Ca247dF",
+  "publicationTransaction": "0x0e6d3fae796b5a528d82324194ef3ff3fe805d793aaadd3e1bc72b0055291eda",
+  "publicationBlock": 70298880,
+  "publicationBlockHash": "0x8c6d988c51f6c38cec49bf7356d118b38e3812e85210814b5c0884a21cfe0129",
+  "publicationBlockTimestamp": "2026-12-11T09:34:04.000Z",
+  "publisher": "0xbf6301D7bca9F23A63A2d1Ed513d5120Dbb2288E",
+  "destinationChainId": 84532,
+  "asset": "0xb20000000000000000000078ee7ce2fE4908108C",
+  "sequence": 1,
+  "publishedState": "PROTECTION",
+  "contractMaxBorrowBps": 0,
+  "contractHaircutBps": 10000,
+  "evidenceHash": "0xd9c72b6892e765e9c06f232a5a1bdb8dfd9fa215f296ea82dc6495285862b00e",
+  "observedAt": "2026-12-11T09:33:39.000Z",
+  "validUntil": "2026-12-11T09:34:09.000Z",
+  "market": {
+    "network": "Base Mainnet",
+    "chainId": 8453,
+    "block": 68956217,
+    "blockHash": "0xac6afaa5c2b8ccc049e9f6d403489c16abdd5fdaccb183d2f2ada9e7896691ce",
+    "collateralAmountNVDAc": "1",
+    "referencePriceUsdPerToken": "124.83711872",
+    "executableQuoteUsdc": "23.929241",
+    "executionDiscountToNavBps": 8084,
+    "referenceAddress": "0x04689a41629776563E6822F76f2e57D148d28513",
+    "quoterAddress": "0x514c8B5f54112481E28028F1166Bd78501089259",
+    "verifiedByRepeatingSameBlockReadOnlyCalls": true
+  },
+  "verification": {
+    "publicationReceipt": "confirmed",
+    "event": "PolicyPublished",
+    "publishedBeforeExpiry": true,
+    "currentPolicyValid": false,
+    "policyPage": {
+      "url": "http://127.0.0.1:3000/policy",
+      "status": 200,
+      "showsExactReportDigest": true,
+      "validAtPageQuery": false
+    }
+  },
+  "sourceFile": "contracts/deployments/publication-source-1796981645214.json",
+  "transactionFile": "contracts/deployments/policy-publication-1796981645212.json"
+}

@@ -1,9 +1,12 @@
 import Link from 'next/link';
 import StockOrbit from './stock-orbit';
 import StockIcon from './stock-icon';
+import ExecutionEvidence from './execution-evidence';
 import {stocks,stockSource} from '@/lib/stocks';
 import {borrowingEvidence as evidence,borrowingDifference,formatUsdc,policyPercent} from '@/lib/borrowing-evidence';
 import './landing.css';
+
+export const dynamic = 'force-dynamic';
 
 export default function Page() {
   return <main id="main" className="landing">
@@ -12,7 +15,10 @@ export default function Page() {
       <div className="landing-intro container">
         <h1>The market closes.<br/>Risk doesn’t.</h1>
         <p>See what market liquidity lets you borrow.</p>
-        <Link className="button landing-primary" href="/borrowing-preview">Try Clobell</Link>
+        <div className="landing-actions">
+          <Link className="button landing-primary" href="/borrowing-preview">Try Clobell</Link>
+          <a className="button quiet" href="#proof">Verify the evidence</a>
+        </div>
         <small>No wallet needed</small>
       </div>
     </section>
@@ -40,7 +46,7 @@ export default function Page() {
 
     <section className="landing-proof container" aria-labelledby="proof-title">
       <h2 id="proof-title">Where the borrowing limit changes</h2>
-      <p>Both requests fit the conventional limit. Only the smaller request satisfies the tested liquidity policy.</p>
+      <p>Both requests fit the conventional limit. The smaller request passes the liquidity check. The full risk policy blocked new borrowing at this snapshot.</p>
       <dl className="preview-columns">
         <div className="metric"><dt>Conventional limit</dt><dd>{formatUsdc(evidence.conventionalRaw)} USDC</dd></div>
         <div className="metric"><dt>Liquidity-adjusted cap</dt><dd>{formatUsdc(evidence.capRaw)} USDC</dd></div>
@@ -51,6 +57,8 @@ export default function Page() {
         <Link href="/borrowing-preview#stress-assumptions">Inspect evidence and assumptions</Link>
       </div>
     </section>
+
+    <ExecutionEvidence/>
 
     <section id="stocks" className="landing-proof container" aria-labelledby="stocks-title">
       <h2 id="stocks-title">Explore stocks on Base</h2>

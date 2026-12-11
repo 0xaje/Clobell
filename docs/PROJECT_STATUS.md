@@ -18,3 +18,31 @@ Implemented no-wallet landing entry, pinned market observations and position-bou
 ### Vault connection
 
 Added a testnet-only reference vault, independent position authorizations and a publisher path that uses the guard's exact commitment. No verified Base Sepolia NVDAc collateral asset or activated Hatchway wallet is recorded. The lending contract has no interest or liquidation implementation. Keep the existing borrowing preview labeled historical and the test setup explicitly local until public receipts are available.
+
+## Registry and policy guard deployed
+
+On 11 December 2026, Hatchway deployed the policy registry and the policy guard to Base Sepolia (chain ID 84532), authorized the connected publisher, and enabled the Base Mainnet NVDAc asset identifier. All four receipts and both runtime bytecodes were verified against the Base Sepolia RPC. See [deployment verification](../evidence/deployments/base-sepolia-registry-consumer.json).
+
+The registry accepted the first NVDAc risk report at Base Sepolia block 70298880. It recorded PROTECTION from fresh Base Mainnet block 68956217. The local policy page displayed the confirmed report and its expiry status. At that checkpoint, the reference vault was still local. See [first risk report verification](../evidence/transactions/base-sepolia-first-risk-report.json).
+
+## Judge navigation and public evidence
+
+The primary navigation includes Borrowing preview and Onchain policy. Try Clobell opens the historical borrowing demo without a wallet. The policy page exposes deployment and lifecycle evidence as confirmed state becomes available.
+
+The project issued one capped unit of CLNVDT test collateral through the Base B20 factory on Base Sepolia. The [creation transaction](https://sepolia.basescan.org/tx/0x5eab0b20bb420fa221bc5d577307651445d4c3073eb8031410d167854f19a03b) confirmed at block 70324395. The token has eight decimals and no equity claim. The vault's market evidence refers to verified Base mainnet NVDAc.
+
+See the [judge guide](JUDGE_GUIDE.md) for the verification path, risk assumptions and study limitations.
+
+The Sepolia reference vault and its single-operator proof contract passed the local lifecycle tests. The first two Hatchway deployment requests timed out. A public Base Sepolia check at block 70329107 found no deployment from either request.
+
+## Confirmed Base Sepolia vault and collateral
+
+The retried Hatchway deployment confirmed at block 70335392. A deposit of 0.05 CLNVDT confirmed at block 70336168, and the vault received 0.50 test USDC for borrowing. The [vault evidence file](../evidence/transactions/base-sepolia-vault.json) records these actual events.
+
+The public Vault page connects browser wallets, reads their own Base Sepolia positions, and requests wallet approval for each transaction. A separate registry publisher has a small testnet gas allowance for genuine market and position authorizations. The borrowing preflight blocks when the NVDAc reference exceeds its one-hour freshness limit. Repayment and withdrawals use the existing vault rules.
+
+## Confirmed Base Sepolia borrowing and repayment
+
+After the NVDAc reference refreshed, the Hatchway operator borrowed 0.25 test USDC in block 70348027 using market evidence from Base mainnet block 69005370. The borrow mined five seconds before the report expired. The same position repaid 0.25 test USDC in block 70348504, leaving zero debt and restoring the reserve to 0.50 test USDC. A separate read-only call for 0.250001 test USDC reproduced `LiquidityCapExceeded` at its pinned Sepolia block.
+
+Both successful receipts appear under **Verify the evidence** on the public landing page and in the [vault evidence](../evidence/transactions/base-sepolia-vault.json). The [independent lifecycle verification](../evidence/test-results/sepolia-vault-live-lifecycle.json) records the receipt, balance and read-only checks.

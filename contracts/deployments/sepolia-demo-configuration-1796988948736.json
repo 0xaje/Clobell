@@ -1,0 +1,15 @@
+{
+  "recordedAt": "2026-12-11T11:35:48.736Z",
+  "chainId": 84532,
+  "actor": "0x0F8E29b86159c363878A06EA98cCEFd1177DD1F9",
+  "vault": "0xEb7897b13019c41311f520025E6B18c67de4e73D",
+  "operator": "0xbf6301D7bca9F23A63A2d1Ed513d5120Dbb2288E",
+  "registry": "0x2790567bCdA65648b89177581A9F95730Ca247dF",
+  "consumer": "0x4AF9Fc72A81674bB2E86678906B49DB007EF22De",
+  "collateral": "0xB20000000000000000000016337112fD80F32De7",
+  "settlement": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+  "sourceAsset": "0xb20000000000000000000078ee7ce2fE4908108C",
+  "compiler": "0.8.39+commit.ce47f2c8.Emscripten.clang",
+  "transactionHash": "0x456be2f60e4e79123be3bbf36da9a34088d5142a8446ce4e325d31579ed0701a",
+  "blockNumber": 70335392
+}

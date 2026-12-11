@@ -1,0 +1,53 @@
+{
+  "recordedAt": "2026-12-11T09:28:04.503Z",
+  "network": "Base Sepolia",
+  "chainId": 84532,
+  "sourceChainId": 8453,
+  "registry": "0x2790567bCdA65648b89177581A9F95730Ca247dF",
+  "consumer": "0x4AF9Fc72A81674bB2E86678906B49DB007EF22De",
+  "owner": "0xbf6301D7bca9F23A63A2d1Ed513d5120Dbb2288E",
+  "publisher": "0xbf6301D7bca9F23A63A2d1Ed513d5120Dbb2288E",
+  "enabledSourceAsset": "0xb20000000000000000000078ee7ce2fE4908108C",
+  "compiler": "0.8.39+commit.ce47f2c8.Emscripten.clang",
+  "runtimeBytecodeHashes": {
+    "registry": "0x332075712a9937966076f99288d49e953ab0fffc4dd5339f1c58b5483786db1f",
+    "consumer": "0xbbd25bb9cd04abc05ce9577f28e86f5ccd97c8654c994e1d1b9de6fe03f3a62b"
+  },
+  "verification": {
+    "rpc": "https://sepolia.base.org",
+    "successfulReceipts": 4,
+    "runtimeMatchesLocalCompiler": true,
+    "publisherAuthorized": true,
+    "sourceAssetEnabled": true,
+    "consumerRegistry": "0x2790567bCdA65648b89177581A9F95730Ca247dF",
+    "policySequence": "0",
+    "policyValid": false,
+    "explorerSourceVerification": "not submitted"
+  },
+  "transactions": [
+    {
+      "label": "registry-deployment",
+      "hash": "0x5e05c6bfdb631ac3977e7ebbdfa99abd2b107d51deefe2b6f3b4f3442d3c88c7",
+      "block": 70296671,
+      "receiptFile": "contracts/deployments/registry-deployment-1796981203605.json"
+    },
+    {
+      "label": "publisher-authorization",
+      "hash": "0xe95e7fb32dfd0ebbb2b8d7e96f2baaead9d45420eb0ff4ba612a2c950fc9f644",
+      "block": 70296759,
+      "receiptFile": "contracts/deployments/publisher-authorization-1796981221510.json"
+    },
+    {
+      "label": "asset-authorization",
+      "hash": "0x08164c6c19ee1235562df6ad295262376098211b3ebe686dd58ff0e1d09ede31",
+      "block": 70296815,
+      "receiptFile": "contracts/deployments/asset-authorization-1796981232287.json"
+    },
+    {
+      "label": "consumer-deployment",
+      "hash": "0x5898b69472c4a1729cadda74fb74fe9ba304bcbfec494153edcd6f8cbd646b14",
+      "block": 70296867,
+      "receiptFile": "contracts/deployments/consumer-deployment-1796981242663.json"
+    }
+  ]
+}

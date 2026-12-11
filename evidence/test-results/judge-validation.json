@@ -1,0 +1,81 @@
+{
+  "chainId": 84532,
+  "publicJudgeUrl": "https://patrol-latinas-fees-pays.trycloudflare.com",
+  "evidenceApi": "/api/sepolia-evidence",
+  "hosting": "Cloudflare Quick Tunnel to the Clobell production build on its loopback port. Availability depends on the host and tunnel process.",
+  "verifiedBy": "Chrome, Hallmark, npm and Base public JSON-RPC",
+  "checks": {
+    "build": {
+      "command": "npm run build -- --webpack",
+      "status": "passed"
+    },
+    "lint": {
+      "command": "npm run lint",
+      "status": "passed"
+    },
+    "applicationTests": {
+      "command": "npm test",
+      "passed": 26,
+      "failed": 0
+    },
+    "solidityTests": {
+      "command": "npm --prefix contracts test",
+      "passed": 22,
+      "failed": 0,
+      "scope": "Local isolated Anvil suites. Pinned actual Base market input is separate from controlled security fixtures."
+    },
+    "hallMark": {
+      "status": "passed",
+      "fails": 0,
+      "reflexes": 0,
+      "warnings": 0,
+      "scope": [
+        "main navigation",
+        "onchain policy"
+      ]
+    },
+    "browser": {
+      "status": "passed",
+      "path": "landing → keyboard Try Clobell → borrowing preview → Base Sepolia execution evidence",
+      "viewports": [
+        {
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "width": 390,
+          "height": 844
+        }
+      ],
+      "displayedRaw": {
+        "conventional": "13383937",
+        "verifiedCap": "9500000",
+        "difference": "3883937"
+      },
+      "source": "Historical Base mainnet evidence and read-only local EVM validation"
+    },
+    "market": {
+      "chainId": 8453,
+      "sourceBlock": "68983850",
+      "blockHash": "0xac6ebbd68490a7b89dc084d78ea973f662d0ab9b4389e8dc7cc88d8e185e69c2",
+      "verified": [
+        "NVDAc token metadata",
+        "Chainlink equity and USDC references",
+        "Aerodrome pool and read-only quote",
+        "Base sequencer state"
+      ],
+      "optionalIssuerApi": "Unavailable during this check"
+    },
+    "initialPolicy": {
+      "status": "confirmed",
+      "transactionHash": "0x0e6d3fae796b5a528d82324194ef3ff3fe805d793aaadd3e1bc72b0055291eda",
+      "currentReport": "expired"
+    },
+    "collateralCreation": {
+      "status": "confirmed",
+      "transactionHash": "0x5eab0b20bb420fa221bc5d577307651445d4c3073eb8031410d167854f19a03b",
+      "blockNumber": 70324395,
+      "asset": "0xB20000000000000000000016337112fD80F32De7"
+    }
+  }
+}

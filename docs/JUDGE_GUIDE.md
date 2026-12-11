@@ -1,0 +1,30 @@
+# Clobell judge guide
+
+1. Open the landing page and choose **Verify the evidence** to reach the historical data and confirmed Base Sepolia receipts. Choose **Try Clobell** to open the borrowing preview without a wallet, sign-in or test tokens.
+2. Compare the two requests against the same position. The page shows the conventional limit, the liquidity-adjusted cap and the exact difference. The observations are pinned Base mainnet evidence. The position is illustrative and the two calls against the Solidity guard ran on local Anvil. The snapshot cannot authorize new borrowing.
+3. Open **Onchain policy** and go to **Base Sepolia execution evidence**. The policy page reads the current registry on chain 84532 and links confirmed transactions from their evidence records. The evidence JSON preserves the type of each result and the block used for verification.
+
+## What to verify
+
+- The [pinned market evidence](../evidence/market-data/borrowing-preview.json) shows a liquidity pass at 9.50 USDC and a liquidity failure at 12 USDC. The full policy returned `PROTECTION` and blocked borrowing at that snapshot. The [local guard checks](../evidence/test-results/borrowing-preview-local.json) used a permissive test policy to isolate cap enforcement. The preview documents the 50% stress decline, 70% liquidation threshold, 10% bonus, 100% close factor and 20% maximum execution discount.
+- The [first Base Sepolia report](../evidence/transactions/base-sepolia-first-risk-report.json) was confirmed in a transaction and subsequently expired. The recorded evidence includes the transaction, source block, observation time and expiry. The [registry and consumer deployment](../evidence/deployments/base-sepolia-registry-consumer.json) records both addresses.
+- The test vault uses [project-issued CLNVDT](../evidence/transactions/base-sepolia-test-collateral.json) without an equity claim and Circle's Base Sepolia test USDC. The scenario treats one CLNVDT unit as one NVDAc unit when applying the verified Base mainnet market inputs. There is no conversion or redemption mechanism. Deployment and lifecycle steps appear as confirmed evidence when a receipt and state checks are recorded. A rejected read-only call has a block, calldata and returned error selector. It has no transaction hash.
+- The test operator borrowed and repaid 0.25 test USDC. The repayment left zero debt. Both confirmed transaction links are on the landing page. A separate read-only request for 0.250001 test USDC returned `LiquidityCapExceeded`. See the [independent lifecycle verification](../evidence/test-results/sepolia-vault-live-lifecycle.json).
+
+## How the test vault works
+
+The wallet operator approves a CLNVDT deposit and funds the test USDC reserve through Hatchway on Base Sepolia. A single-operator contract publishes the fresh asset report and position commitment and calls the existing vault guard in one transaction. Publication and borrowing revert together if the guard rejects the request. Combining the steps preserves the original 30-second freshness limit. The registry owner must authorize the operator contract as a publisher. The owner can revoke that role or activate the existing emergency controls.
+
+The publisher is trusted to supply authentic mainnet market inputs and the USDC-denominated collateral value. Use the market evidence payload and its onchain hash to check the exact inputs. The operational cap applies to the largest tested passing size under the current policy. A read-only rejection above that cap proves enforcement of the registered cap. The separate historical preview includes an observation where the larger request missed the configured liquidity threshold.
+
+This experimental integration has a prefunded test reserve, no interest or liquidation implementation and no external lending protocol integration. The reserve stays in the test vault after repayment. The operator can withdraw the deposited test collateral after debt reaches zero. Anyone can review the evidence without holding either token.
+
+## Personal wallet on Base Sepolia
+
+Open **Vault**, then choose **Connect Wallet** and switch to Base Sepolia. The position is keyed to the account selected in the browser wallet. Deposit and repayment request an exact token allowance when needed. The wallet signs each vault write and the app links the actual receipt. A CLNVDT balance is required to open a position. CLNVDT supply is capped at one test unit, issued to the operator; a user needs a test transfer before depositing.
+
+Borrowing uses a signed quote request and the same market, liquidity and vault rules demonstrated above. A separate authorized testnet publisher publishes the asset report and position commitment. It uses a small Sepolia gas allowance and holds no borrower funds; the borrower sends their own vault transaction. The report and commitment expire using the original market observation. Stale sources, restricted policy, changed positions and exhausted reserve block borrowing. Repayment and collateral additions use direct vault calls.
+
+## Reproduce
+
+`npm test` runs the application tests. `npm --prefix contracts test` runs the Solidity tests using Anvil. `scripts/check-borrowing-browser.mjs` verifies the landing navigation and keyboard access to the no-wallet preview at desktop and mobile sizes. Set `CLOBELL_PREVIEW_URL` to the running app. The app's evidence JSON records Base Sepolia runs from `contracts/scripts/sepolia-demo.mjs`, whose write actions require approval in the connected Hatchway wallet.

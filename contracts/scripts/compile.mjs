@@ -4,7 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export function compile({ testFixtures = false } = {}) {
-  const files = ['ClobellPolicyRegistry.sol', 'ClobellPolicyConsumer.sol', 'ClobellReferenceVault.sol'];
+  const files = ['ClobellPolicyRegistry.sol', 'ClobellPolicyConsumer.sol', 'ClobellReferenceVault.sol',
+    'ClobellSepoliaDemo.sol'];
   const sources = Object.fromEntries(files.map(file => [file, { content: readFileSync(resolve(root, 'src', file), 'utf8') }]));
   if (testFixtures) sources['VaultTestToken.sol'] = { content: readFileSync(resolve(root, 'test', 'fixtures', 'VaultTestToken.sol'), 'utf8') };
   const input = { language: 'Solidity', sources, settings: { optimizer: { enabled: true, runs: 200 }, evmVersion: 'shanghai', outputSelection: { '*': { '*': ['abi', 'evm.bytecode.object', 'evm.deployedBytecode.object'] } } } };

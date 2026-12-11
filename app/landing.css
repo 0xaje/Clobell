@@ -91,4 +91,14 @@
 
 .orbit[data-ready=false] .orbit-node {animation-play-state:paused;}
 
+.landing-actions {display:flex;justify-content:center;align-items:stretch;flex-wrap:wrap;gap:var(--space-sm);pointer-events:auto;}
+.landing-actions .quiet {border-radius:var(--space-sm);min-height:52px;}
+.execution-evidence {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-lg);margin-top:var(--space-lg);}
+.execution-evidence>div {border-top:1px solid var(--landing-line);padding-top:var(--space-md);}
+.execution-evidence p,.execution-evidence ul {margin-block:var(--space-sm);}
+.execution-evidence p,.execution-evidence small {color:var(--landing-muted);}
+.execution-evidence ul {list-style:none;padding:0;}
+.execution-evidence li small {display:block;}
+.execution-evidence a {display:inline-flex;align-items:center;min-height:44px;}
+@media(max-width:48rem){.execution-evidence {grid-template-columns:minmax(0,1fr);}}
 

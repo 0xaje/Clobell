@@ -18,14 +18,19 @@ type PositionScenario = Pick<typeof scenario, 'ltvBps' | 'declineBps' | 'liquida
   requests: readonly string[];
 };
 
+export class BorrowingEvidenceUnavailable extends Error {}
+
 async function collectBorrowingCases(settings: PositionScenario, block?: bigint) {
   const market = await getMarketSnapshot(settings.collateral, block);
   const {network, token, reference, usdc, pool, sequencer} = market;
+  if (reference.ageSeconds != null && reference.ageSeconds > SETTINGS.maxAgeSeconds) {
+    throw new BorrowingEvidenceUnavailable(`The NVDAc reference is older than the ${SETTINGS.maxAgeSeconds / 60}-minute borrowing limit. Last update ${reference.observedAt}.`);
+  }
   if ([network, token, reference, usdc, pool, sequencer].some(source => source.status !== 'available') ||
       token.data?.decimals !== 8 || !reference.data || !usdc.data || !pool.data || !network.data ||
       !sequencer.data?.up || reference.ageSeconds == null || reference.ageSeconds > SETTINGS.maxAgeSeconds ||
       Date.parse(network.data.blockTimestamp) / 1000 - Number(sequencer.data.recoveryAtSeconds) < 3600) {
-    throw new Error('Required pinned observations did not satisfy source checks.');
+    throw new BorrowingEvidenceUnavailable('Required market observations did not satisfy the source checks.');
   }
 
   if (!network.blockNumber) throw new Error('Required source block is unavailable.');
@@ -44,8 +49,9 @@ async function collectBorrowingCases(settings: PositionScenario, block?: bigint)
     const stressedLiquidatable = postDebt * BPS > stressedCollateral * BigInt(settings.liquidationThresholdBps);
     // The live policy still requires a valid full-collateral quote. If the scenario does
     // not trigger liquidation for this request, it has no stressed sale to quote.
-    if (block === undefined && !stressedLiquidatable) {
-      const reasons = amount > conventional ? ['Exceeds the conventional collateral limit.'] : [];
+    if (!stressedLiquidatable) {
+      const noSale = {stressedLiquidatable, sale:0n, collateral, output:null, repayment:0n, discount:null};
+      const reasons = borrowingRejections({amount, conventional, ...noSale});
       return {request, amountRaw:amount.toString(), postDebt:formatUnits(postDebt,6), saleAmount:'0',
         repayment:'0', quote:null, discount:null, reasons, passes:reasons.length===0,
         scenarioResult:'No liquidation under the configured stress.'};
@@ -92,16 +98,16 @@ export async function collectOperationalBorrowingEvidence(
   });
   const now = Math.floor(Date.now() / 1000);
   const assessment = assessSnapshot(result.market, now);
-  if (!assessment.borrowingAllowed) throw new Error('The current risk policy blocks new borrowing.');
+  if (!assessment.borrowingAllowed) throw new BorrowingEvidenceUnavailable('The current risk policy blocks new borrowing.');
   const observedAt = Math.floor(Date.parse(result.market.network.data!.blockTimestamp) / 1000);
-  if (observedAt > now || assessment.expiresAt <= now) throw new Error('The source observations are no longer current.');
+  if (observedAt > now || assessment.expiresAt <= now) throw new BorrowingEvidenceUnavailable('The source observations are no longer current.');
   const recovery = BigInt(result.collateralValueRaw) * BigInt(10000 - assessment.haircutBps) / BPS;
   const totalPolicyLimit = recovery * BigInt(assessment.maxLtvBps) / BPS;
   const cap = result.candidates.reduce((largest, candidate) => {
     const amount = BigInt(candidate.amountRaw);
     return candidate.passes && amount + debtRaw <= totalPolicyLimit && amount > largest ? amount : largest;
   }, 0n);
-  if (cap === 0n) throw new Error('No tested request satisfied both the liquidity limit and current risk policy.');
+  if (cap === 0n) throw new BorrowingEvidenceUnavailable('No tested request satisfied both the liquidity limit and current risk policy.');
   return {...result, capRaw:cap.toString(), generatedAt:new Date().toISOString(), operationalExpiry:assessment.expiresAt,
     scope:'operational-position' as const, observedAt, assessment};
 }
@@ -112,7 +118,7 @@ export function borrowingRejections(input: {
 }): string[] {
   const reasons: string[] = [];
   if (input.amount <= 0n || input.amount > input.conventional) reasons.push('Exceeds the conventional collateral limit.');
-  if (!input.stressedLiquidatable) reasons.push('The request does not trigger the configured liquidation scenario.');
+  if (!input.stressedLiquidatable) return reasons;
   if (input.sale > input.collateral) reasons.push('Stressed liquidation requires more collateral than the position holds.');
   if (input.output === null || input.output <= 0n || input.discount === null) {
     reasons.push('No valid pinned quotation.');

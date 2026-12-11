@@ -1,0 +1,24 @@
+{
+  "recordedAt": "2026-12-11T11:38:03.765Z",
+  "chainId": 84532,
+  "label": "sepolia-demo-approve",
+  "transactionHash": "0x8519fc4ea5042b544c6804c87441989f4819433cb7f7e06f4d5e02098b615d6e",
+  "blockNumber": 70336071,
+  "blockHash": "0x3200d30433d12afd9fae52831aebbf518f35c89a258f34698ddc066cb7baed05",
+  "contractAddress": null,
+  "from": "0xbf6301D7bca9F23A63A2d1Ed513d5120Dbb2288E",
+  "to": "0xB20000000000000000000016337112fD80F32De7",
+  "gasUsed": "45570",
+  "logs": [
+    {
+      "address": "0xB20000000000000000000016337112fD80F32De7",
+      "topics": [
+        "0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925",
+        "0x000000000000000000000000bf6301d7bca9f23a63a2d1ed513d5120dbb2288e",
+        "0x0000000000000000000000000f8e29b86159c363878a06ea98ccefd1177dd1f9"
+      ],
+      "data": "0x00000000000000000000000000000000000000000000000000000000004c4b40",
+      "index": 35
+    }
+  ]
+}
