@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.env*
+!.env.example
+work/
+coverage/
+*.log
+contracts/out/
+contracts/cache/
+*.tsbuildinfo
+.hallmark/preflight.json
+.hallmark/salt

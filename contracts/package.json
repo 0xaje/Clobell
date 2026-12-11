@@ -1,0 +1,19 @@
+{
+  "name": "@clobell/contracts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compile": "node scripts/compile.mjs",
+    "test": "node scripts/test.mjs",
+    "deploy:sepolia": "node scripts/deploy.mjs",
+    "publish:sepolia": "node scripts/publish.mjs"
+  },
+  "devDependencies": {
+    "ethers": "6.17.0",
+    "solc": "0.8.39"
+  },
+  "overrides": {
+    "ws": "8.23.2",
+    "tmp": "0.2.7"
+  }
+}
