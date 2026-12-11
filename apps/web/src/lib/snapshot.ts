@@ -27,7 +27,10 @@ async function build(): Promise<SnapshotBundle> {
   const results = await Promise.all(
     CORE_ASSETS.map(async (asset) => {
       try {
-        return await buildLiveSnapshot(client, asset, { history: true });
+        let snap = await buildLiveSnapshot(client, asset, { history: true });
+        // One retry if a transient RPC error cost us the reference read.
+        if (!snap.reference && asset.referenceFeed) snap = await buildLiveSnapshot(client, asset, { history: true, lagBlocks: 30 });
+        return snap;
       } catch (e) {
         failures.push({ symbol: asset.symbol, error: (e as Error).message.split('\n')[0].slice(0, 200) });
         return null;

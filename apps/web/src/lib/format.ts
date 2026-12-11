@@ -21,7 +21,7 @@ export function fmtEtTime(unix: number, opts: { date?: boolean; seconds?: boolea
     hour: '2-digit',
     minute: '2-digit',
     second: opts.seconds ? '2-digit' : undefined,
-    hour12: false,
+    hourCycle: 'h23',
   }).format(new Date(unix * 1000));
 }
 

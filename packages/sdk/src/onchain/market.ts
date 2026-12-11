@@ -105,12 +105,18 @@ export interface SnapshotOptions {
   history?: boolean;
   quoteNotionalUsd?: number;
   now?: number;
+  /** Blocks behind the tip to read at (default 10, about 2 seconds on Base). */
+  lagBlocks?: number;
 }
 
 export async function buildLiveSnapshot(client: PublicClient, asset: AssetConfig, opts: SnapshotOptions = {}): Promise<LiveAssetSnapshot> {
   const errors: string[] = [];
   const retrievedAt = Math.floor(Date.now() / 1000);
-  const head = await client.getBlock();
+  const tip = await client.getBlock();
+  // Read a few blocks behind the tip: public RPCs are load-balanced and a
+  // lagging node answers "resource not found" for a block it hasn't seen yet.
+  const lag = BigInt(opts.lagBlocks ?? 10);
+  const head = tip.number > lag ? await client.getBlock({ blockNumber: tip.number - lag }) : tip;
   const blockNumber = head.number;
   const now = opts.now ?? Number(head.timestamp);
   const params = { ...DEFAULT_PARAMS, ...asset.params };
