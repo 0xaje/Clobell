@@ -155,7 +155,7 @@ export function GapLab({ data }: { data: AssetReplay[] }) {
       </div>
 
       {/* Weekend table */}
-      <div className="mt-4 overflow-x-auto rounded-[22px] border border-line" data-lenis-prevent>
+      <div className="mt-4 overflow-x-auto rounded-[22px] border border-line">
         <table className="w-full min-w-[920px] text-left text-[13px]">
           <thead className="border-b border-line bg-bg-2 text-[11px] uppercase tracking-[0.1em] text-muted">
             <tr>

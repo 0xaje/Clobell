@@ -44,4 +44,41 @@ ClobellAggregatorAdapter feed = new ClobellAggregatorAdapter(engine, TSLAc, 1, "
   http: `curl -s https://<your-deployment>/api/snapshot | jq '.assets[] | {symbol, state: .report.state, est: .report.estimatedPrice, band: .report.bandBps}'`,
 
   install: `npm install @clobell/sdk viem`,
+
+  client: `import { ClobellClient, createBaseClient } from '@clobell/sdk/onchain';
+
+const clobell = new ClobellClient(createBaseClient(RPC_URL), ENGINE_ADDRESS);
+
+await clobell.getEstimatedPrice(TSLAc);      // { price, updatedAt }
+await clobell.getConfidenceBand(TSLAc);      // { lower, estimate, upper, confidence }
+await clobell.getRiskScore(TSLAc);           // 0–100, higher is riskier
+await clobell.getMarketState(TSLAc);         // 'NORMAL' | 'CAUTION' | 'PROTECTION' | 'REOPENING'
+await clobell.getLiquidityScore(TSLAc);      // 0–100
+await clobell.getRecommendedActions(TSLAc);  // { allowBorrow, ..., pauseLiquidations, ltvHaircutBps }
+await clobell.getReopeningRisk(TSLAc);       // { expectedGapBps, sigmaBps, downsideP99Bps, secondsToReopen }`,
+
+  engine: `import { computeRiskReport, getSession } from '@clobell/sdk';
+
+// Pure function: bring your own reference and venue observations.
+const report = computeRiskReport({
+  symbol: 'TSLAc',
+  now,
+  session: getSession(now),
+  reference: { price: 347.04, updatedAt: fridayClose },
+  dex: [
+    { id: 'aero-cl', venue: 'Aerodrome', twap: 344.1, spot: 339.8, liquidityUsd: 18_400, baselineLiquidityUsd: 61_000 },
+    { id: 'univ3-1', venue: 'Uniswap v3', twap: 346.6, spot: 346.9, liquidityUsd: 9_200, baselineLiquidityUsd: 10_100 },
+  ],
+  sequencer: { up: true, statusSince: 0 },
+  history,                 // optional: earlier divergence samples (oldest first)
+  params: { annualVolBps: 5500 },  // merged over DEFAULT_PARAMS
+});`,
+
+  keeper: `// Anyone may call; rate-limited per asset by checkpointInterval.
+// Stores a divergence sample so the engine can tell a sustained
+// move from a short-lived spike without trusting any off-chain data.
+engine.checkpoint(TSLAc);
+
+// Read them back
+Checkpoint[] memory samples = engine.getCheckpoints(TSLAc);`,
 };

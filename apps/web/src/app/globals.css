@@ -306,6 +306,10 @@
   .shiki code {
     display: grid;
   }
+  /* Keep blank lines: an empty grid row would otherwise collapse to zero. */
+  .shiki .line {
+    min-height: 1lh;
+  }
 
   .prose-clobell h2 {
     font-family: var(--font-display);

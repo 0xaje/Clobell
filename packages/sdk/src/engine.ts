@@ -19,11 +19,11 @@
 /**
  * The Clobell risk engine.
  *
- * Live reference  â†’ use the authoritative feed; tight band.
- * Frozen reference â†’ liquidity-weighted DEX TWAP blend, clamped to a
+ * Live reference  → use the authoritative feed; tight band.
+ * Frozen reference → liquidity-weighted DEX TWAP blend, clamped to a
  *   volatility-scaled cap around the last reference, with a confidence band
  *   that widens with elapsed time, venue disagreement and thin liquidity.
- * Policy           â†’ borrow against the lower bound, liquidate only below the
+ * Policy           → borrow against the lower bound, liquidate only below the
  *   upper bound, pause liquidations only when the evidence is unreliable.
  *
  * The same rules are implemented in fixed point in ClobellRiskEngine.sol.
@@ -72,7 +72,7 @@ const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x
 const bps = (ratio: number) => ratio * 10_000;
 const round = (x: number, dp = 2) => Math.round(x * 10 ** dp) / 10 ** dp;
 
-/** Ïƒ of the price over `hours` of calendar time, as a ratio. */
+/** σ of the price over `hours` of calendar time, as a ratio. */
 export function sigmaOverHours(annualVolBps: number, hours: number): number {
   return (annualVolBps / 10_000) * Math.sqrt(Math.max(0, hours) / 8760);
 }
@@ -89,7 +89,7 @@ export function computeRiskReport(input: EngineInput): RiskReport {
   const flags = new Set<RiskFlag>();
   const reasons: string[] = [];
 
-  // â”€â”€ system health â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── system health ──────────────────────────────────────────────────────
   if (input.sequencer) {
     if (!input.sequencer.up) {
       flags.add('SEQUENCER_DOWN');
@@ -100,7 +100,7 @@ export function computeRiskReport(input: EngineInput): RiskReport {
     }
   }
 
-  // â”€â”€ venues â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── venues ─────────────────────────────────────────────────────────────
   const sources: SourceBreakdown[] = input.dex.map((d) => {
     const spotTwapBps = d.twap > 0 ? Math.abs(bps(d.spot / d.twap - 1)) : 0;
     const usable = d.twap > 0 && d.liquidityUsd >= p.minSourceLiquidityUsd;
@@ -148,7 +148,7 @@ export function computeRiskReport(input: EngineInput): RiskReport {
   const liquidityFactor = clamp(totalLiquidityUsd / p.targetLiquidityUsd, 0, 1);
   const liquidityScore = Math.round(Math.sqrt(liquidityFactor) * 100);
 
-  // â”€â”€ reference â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── reference ──────────────────────────────────────────────────────────
   if (!reference || !(reference.price > 0)) {
     flags.add('REFERENCE_UNAVAILABLE');
     reasons.push('Authoritative reference feed is unavailable.');
@@ -181,7 +181,7 @@ export function computeRiskReport(input: EngineInput): RiskReport {
   const rawDivergence = blendPrice ? blendPrice / reference.price - 1 : 0;
   const divergenceBps = bps(rawDivergence);
 
-  // â”€â”€ live reference path â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── live reference path ───────────────────────────────────────────────
   if (referenceFresh) {
     let confidence = 97;
     if (Math.abs(divergenceBps) > 2 * p.dispersionAlertBps && blendPrice) {
@@ -198,10 +198,10 @@ export function computeRiskReport(input: EngineInput): RiskReport {
     });
   }
 
-  // â”€â”€ frozen reference: guarded blend â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── frozen reference: guarded blend ──────────────────────────────────
   if (blendPrice && totalLiquidityUsd < p.minLiquidityUsd) {
     flags.add('THIN_LIQUIDITY');
-    reasons.push(`Only $${Math.round(totalLiquidityUsd).toLocaleString('en-US')} of depth within Â±2%: too thin to trust.`);
+    reasons.push(`Only $${Math.round(totalLiquidityUsd).toLocaleString('en-US')} of depth within ±2%: too thin to trust.`);
   }
 
   // Hard evidence of manipulation: fast spot moves, liquidity pulled, or thin
@@ -233,7 +233,7 @@ export function computeRiskReport(input: EngineInput): RiskReport {
     estimate = reference.price * (1 + clamped);
     if (capped) {
       flags.add('CAP_BINDING');
-      reasons.push(`DEX blend wants ${round(divergenceBps / 100, 1)}%; the cap allows Â±${round(capBps / 100, 1)}% after ${round(hours, 1)}h.`);
+      reasons.push(`DEX blend wants ${round(divergenceBps / 100, 1)}%; the cap allows ±${round(capBps / 100, 1)}% after ${round(hours, 1)}h.`);
     }
   } else {
     reasons.push('No usable DEX venue: holding the last reference with a time-widened band.');
@@ -310,7 +310,7 @@ function finalize(a: FinalizeArgs): RiskReport {
   const confidence = Math.round(clamp(a.confidence, 0, 100));
   const hard = HARD_FLAGS.some((f) => a.flags.has(f));
 
-  // â”€â”€ state machine â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── state machine ──────────────────────────────────────────────────────
   let state: MarketState;
   if (a.mode === 'UNAVAILABLE' || a.flags.has('SEQUENCER_DOWN')) state = 'PROTECTION';
   else if (a.session.reopening && !a.flags.has('STALE_REFERENCE')) state = 'REOPENING';
@@ -332,7 +332,7 @@ function finalize(a: FinalizeArgs): RiskReport {
   const lower = est !== null ? est * (1 - half) : null;
   const upper = est !== null ? est * (1 + half) : null;
 
-  // â”€â”€ policy â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── policy ─────────────────────────────────────────────────────────────
   let actions: PolicyActions;
   switch (state) {
     case 'NORMAL':
@@ -418,7 +418,7 @@ function finalize(a: FinalizeArgs): RiskReport {
   };
 }
 
-// â”€â”€ Monday gap engine â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Monday gap engine ───────────────────────────────────────────────────
 
 export function computeReopeningRisk(report: RiskReport, session: SessionInfo, params?: Partial<EngineParams>): ReopeningRisk {
   const p = { ...DEFAULT_PARAMS, ...(params ?? {}) };

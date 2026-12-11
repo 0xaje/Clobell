@@ -331,7 +331,7 @@ function Venues({ a }: { a: LiveAssetSnapshot }) {
   const ref = a.reference?.price ?? null;
   return (
     <Card title={`Venues · ${a.venues.length} discovered`} className="lg:col-span-8">
-      <div className="-mx-2 overflow-x-auto" data-lenis-prevent>
+      <div className="-mx-2 overflow-x-auto">
         <table className="w-full min-w-[620px] text-[13px]">
           <thead className="text-left text-[11px] uppercase tracking-[0.1em] text-muted">
             <tr>

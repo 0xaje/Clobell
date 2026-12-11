@@ -176,7 +176,7 @@ export function compareStrategies(
       out.prices.push(px ?? NaN);
       if (px === null) continue;
 
-      // â”€â”€ liquidations â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+      // ── liquidations ──────────────────────────────────────────────────
       for (const pos of books[s]) {
         if (closedIds[s].has(pos.id) || pos.debt <= 0) continue;
         let liquidate: boolean;
@@ -197,13 +197,13 @@ export function compareStrategies(
         closedIds[s].add(pos.id);
       }
 
-      // â”€â”€ detection (clobell only) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+      // ── detection (clobell only) ─────────────────────────────────────
       if (s === 'clobell' && run.eventIndex !== null && out.detectionMinutes === null && tick.i >= run.eventIndex && report.state !== 'NORMAL') {
         out.detectionMinutes = ((tick.i - run.eventIndex) * run.stepSec) / 60;
       }
     }
 
-    // â”€â”€ borrow requests (same requests for every vault) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── borrow requests (same requests for every vault) ─────────────────
     if (tick.i > 0 && tick.i % 9 === 0) {
       const k = Math.floor(borrowRand() * baseBook.length);
       const targetLtv = 0.5 + borrowRand() * 0.18;
@@ -234,7 +234,7 @@ export function compareStrategies(
     }
   }
 
-  // â”€â”€ final reckoning at the true price â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── final reckoning at the true price ────────────────────────────────
   const last = run.ticks[run.ticks.length - 1];
   for (const s of ['naive', 'frozen', 'clobell'] as StrategyId[]) {
     const out = outcomes[s];

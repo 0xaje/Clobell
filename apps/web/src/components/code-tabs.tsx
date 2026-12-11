@@ -47,7 +47,7 @@ export function CodeTabs({ tabs, className }: { tabs: CodeTab[]; className?: str
           </button>
         </div>
       </div>
-      <div className="max-h-[520px] overflow-auto px-5 py-5" data-lenis-prevent dangerouslySetInnerHTML={{ __html: tab.html }} />
+      <div className="overflow-x-auto px-5 py-5" dangerouslySetInnerHTML={{ __html: tab.html }} />
     </div>
   );
 }
