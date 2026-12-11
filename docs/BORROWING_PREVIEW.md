@@ -14,4 +14,4 @@ Market evidence resides in evidence/market-data/borrowing-preview.json. Local ca
 
 ## What is still required for vault deployment
 
-The checkout had a policy registry and a reference guard, with no existing lending vault or Sepolia deployment. The guard now exposes state-bound enforcement for direct host-vault integration. Actual borrowing, repayments and top-ups require an authorized deployment and a vault that provides its own position accounting. Tests establish that the guard never blocks the risk-reducing actions; they do not demonstrate actual repayment or deposit execution. The demonstration is historical and cannot serve as operational authorization.
+The historical cases above still show the original guard calls. The separate [reference vault integration](CONTRACTS.md#reference-vault-and-independent-position-authorization) now executes borrowing, repayments and deposits on local Anvil using controlled test tokens. A public release still requires verified Base Sepolia collateral, an authorized deployment and fresh observable position evidence. This historical demonstration cannot authorize borrowing.

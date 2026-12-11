@@ -14,3 +14,7 @@ Plan: verify one asset and executable DEX source; implement typed real adapters 
 ## December 11 borrowing preview
 
 Implemented no-wallet landing entry, pinned market observations and position-bound consumer enforcement. Read docs/BORROWING_PREVIEW.md for exact evidence and reproduction. Existing checkout has no funded vault or Sepolia deployment. Live deployment and public transaction evidence remain open.
+
+### Vault connection
+
+Added a testnet-only reference vault, independent position authorizations and a publisher path that uses the guard's exact commitment. No verified Base Sepolia NVDAc collateral asset or activated Hatchway wallet is recorded. The lending contract has no interest or liquidation implementation. Keep the existing borrowing preview labeled historical and the test setup explicitly local until public receipts are available.

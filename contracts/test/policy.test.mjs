@@ -8,9 +8,11 @@ import { JsonRpcProvider, ContractFactory, ZeroAddress, ZeroHash, keccak256, toU
 import { compile } from '../scripts/compile.mjs';
 
 // Separate local chains keep historical evidence and synthetic fixtures independent.
-const pinnedOnly = process.env.CLOBELL_CONTRACT_SUITE === 'pinned';
+const suite = process.env.CLOBELL_CONTRACT_SUITE || 'correctness';
 function test(name, body) {
-  if (name.startsWith('pinned Base') === pinnedOnly) nodeTest(name, body);
+  const selected = name.startsWith('pinned Base') ? 'pinned' :
+    /^(reference vault|position authorizations)/.test(name) ? 'vault' : 'correctness';
+  if (selected === suite) nodeTest(name, body);
 }
 
 // Controlled correctness/security inputs on an isolated local EVM. Never market evidence.
@@ -18,7 +20,7 @@ let transport, provider, owner, publisher, outsider, registry, consumer, artifac
 const asset = '0x0000000000000000000000000000000000000042';
 let snapshot;
 before(async () => {
-  artifact = compile();
+  artifact = compile({ testFixtures: suite === 'vault' });
   const local = fileURLToPath(new URL(`../.tools/bin/anvil${process.platform === 'win32' ? '.exe' : ''}`, import.meta.url));
   const binary = process.env.ANVIL_PATH || (existsSync(local) ? local : 'anvil');
   const portServer = createServer();
@@ -266,3 +268,100 @@ test('administrative zero addresses and EOA consumer registry rejected', async (
 
 
 
+
+test('reference vault transfers assets and independently enforces fresh commitments for two borrowers', async () => {
+  const deploy = async (name, args) => {
+    const a = artifact[name];
+    const contract = await new ContractFactory(a.abi, a.evm.bytecode.object, owner).deploy(...args);
+    await contract.waitForDeployment();
+    return contract;
+  };
+  const collateral = await deploy('VaultTestToken', [8, 100000000n]);
+  const settlement = await deploy('VaultTestToken', [6, 100000000n]);
+  const vault = await deploy('ClobellReferenceVault', [consumer, collateral, settlement, asset]);
+  const vaultAddress = await vault.getAddress();
+  const borrowers = [await provider.getSigner(3), await provider.getSigner(4)];
+  const accounts = await Promise.all(borrowers.map(signer => signer.getAddress()));
+  const value = 20000000n;
+  const cap = 4000000n;
+  const marketHash = keccak256(toUtf8Bytes('controlled valuation fixture'));
+  const baseReport = await report({ maxBorrowBps: 2500, haircutBps: 0, state: 1 });
+  await publish(baseReport);
+  await (await settlement.transfer(vaultAddress, 20000000n)).wait();
+
+  for (const [index, account] of accounts.entries()) {
+    await (await collateral.transfer(account, 15000000n)).wait();
+    await (await collateral.connect(borrowers[index]).approve(vaultAddress, 15000000n)).wait();
+    await (await vault.connect(borrowers[index]).addCollateral(10000000n)).wait();
+  }
+  const commitment = async (account) => consumer.positionEvidenceHash(
+    vaultAddress, (await vault.position(account, value)).toArray(), cap, marketHash
+  );
+  const commitments = await Promise.all(accounts.map(commitment));
+  const authorize = (hash, signer = publisher, expiry = baseReport.validUntil) =>
+    registry.connect(signer).publishPosition(asset, hash, baseReport.observedAt, expiry, 100n);
+  const request = (index, amount = cap) =>
+    vault.connect(borrowers[index]).borrow.staticCall(amount, value, cap, marketHash);
+
+  await rejects(() => request(0), 'InvalidEvidence');
+  await assert.rejects(registry.connect(outsider).publishPosition.staticCall(
+    asset, commitments[0], baseReport.observedAt, baseReport.validUntil, 100n
+  ), /Unauthorized/);
+  await (await authorize(commitments[0])).wait();
+  await (await authorize(commitments[1])).wait();
+  for (const hash of commitments) assert.equal(await registry.positionAuthorizationValid(asset, hash), true);
+  await assert.rejects(registry.connect(publisher).publishPosition.staticCall(
+    asset, commitments[0], baseReport.observedAt, baseReport.validUntil, 100n
+  ), /Replay/);
+  assert.equal(await request(0), cap);
+  await rejects(() => request(0, 5000000n), 'LiquidityCapExceeded');
+
+  const borrow = await vault.connect(borrowers[0]).borrow(cap, value, cap, marketHash);
+  assert.equal((await borrow.wait()).status, 1);
+  assert.equal(await settlement.balanceOf(accounts[0]), cap);
+  assert.equal((await vault.balances(accounts[0])).debt, cap);
+  assert.equal(await consumer.usedEvidence(commitments[0]), true);
+  await rejects(() => request(0), 'InvalidEvidence');
+  assert.equal(await request(1), cap);
+
+  await (await registry.setEmergency(true)).wait();
+  await rejects(() => request(1), 'PolicyUnavailable');
+  await (await settlement.connect(borrowers[0]).approve(vaultAddress, cap)).wait();
+  await (await vault.connect(borrowers[0]).repay(cap)).wait();
+  await (await vault.connect(borrowers[0]).addCollateral(1000000n)).wait();
+  const updated = await vault.balances(accounts[0]);
+  assert.equal(updated.debt, 0n);
+  assert.equal(updated.collateral, 11000000n);
+  await (await vault.connect(borrowers[0]).withdrawCollateral(updated.collateral)).wait();
+  assert.equal(await collateral.balanceOf(accounts[0]), 15000000n);
+  assert.equal(await settlement.balanceOf(vaultAddress), 20000000n);
+
+  await (await registry.setEmergency(false)).wait();
+  await publish(await report({ sequence: 2n, maxBorrowBps: 5000, haircutBps: 0 }));
+  assert.equal(await registry.positionAuthorizationValid(asset, commitments[1]), false);
+  await rejects(() => request(1), 'InvalidEvidence');
+});
+
+test('position authorizations expire and stay revoked after publisher or asset reactivation', async () => {
+  const r = await report();
+  const hashes = ['publisher revocation', 'asset deactivation', 'report expiry'].map(label =>
+    keccak256(toUtf8Bytes(label))
+  );
+  const authorize = hash =>
+    registry.connect(publisher).publishPosition(asset, hash, r.observedAt, r.validUntil, r.sourceBlock);
+  await (await authorize(hashes[0])).wait();
+  await (await registry.setPublisher(await publisher.getAddress(), false)).wait();
+  await (await registry.setPublisher(await publisher.getAddress(), true)).wait();
+  assert.equal(await registry.positionAuthorizationValid(asset, hashes[0]), false);
+
+  await (await authorize(hashes[1])).wait();
+  await (await registry.setAsset(asset, false)).wait();
+  await (await registry.setAsset(asset, true)).wait();
+  assert.equal(await registry.positionAuthorizationValid(asset, hashes[1]), false);
+
+  await (await authorize(hashes[2])).wait();
+  assert.equal(await registry.positionAuthorizationValid(asset, hashes[2]), true);
+  await provider.send('evm_setNextBlockTimestamp', [Number(r.validUntil)]);
+  await provider.send('evm_mine', []);
+  assert.equal(await registry.positionAuthorizationValid(asset, hashes[2]), false);
+});

@@ -96,3 +96,17 @@ npm run publish:sepolia -- <actual-evidence.json> --broadcast
 ```
 
 Keep the exact original evidence bytes to reproduce its hash. The recorded publication includes its source envelope and exact UTF-8 content. Expired observations must be refreshed, not restamped. Wallet approval, network gas, publisher authorization, actual bridge compatibility and source verification remain deployment gates. No mainnet or customer-fund deployment is authorized by these scripts.
+
+## Reference vault and independent position authorization
+
+`ClobellReferenceVault` is a Base Sepolia and local Anvil reference integration with a prefunded debt-token reserve. It takes collateral, transfers the settlement token on permitted borrowing, records actual debt, accepts repayments and returns collateral after full repayment. Repayment and top-ups remain available in registry emergency mode. It has no interest or liquidation implementation. Its stress scenario is an offchain policy assumption. Use only controlled engineering tokens locally or independently verified testnet assets. Customer funds are out of scope.
+
+The vault reads collateral, debt and a position revision from its own storage. The authorized publisher supplies the valuation and liquidity evidence. A borrow calls the consumer before increasing debt and transferring the settlement token. The authorization binds the chain, consumer, vault, borrower, asset, position revision, cap and evidence digest. A state change requires a new quote even if the balances later return to the same values. Position authorizations coexist for multiple borrowers and still depend on a valid asset-level report. Expiry, emergency mode, asset disablement, publisher revocation and one-time consumption can invalidate authorization.
+
+1. Verify issuer-published Base Sepolia collateral and settlement contracts before setting `CLOBELL_SEPOLIA_COLLATERAL` and `CLOBELL_SEPOLIA_SETTLEMENT`. The deployment verifies that the contracts are present and use eight and six decimals respectively. Those checks do not establish issuer identity.
+2. With a connected Base Sepolia Hatchway session, run `npm --prefix contracts run deploy:sepolia -- --with-vault` to inspect the configuration and then add `--broadcast` only for an authorized deployment.
+3. After a real vault position exists, collect fresh evidence with `npx tsx scripts/quote-position.ts VAULT BORROWER AMOUNT_USDC [AMOUNT_USDC ...]`. The command reads the vault state and retrieves Base Mainnet market observations. Save its output without editing the evidence. Quotes retain their original short expiry, so an expired quote needs to be regenerated.
+4. Publish an asset-level policy using the existing publisher and run `node contracts/scripts/publish.mjs EVIDENCE.json --position` to check the position-specific commitment. Add `--broadcast` for an authorized publication. The publisher checks the current position and rejects stale or historical artifacts. The borrower calls `borrow` with the amount, quoted collateral value, approved cap and published market digest before expiration.
+5. Verify success with the actual receipt and balances. Retain the rejection as an explicitly identified read-only call or reverted transaction, as applicable.
+
+The local Anvil integration uses controlled ERC-20 tokens and exercises transfers, two concurrent positions, rejected borrowing, replay protection, and repayment and collateral additions under emergency conditions. No local receipt is evidence of a Base Sepolia transaction.

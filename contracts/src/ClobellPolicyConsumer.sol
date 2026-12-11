@@ -76,13 +76,15 @@ contract ClobellPolicyConsumer {
         if (!valid) revert PolicyUnavailable();
         ClobellPolicyRegistry.Report memory report = registry.latestReport(position.asset);
         bytes32 commitment = positionEvidenceHash(msg.sender, position, cap, marketHash);
-        if (report.evidenceHash != commitment || report.sourceChainId != 8453 ||
+        bool legacyAuthorization = report.evidenceHash == commitment;
+        bool authorized = legacyAuthorization || registry.positionAuthorizationValid(position.asset, commitment);
+        if (!authorized || report.sourceChainId != 8453 ||
             position.borrower == address(0) || position.configuration == bytes32(0) ||
             marketHash == bytes32(0)) revert InvalidEvidence();
         if (usedEvidence[commitment]) revert EvidenceUsed();
         if (report.state != ClobellPolicyRegistry.State.NORMAL && report.state != ClobellPolicyRegistry.State.CAUTION)
             revert BorrowingRestricted();
-        if (position.ltvBps > report.maxBorrowBps) revert InvalidEvidence();
+        if (legacyAuthorization && position.ltvBps > report.maxBorrowBps) revert InvalidEvidence();
         (, adjusted) = positionLimits(position.collateralValue, position.debt, position.ltvBps, cap);
         if (amount == 0) revert InvalidAmount();
         if (amount > adjusted) revert LiquidityCapExceeded();

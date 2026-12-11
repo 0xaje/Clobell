@@ -17,6 +17,16 @@ contract ClobellPolicyRegistry {
         bytes32 evidenceHash;
     }
 
+    struct PositionAuthorization {
+        address publisher;
+        uint64 observedAt;
+        uint64 validUntil;
+        uint64 sourceBlock;
+        uint256 emergencyEpoch;
+        uint256 assetEpoch;
+        uint256 publisherEpoch;
+    }
+
     uint256 public constant BPS = 10_000;
     uint256 public constant MAX_BORROW_BPS = 8_000;
     uint256 public constant MAX_REPORT_LIFETIME = 15 minutes;
@@ -33,6 +43,9 @@ contract ClobellPolicyRegistry {
     mapping(address => uint256) private publisherEpochs;
     mapping(address => uint256) private reportPublisherEpochs;
 
+    mapping(address => uint256) private assetEpochs;
+    mapping(address => mapping(bytes32 => PositionAuthorization)) private positionAuthorizations;
+
     error Unauthorized();
     error InvalidAddress();
     error UnsupportedAsset();
@@ -47,6 +60,9 @@ contract ClobellPolicyRegistry {
     event EmergencyUpdated(bool active);
     event PolicyPublished(address indexed asset, uint64 indexed sequence, address indexed publisher,
         State state, uint64 observedAt, uint64 validUntil, bytes32 evidenceHash);
+
+    event PositionAuthorized(address indexed asset, bytes32 indexed commitment, address indexed publisher,
+        uint64 sourceBlock, uint64 observedAt, uint64 validUntil);
 
     constructor(address initialOwner) {
         if (initialOwner == address(0)) revert InvalidAddress();
@@ -84,7 +100,10 @@ contract ClobellPolicyRegistry {
         if (asset == address(0)) revert InvalidAddress();
         supportedAssets[asset] = supported;
         // Keep sequence history across disable/re-enable; never resurrect an old policy.
-        if (!supported) reports[asset].validUntil = 0;
+        if (!supported) {
+            reports[asset].validUntil = 0;
+            ++assetEpochs[asset];
+        }
         emit AssetUpdated(asset, supported);
     }
 
@@ -120,6 +139,38 @@ contract ClobellPolicyRegistry {
         reportPublisherEpochs[asset] = publisherEpochs[msg.sender];
         emit PolicyPublished(asset, report.sequence, msg.sender, report.state,
             report.observedAt, report.validUntil, report.evidenceHash);
+    }
+
+    /// @notice Authorizes a position commitment independently of other borrowers' commitments.
+    /// @dev Source observations are trusted publisher inputs from Base Mainnet.
+    function publishPosition(address asset, bytes32 commitment, uint64 observedAt, uint64 validUntil,
+        uint64 sourceBlock) external
+    {
+        if (!publishers[msg.sender]) revert Unauthorized();
+        if (!supportedAssets[asset]) revert UnsupportedAsset();
+        if (emergency) revert EmergencyActive();
+        if (positionAuthorizations[asset][commitment].publisher != address(0)) revert Replay();
+        if (commitment == bytes32(0) || sourceBlock == 0 || observedAt == 0 || observedAt > block.timestamp ||
+            block.timestamp - observedAt > MAX_OBSERVATION_AGE || validUntil <= block.timestamp ||
+            validUntil - observedAt > MAX_REPORT_LIFETIME) revert InvalidReport();
+
+        positionAuthorizations[asset][commitment] = PositionAuthorization({
+            publisher: msg.sender,
+            observedAt: observedAt,
+            validUntil: validUntil,
+            sourceBlock: sourceBlock,
+            emergencyEpoch: emergencyEpoch,
+            assetEpoch: assetEpochs[asset],
+            publisherEpoch: publisherEpochs[msg.sender]
+        });
+        emit PositionAuthorized(asset, commitment, msg.sender, sourceBlock, observedAt, validUntil);
+    }
+
+    function positionAuthorizationValid(address asset, bytes32 commitment) external view returns (bool) {
+        PositionAuthorization storage authorization = positionAuthorizations[asset][commitment];
+        return !emergency && supportedAssets[asset] && block.timestamp < authorization.validUntil &&
+            authorization.emergencyEpoch == emergencyEpoch && authorization.assetEpoch == assetEpochs[asset] &&
+            publishers[authorization.publisher] && authorization.publisherEpoch == publisherEpochs[authorization.publisher];
     }
 
     /// @notice Returns the unmodified last report, including an expired report for provenance.
