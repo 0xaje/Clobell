@@ -19,7 +19,9 @@ The publisher is trusted to supply authentic mainnet market inputs and the USDC-
 
 This experimental integration has a prefunded test reserve, no interest or liquidation implementation and no external lending protocol integration. The reserve stays in the test vault after repayment. The operator can withdraw the deposited test collateral after debt reaches zero. Anyone can review the evidence without holding either token.
 
-## Personal wallet on Base Sepolia
+## Restricted personal-wallet test on Base Sepolia
+
+The controls below are for the restricted preview. The signed deposit, borrow, repay and withdraw sequence on the new frontend still needs verification. The public judge site shows the recorded operator lifecycle.
 
 Open **Vault**, then choose **Connect Wallet** and switch to Base Sepolia. The position is keyed to the account selected in the browser wallet. Deposit and repayment request an exact token allowance when needed. The wallet signs each vault write and the app links the actual receipt. A CLNVDT balance is required to open a position. CLNVDT supply is capped at one test unit, issued to the operator; a user needs a test transfer before depositing.
 

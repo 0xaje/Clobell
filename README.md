@@ -7,6 +7,8 @@ A market-session-aware risk engine and price feed for Coinbase tokenized stocks 
 
 ---
 
+**Judge demo:** [clobell.xyz](https://clobell.xyz) · [Wallet-free borrowing preview](https://clobell.xyz/vault#preview) · [Onchain evidence](https://clobell.xyz/evidence). The public app does not offer live borrowing. The signed personal-wallet lifecycle on the new frontend is a separate, pending test in a restricted Base Sepolia preview.
+
 Coinbase’s tokenized stocks (TSLAc, NVDAc, AAPLc and more) trade on Base around the clock, but the Chainlink reference feeds they track publish **24/5**. From Friday 20:00 ET to Sunday 20:00 ET, and on exchange holidays, the reference holds its last value. In that window, the only live prices are thin on-chain pools.
 
 A lending market that reads those pools will liquidate on whatever a single trader prints. One that reads the frozen feed will keep lending at Friday’s price through a real crash. **Clobell sits between the two** and tells the market how much of what the pools say it should act on right now.
@@ -34,8 +36,9 @@ A second contract stack lets an authorized publisher post expiring, sequence-che
 | `ClobellSepoliaDemo` (operator) | [`0x0F8E29b86159c363878A06EA98cCEFd1177DD1F9`](https://sepolia.basescan.org/address/0x0F8E29b86159c363878A06EA98cCEFd1177DD1F9) |
 
 - A first NVDAc report published `PROTECTION` with 0% borrowing: a 1 NVDAc sale quoted 23.93 USDC against a $124.84 reference.
-- A later borrow of 0.25 test USDC went through under a newer CAUTION report and the published cap ([tx](https://sepolia.basescan.org/tx/0xf33ace3df004866da98706ef0af60da9e92e5ca33abdc855f2ca0233f8a2e81c)). The loan-to-value rule alone would have allowed 3.155315 USDC; a request for 0.250001 USDC reverts with `LiquidityCapExceeded`.
+- The operator [deposited CLNVDT](https://sepolia.basescan.org/tx/0x499bcfaf55d99eb6f34611c7e6d7f87220790f45b11c5363c7a492b43d2b47a8) and [borrowed 0.25 test USDC](https://sepolia.basescan.org/tx/0xf33ace3df004866da98706ef0af60da9e92e5ca33abdc855f2ca0233f8a2e81c) under a newer `CAUTION` report and the published cap. It required no stressed collateral sale. The loan-to-value limit was 3.155315 USDC. A separate read-only call for 0.250001 USDC returned `LiquidityCapExceeded`.
 - The loan was repaid in full ([tx](https://sepolia.basescan.org/tx/0xd391de52dba2db0d9f70390cc0af1eb6e4532ff4544c0dc28ff943294589f2f9)).
+- In the separate historical NVDAc comparison, 9.50 USDC was the largest tested candidate that passed the liquidity check. The 12 USDC request failed that check, and the full `PROTECTION` policy blocked both.
 - The registry's runtime bytecode matches a fresh compile of `contracts/src` byte for byte. The other three match in every executable byte; only immutables and the metadata hash differ.
 
 Every transaction, the live registry state and the check results are on `/evidence`, backed by the files in [`evidence/`](evidence). The [judge guide](docs/JUDGE_GUIDE.md) walks through verifying them.
@@ -93,7 +96,7 @@ npm run build
 
 ### Hosting (Vercel)
 
-Import the repository and set **Root Directory** to `apps/web`; Vercel detects Next.js and installs from the workspace root. Keep "Include files outside the root directory" on, because the Evidence page imports records from the repo-root `evidence/` folder. No environment variables are required. Optionally set `BASE_RPC_URL`, `BASE_SEPOLIA_RPC_URL`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID`, and the `NEXT_PUBLIC_CLOBELL_*` addresses once the risk-engine vaults are deployed.
+Import the repository with **Root Directory** at the repository root. The checked-in `vercel.json` builds `apps/web` and makes the repository evidence available to it. Set `NEXT_PUBLIC_SITE_URL` to the public origin for canonical and share URLs. The live readers default to public Base endpoints and can use `BASE_RPC_URL` and `BASE_SEPOLIA_RPC_URL` if configured. The restricted wallet preview uses separate publisher settings.
 
 ### Contracts on Base Sepolia
 
