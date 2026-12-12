@@ -7,10 +7,10 @@ import firstReport from '../../../../evidence/transactions/base-sepolia-first-ri
 import registryDeployment from '../../../../evidence/deployments/base-sepolia-registry-consumer.json';
 import bytecode from '../../../../evidence/source-verification/sepolia-bytecode-match.json';
 import borrowingPreview from '../../../../evidence/market-data/borrowing-preview.json';
+import lifecycleVerification from '../../../../evidence/test-results/sepolia-vault-live-lifecycle.json';
 
 export const SEPOLIA_SCAN = 'https://sepolia.basescan.org';
 export const BASE_SCAN = 'https://basescan.org';
-export const REPO_BLOB = 'https://github.com/0xaje/Clobell/blob/52b1febd8817aaa0cc48f2a29702aa7fabe1a76b/';
 
 export const txUrl = (hash: string) => `${SEPOLIA_SCAN}/tx/${hash}`;
 export const addressUrl = (a: string) => `${SEPOLIA_SCAN}/address/${a}`;
@@ -110,13 +110,15 @@ export const BYTECODE = bytecode;
 export const PREVIEW = borrowingPreview;
 
 export const RECORD_FILES = [
-  { path: 'evidence/transactions/base-sepolia-vault.json', what: 'Vault deployment, deposit, borrow, repay and the read-only rejection, with before/after state' },
-  { path: 'evidence/transactions/base-sepolia-first-risk-report.json', what: 'First published report and the mainnet market inputs behind it' },
-  { path: 'evidence/deployments/base-sepolia-registry-consumer.json', what: 'Registry and guard deployment receipts and role checks' },
-  { path: 'evidence/source-verification/sepolia-bytecode-match.json', what: 'Deployed runtime bytecode compared with a fresh local compile' },
-  { path: 'evidence/market-data/borrowing-preview.json', what: 'Pinned Base mainnet observations and quotes for the borrowing preview' },
-  { path: 'evidence/test-results/sepolia-vault-live-lifecycle.json', what: 'Independent re-check of the lifecycle receipts and balances' },
+  { name: 'base-sepolia-vault.json', what: 'Vault deployment, deposit, borrow, repay and the read-only rejection, with before/after state', data: vaultRecord },
+  { name: 'base-sepolia-first-risk-report.json', what: 'First published report and the mainnet market inputs behind it', data: firstReport },
+  { name: 'base-sepolia-registry-consumer.json', what: 'Registry and guard deployment receipts and role checks', data: registryDeployment },
+  { name: 'sepolia-bytecode-match.json', what: 'Deployed runtime bytecode compared with a fresh local compile', data: bytecode },
+  { name: 'borrowing-preview.json', what: 'Pinned Base mainnet observations and quotes for the borrowing preview', data: borrowingPreview },
+  { name: 'sepolia-vault-live-lifecycle.json', what: 'Independent re-check of the lifecycle receipts and balances', data: lifecycleVerification },
 ];
+
+export const evidenceRecordUrl = (name: string) => `/evidence/records/${name}`;
 
 export function short(a: string, n = 4) {
   return `${a.slice(0, 2 + n)}…${a.slice(-n)}`;

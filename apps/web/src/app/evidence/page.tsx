@@ -14,7 +14,7 @@ import {
   readRegistry,
   RECORD_FILES,
   REJECTION,
-  REPO_BLOB,
+  evidenceRecordUrl,
   short,
   txUrl,
   type LiveRegistry,
@@ -315,11 +315,11 @@ export default async function EvidencePage() {
           <SectionHeading eyebrow="Records" title="The files behind this page." lede="Written by the scripts that sent each transaction or ran each check, committed unchanged, and imported directly by this page." />
           <ul className="mt-10 grid gap-3 md:grid-cols-2">
             {RECORD_FILES.map((f) => (
-              <li key={f.path}>
-                <a href={REPO_BLOB + f.path} target="_blank" rel="noreferrer" className="panel-solid group flex h-full gap-4 p-5 transition-colors hover:border-line-strong">
+              <li key={f.name}>
+                <a href={evidenceRecordUrl(f.name)} target="_blank" rel="noreferrer" className="panel-solid group flex h-full gap-4 p-5 transition-colors hover:border-line-strong">
                   <FileJson className="mt-0.5 size-5 shrink-0 text-ember" aria-hidden />
                   <span className="min-w-0">
-                    <span className="block break-all font-mono text-[12.5px] text-fg-2 group-hover:text-fg">{f.path}</span>
+                    <span className="block break-all font-mono text-[12.5px] text-fg-2 group-hover:text-fg">{f.name}</span>
                     <span className="mt-1.5 block text-[13.5px] leading-relaxed text-muted">{f.what}</span>
                   </span>
                 </a>
@@ -330,8 +330,8 @@ export default async function EvidencePage() {
             <span className="font-medium text-fg">Trust model, in one paragraph.</span> The registry trusts its authorized publisher to derive reports from real observations; the evidence
             hash commits to those inputs but does not prove them, and a Sepolia contract cannot verify Base mainnet state. The operator can revoke publishers or switch on emergency mode,
             which permanently invalidates earlier reports. The vault has no interest or liquidation logic and holds only test tokens. See the{' '}
-            <Ext href={REPO_BLOB + 'docs/SECURITY_MODEL.md'} mono={false}>security model</Ext> and{' '}
-            <Ext href={REPO_BLOB + 'docs/CONTRACTS.md'} mono={false}>contract notes</Ext>.
+            <Link href="/methodology#limits" className="link-underline">methodology limits</Link> and{' '}
+            <Link href="/developers#addresses" className="link-underline">deployed addresses</Link>.
           </div>
         </section>
       </Container>

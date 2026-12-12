@@ -1,7 +1,7 @@
 import { ArrowUpRight, Check, X } from 'lucide-react';
 import { historicalBorrowingPolicy } from '../../../../reference/lib/borrowing-evidence';
 import { Tag } from '@/components/ui';
-import { mainnetAddressUrl, mainnetBlockUrl, PREVIEW, REPO_BLOB } from '@/lib/evidence';
+import { evidenceRecordUrl, mainnetAddressUrl, mainnetBlockUrl, PREVIEW } from '@/lib/evidence';
 
 const n = (v: string | number, dp = 2) => Number(v).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
 const pct = (bps: number) => `${(bps / 100).toFixed(bps % 100 ? 2 : 0)}%`;
@@ -144,12 +144,12 @@ export function BorrowingPreview() {
           ))}
         </ul>
         <a
-          href={REPO_BLOB + 'evidence/market-data/borrowing-preview.json'}
+          href={evidenceRecordUrl('borrowing-preview.json')}
           target="_blank"
           rel="noreferrer"
           className="link-underline mt-4 inline-flex items-center gap-1 font-mono text-[12px] text-fg-2 hover:text-fg"
         >
-          evidence/market-data/borrowing-preview.json <ArrowUpRight className="size-3 opacity-60" aria-hidden />
+          Open pinned market evidence <ArrowUpRight className="size-3 opacity-60" aria-hidden />
         </a>
       </div>
     </div>
