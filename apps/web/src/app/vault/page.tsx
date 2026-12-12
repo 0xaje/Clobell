@@ -55,7 +55,7 @@ export default async function VaultPage() {
             One vault, <em className="font-serif font-normal italic text-muted">three oracles.</em>
           </>
         }
-        lede="ClobellLendingVault is a minimal single-collateral market deployed three times, identical except for where it gets its price. Run your own position through a simulated weekend here, and see the policy vault that has already borrowed and repaid on Base Sepolia."
+        lede="Compare three ways a single-collateral vault can price a position through a simulated weekend. Explore the historical borrowing preview and verify a separate loan and repayment on Base Sepolia."
       >
         <div className="flex flex-wrap gap-2">
           <Tag tone="good">Policy vault live on Base Sepolia</Tag>
@@ -111,7 +111,11 @@ export default async function VaultPage() {
         </section>
 
         <section>
-          <SectionHeading eyebrow="On-chain" title="Use the vaults" lede="Mint demo collateral, deposit, borrow and watch each vault’s quote move with the engine." />
+          <SectionHeading
+            eyebrow="On-chain"
+            title={d ? 'Use the vaults' : 'Risk-engine vault deployment'}
+            lede={d ? 'Mint demo collateral, deposit, borrow and watch each vault’s quote move with the engine.' : 'The three pricing modes are available in the simulator while their testnet deployments are pending.'}
+          />
           <div className="mt-10">
             {d ? (
               <VaultLive d={d} />

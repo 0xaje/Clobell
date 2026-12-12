@@ -81,8 +81,8 @@ export function Hero() {
               <Button href="/terminal" size="lg" arrow>
                 Open the Risk Terminal
               </Button>
-              <Button href="/simulator" variant="secondary" size="lg">
-                Run a weekend
+              <Button href="/vault#preview" variant="secondary" size="lg">
+                Explore Borrowing Preview
               </Button>
             </motion.div>
 
