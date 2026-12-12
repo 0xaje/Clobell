@@ -101,9 +101,9 @@ export function GapLab({ data }: { data: AssetReplay[] }) {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5">
-              <h3 className="font-display text-[26px] font-semibold tracking-tight">
+              <h2 className="font-display text-[26px] font-semibold tracking-tight">
                 {sel.symbol} · weekend of {sel.friday}
-              </h3>
+              </h2>
               {sel.holiday && <Tag tone="warn">Holiday closure</Tag>}
               {sel.inProgress && <Tag tone="info">In progress</Tag>}
             </div>

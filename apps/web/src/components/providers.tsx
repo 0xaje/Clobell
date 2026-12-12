@@ -17,7 +17,7 @@ function clobellTheme(mode: 'light' | 'dark'): Theme {
   const t =
     mode === 'dark'
       ? darkTheme({ accentColor: '#ff5a1f', accentColorForeground: '#1a0b04', borderRadius: 'large', overlayBlur: 'small' })
-      : lightTheme({ accentColor: '#e6470e', accentColorForeground: '#fff4ec', borderRadius: 'large', overlayBlur: 'small' });
+      : lightTheme({ accentColor: '#c2410c', accentColorForeground: '#fff4ec', borderRadius: 'large', overlayBlur: 'small' });
   return {
     ...t,
     fonts,

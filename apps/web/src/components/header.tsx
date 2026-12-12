@@ -81,10 +81,11 @@ function WalletButton() {
           return (
             <button
               onClick={openConnectModal}
-              className="group inline-flex h-9 items-center gap-2 rounded-full bg-fg px-4 text-[13px] font-medium text-bg transition-transform hover:-translate-y-0.5 active:scale-95"
+              aria-label="Connect wallet"
+              className="group inline-flex h-9 items-center gap-2 rounded-full bg-fg px-3 text-[13px] min-[360px]:px-4 font-medium text-bg transition-transform hover:-translate-y-0.5 active:scale-95"
             >
-              <Wallet className="size-3.5" />
-              Connect
+              <Wallet className="size-3.5" aria-hidden />
+              <span className="hidden min-[360px]:inline">Connect</span>
             </button>
           );
         if (chain.unsupported)
@@ -117,6 +118,12 @@ export function Header() {
   const [open, setOpen] = useState(false);
   useMotionValueEvent(scrollY, 'change', (v) => setScrolled(v > 24));
   useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
   return (
     <>
@@ -138,6 +145,7 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={active ? 'page' : undefined}
                   className={cn('relative rounded-full px-3.5 py-2 text-[13.5px] transition-colors', active ? 'text-fg' : 'text-muted hover:text-fg')}
                 >
                   {active && (
@@ -160,6 +168,7 @@ export function Header() {
               onClick={() => setOpen((o) => !o)}
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
+              aria-controls="mobile-menu"
             >
               {open ? <X className="size-4" /> : <Menu className="size-4" />}
             </button>
@@ -170,22 +179,25 @@ export function Header() {
       <AnimatePresence>
         {open && (
           <motion.div
+            id="mobile-menu"
             className="fixed inset-0 z-40 bg-bg/95 backdrop-blur-xl lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
-            <nav className="flex h-full flex-col justify-center gap-1 px-7" aria-label="Mobile">
+            <nav className="flex h-full flex-col overflow-y-auto px-7 pt-20 pb-8" aria-label="Mobile" data-lenis-prevent>
+              <div className="my-auto flex flex-col gap-1">
               {[{ href: '/', label: 'Home', blurb: 'The market closes. DeFi doesn’t.' }, ...NAV].map((item, i) => (
                 <motion.div key={item.href} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.04 * i, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
-                  <Link href={item.href} className="group flex items-baseline justify-between border-b border-line py-4">
-                    <span className="font-display text-4xl font-semibold tracking-tight">{item.label}</span>
+                  <Link href={item.href} className="group flex items-baseline justify-between border-b border-line py-3 sm:py-4">
+                    <span className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{item.label}</span>
                     <span className="eyebrow hidden sm:block">{String(i).padStart(2, '0')}</span>
                   </Link>
                 </motion.div>
               ))}
               <div className="mt-8">
                 <BellClock />
+              </div>
               </div>
             </nav>
           </motion.div>

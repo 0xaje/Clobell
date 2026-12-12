@@ -12,7 +12,7 @@ import { LIFECYCLE, txUrl } from '@/lib/evidence';
 
 export const metadata: Metadata = {
   title: 'Demo Vault',
-  description: 'One lending vault contract in three pricing modes: naive DEX spot, frozen oracle and Clobell. Try it on Base Sepolia, or run your own position through a simulated weekend.',
+  description: 'How much a tokenized-stock position can really borrow, a Clobell-guarded vault that borrowed and repaid on Base Sepolia, and one vault contract in three pricing modes run through a simulated weekend.',
 };
 
 const MODES = [
@@ -55,7 +55,7 @@ export default async function VaultPage() {
             One vault, <em className="font-serif font-normal italic text-muted">three oracles.</em>
           </>
         }
-        lede="ClobellLendingVault is a minimal single-collateral market deployed three times, identical except for where it gets its price. Use it on Base Sepolia, or run your own position through a simulated weekend right here."
+        lede="ClobellLendingVault is a minimal single-collateral market deployed three times, identical except for where it gets its price. Run your own position through a simulated weekend here, and see the policy vault that has already borrowed and repaid on Base Sepolia."
       >
         <div className="flex flex-wrap gap-2">
           <Tag tone="good">Policy vault live on Base Sepolia</Tag>

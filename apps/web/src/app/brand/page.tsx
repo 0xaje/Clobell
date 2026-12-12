@@ -22,14 +22,14 @@ const FILES = [
 const CORE = [
   { name: 'Night', token: 'bg', dark: '#08080a', light: '#f4f1e9', role: 'Canvas. Near-black in dark, warm paper in light. Never pure #000 or #fff.' },
   { name: 'Cream', token: 'fg', dark: '#f3efe6', light: '#141311', role: 'Text and the mark. Warm, so the ember sits naturally on it.' },
-  { name: 'Ember', token: 'ember', dark: '#ff5a1f', light: '#e6470e', role: 'The clapper. One accent per view: the action, the estimate, the bell.' },
+  { name: 'Ember', token: 'ember', dark: '#ff5a1f', light: '#c2410c', role: 'The clapper. One accent per view: the action, the estimate, the bell.' },
   { name: 'Brass', token: 'brass', dark: '#e7b551', light: '#a87814', role: 'Secondary accent for the exchange world: the bell, the open, the close.' },
   { name: 'Chain', token: 'chain', dark: '#4d7dff', light: '#1f4cf0', role: 'On-chain data and Base. Pools, venues, transactions.' },
 ];
 
 const STATES = [
-  { name: 'Normal', token: 'normal', dark: '#3fe0a0', light: '#0b8a5c', role: 'Reliable data, standard operations.' },
-  { name: 'Caution', token: 'caution', dark: '#f7b538', light: '#b26a00', role: 'Band-gated: borrow low, liquidate high.' },
+  { name: 'Normal', token: 'normal', dark: '#3fe0a0', light: '#087a50', role: 'Reliable data, standard operations.' },
+  { name: 'Caution', token: 'caution', dark: '#f7b538', light: '#985a00', role: 'Band-gated: borrow low, liquidate high.' },
   { name: 'Protection', token: 'protection', dark: '#ff4f6e', light: '#d0213f', role: 'Borrows off, liquidations paused.' },
   { name: 'Reopening', token: 'reopening', dark: '#6b98ff', light: '#2552e6', role: 'The bell is ringing; reconciling.' },
 ];

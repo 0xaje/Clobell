@@ -67,7 +67,7 @@ export function Terminal() {
     <div>
       {/* Top bar */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center" role="group" aria-label="Asset">
           {(assets.length ? assets : (['TSLAc', 'NVDAc', 'AAPLc'].map((s) => ({ symbol: s })) as Array<Partial<LiveAssetSnapshot> & { symbol: string }>)).map((x) => {
             const on = x.symbol === (a?.symbol ?? sym);
             const st = x.report?.state ?? null;
@@ -75,15 +75,16 @@ export function Terminal() {
               <button
                 key={x.symbol}
                 onClick={() => select(x.symbol)}
-                className={cn('relative flex h-14 min-w-44 items-center gap-3 rounded-2xl border px-4 text-left transition-colors', on ? 'border-fg/25' : 'border-line hover:border-line-strong')}
+                aria-pressed={on}
+                className={cn('relative flex h-14 min-w-0 items-center gap-2 rounded-2xl border px-3 text-left sm:min-w-44 sm:gap-3 sm:px-4 transition-colors', on ? 'border-fg/25' : 'border-line hover:border-line-strong')}
               >
                 {on && <motion.span layoutId="term-asset" className="absolute inset-0 rounded-2xl bg-fg/[0.05]" />}
-                {x.ticker && x.ticker in ICON && <BrandIcon name={ICON[x.ticker as keyof typeof ICON]} className="relative size-5 text-fg-2" />}
+                {x.ticker && x.ticker in ICON && <BrandIcon name={ICON[x.ticker as keyof typeof ICON]} className="relative hidden size-5 shrink-0 text-fg-2 min-[420px]:block" />}
                 <span className="relative">
                   <span className="block text-[14px] font-semibold">{x.symbol}</span>
                   <span className="num block text-[12px] text-muted">{x.report ? fmtUsd(x.report.estimatedPrice) : '···'}</span>
                 </span>
-                <span className="relative ml-auto size-2 rounded-full" style={{ background: st ? STATE_COLOR[st] : 'var(--faint)' }} />
+                <span className="relative ml-auto size-2 shrink-0 rounded-full" style={{ background: st ? STATE_COLOR[st] : 'var(--faint)' }} />
               </button>
             );
           })}
