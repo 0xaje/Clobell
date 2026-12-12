@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Check, Terminal as TerminalIcon } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, Terminal as TerminalIcon } from 'lucide-react';
 import { PageHero } from '@/components/page-hero';
 import { Container, SectionHeading, Tag } from '@/components/ui';
 import { BorrowingPreview } from '@/components/vault/borrowing-preview';
@@ -34,6 +34,13 @@ const MODES = [
     rule: 'Borrow at the lower bound, liquidate past the upper bound, honour the pause signal.',
     weekend: 'Thin, disagreeing or unconfirmed weekend prices pause liquidations; a sustained, deep move is acted on inside its cap.',
   },
+];
+
+const VAULT_ACTIONS = [
+  { key: 'deposit', label: 'Deposit', description: 'Approve CLNVDT test collateral and deposit it into the Base Sepolia reference vault.' },
+  { key: 'borrow', label: 'Borrow', description: 'Request test USDC against deposited collateral. The vault checks a current policy report and the cap for that position.' },
+  { key: 'repay', label: 'Repay', description: 'Return test USDC to reduce the outstanding debt. The confirmed repayment brought the test position’s debt to zero.' },
+  { key: 'withdraw', label: 'Withdraw', description: 'Withdraw deposited CLNVDT after the position’s debt reaches zero. The signed withdrawal on this frontend is pending private verification.' },
 ];
 
 const POLICY = `(uint256 borrowPrice, uint256 liquidationPrice,
@@ -71,21 +78,29 @@ export default async function VaultPage() {
             <h2 id="vault-actions-title" className="font-display text-[26px] font-semibold tracking-tight">Vault actions</h2>
             <Tag tone="warn">Base Sepolia preview</Tag>
           </div>
-          <p id="vault-actions-status" className="mt-3 max-w-prose text-[14px] leading-relaxed text-muted">
-            These actions are disabled in the public demo while we verify the full wallet flow in the private Base Sepolia preview.
+          <p className="mt-3 max-w-prose text-[14px] leading-relaxed text-muted">
+            Open an action to see how it works and review any confirmed receipt. Transaction submission is available in the private test preview.
           </p>
-          <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
-            {['Deposit', 'Borrow', 'Repay', 'Withdraw'].map(action => (
-              <button
-                key={action}
-                type="button"
-                disabled
-                aria-describedby="vault-actions-status"
-                className="min-h-11 cursor-not-allowed rounded-xl border border-line bg-card px-3 py-2 text-[14px] font-medium text-muted"
-              >
-                {action}
-              </button>
-            ))}
+          <div className="mt-5 grid items-start gap-2 sm:grid-cols-2 sm:gap-3">
+            {VAULT_ACTIONS.map(({ key, label, description }) => {
+              const receipt = LIFECYCLE.find(step => step.key === key);
+              return (
+                <details key={key} className="group rounded-xl border border-line bg-card open:border-line-strong">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-2.5 text-[14px] font-medium text-fg hover:bg-fg/5 [&::-webkit-details-marker]:hidden">
+                    {label}
+                    <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted group-open:rotate-180" />
+                  </summary>
+                  <div className="border-t border-line px-4 py-3 text-[14px] leading-relaxed text-muted">
+                    <p>{description}</p>
+                    {receipt && (
+                      <a href={txUrl(receipt.hash)} target="_blank" rel="noreferrer" className="link-underline mt-2 inline-block text-fg-2 hover:text-fg">
+                        View confirmed {label.toLowerCase()} receipt on BaseScan
+                      </a>
+                    )}
+                  </div>
+                </details>
+              );
+            })}
           </div>
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[14px]">
             <Link href="#preview" className="link-underline text-fg-2 hover:text-fg">Explore the borrowing preview</Link>
