@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Check, ChevronDown, Terminal as TerminalIcon } from 'lucide-react';
+import { ArrowRight, Check, Terminal as TerminalIcon } from 'lucide-react';
+import type { Address } from 'viem';
 import { PageHero } from '@/components/page-hero';
 import { Container, SectionHeading, Tag } from '@/components/ui';
 import { BorrowingPreview } from '@/components/vault/borrowing-preview';
 import { PositionSandbox } from '@/components/vault/position-sandbox';
+import { ReferenceVaultReadOnly } from '@/components/vault/reference-vault-read-only';
 import { VaultLive } from '@/components/vault/vault-live';
 import { getDeployment } from '@/lib/deployments';
 import { highlight } from '@/lib/highlight';
-import { LIFECYCLE, txUrl } from '@/lib/evidence';
+import { LIFECYCLE, txUrl, VAULT_RECORD } from '@/lib/evidence';
 
 export const metadata: Metadata = {
   title: 'Demo Vault',
@@ -36,13 +38,6 @@ const MODES = [
   },
 ];
 
-const VAULT_ACTIONS = [
-  { key: 'deposit', label: 'Deposit', description: 'Approve CLNVDT test collateral and deposit it into the Base Sepolia reference vault.' },
-  { key: 'borrow', label: 'Borrow', description: 'Request test USDC against deposited collateral. The vault checks a current policy report and the cap for that position.' },
-  { key: 'repay', label: 'Repay', description: 'Return test USDC to reduce the outstanding debt. The confirmed repayment brought the test position’s debt to zero.' },
-  { key: 'withdraw', label: 'Withdraw', description: 'Withdraw deposited CLNVDT after the position’s debt reaches zero. The signed withdrawal on this frontend is pending private verification.' },
-];
-
 const POLICY = `(uint256 borrowPrice, uint256 liquidationPrice,
  uint8 actions, uint16 haircutBps) = engine.getPolicyPrices(asset);
 
@@ -52,6 +47,7 @@ canWithdraw = actions & ALLOW_WITHDRAW != 0;   // bit 1
 
 export default async function VaultPage() {
   const d = getDeployment();
+  const reference = VAULT_RECORD.deployment;
   const code = await highlight(POLICY, 'solidity');
   return (
     <>
@@ -73,41 +69,6 @@ export default async function VaultPage() {
       </PageHero>
 
       <Container className="space-y-20">
-        <section id="actions" aria-labelledby="vault-actions-title" className="panel-solid scroll-mt-28 p-5 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="vault-actions-title" className="font-display text-[26px] font-semibold tracking-tight">Vault actions</h2>
-            <Tag tone="warn">Base Sepolia preview</Tag>
-          </div>
-          <p className="mt-3 max-w-prose text-[14px] leading-relaxed text-muted">
-            Open an action to see how it works and review any confirmed receipt. Transaction submission is available in the private test preview.
-          </p>
-          <div className="mt-5 grid items-start gap-2 sm:grid-cols-2 sm:gap-3">
-            {VAULT_ACTIONS.map(({ key, label, description }) => {
-              const receipt = LIFECYCLE.find(step => step.key === key);
-              return (
-                <details key={key} className="group rounded-xl border border-line bg-card open:border-line-strong">
-                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-2.5 text-[14px] font-medium text-fg hover:bg-fg/5 [&::-webkit-details-marker]:hidden">
-                    {label}
-                    <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted group-open:rotate-180" />
-                  </summary>
-                  <div className="border-t border-line px-4 py-3 text-[14px] leading-relaxed text-muted">
-                    <p>{description}</p>
-                    {receipt && (
-                      <a href={txUrl(receipt.hash)} target="_blank" rel="noreferrer" className="link-underline mt-2 inline-block text-fg-2 hover:text-fg">
-                        View confirmed {label.toLowerCase()} receipt on BaseScan
-                      </a>
-                    )}
-                  </div>
-                </details>
-              );
-            })}
-          </div>
-          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[14px]">
-            <Link href="#preview" className="link-underline text-fg-2 hover:text-fg">Explore the borrowing preview</Link>
-            <Link href="/evidence#lifecycle" className="link-underline text-fg-2 hover:text-fg">View confirmed transactions</Link>
-          </div>
-        </section>
-
         <section className="grid gap-4 lg:grid-cols-3">
           {MODES.map((m) => (
             <div key={m.name} className="panel-solid p-6">
@@ -119,6 +80,14 @@ export default async function VaultPage() {
               <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{m.weekend}</p>
             </div>
           ))}
+        </section>
+
+        <section id="actions" aria-labelledby="reference-vault-title" className="scroll-mt-28">
+          <h2 id="reference-vault-title" className="font-display text-huge font-semibold tracking-tight text-balance">Base Sepolia reference vault</h2>
+          <p id="reference-vault-status" className="mt-4 max-w-prose text-muted">
+            View CLNVDT collateral and test USDC balances. Transaction submission is restricted to the private preview.
+          </p>
+          <ReferenceVaultReadOnly vault={reference.vault as Address} collateral={reference.collateral as Address} settlement={reference.settlement as Address} />
         </section>
 
         <section id="preview" className="scroll-mt-28">
