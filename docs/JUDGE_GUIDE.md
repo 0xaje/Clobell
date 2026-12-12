@@ -1,15 +1,18 @@
 # Clobell judge guide
 
-1. Open **Evidence** in the main navigation. It reads the deployed registry on Base Sepolia live, lists every confirmed transaction from the evidence records, and shows which parts of the site are live, recorded or simulated. No wallet, sign-in or test tokens needed.
-2. Open **Vault** and go to **Borrowing preview**. Compare the two requests against the same position. The page shows the conventional limit, the liquidity-adjusted cap and the exact difference. The observations are pinned Base mainnet evidence. The position is illustrative and the two calls against the Solidity guard ran on local Anvil. The snapshot cannot authorize new borrowing.
-3. Open **Terminal** for the live engine on Base mainnet, and **Scenario Lab** for labelled simulations of weekend cases the testnet cannot reproduce. The Evidence page’s contracts table links each deployed address with its bytecode check. The evidence JSON preserves the type of each result and the block used for verification.
+Use these links to review the demo without GitHub access or a connected wallet. [Clobell](https://clobell.xyz) · [Developer documentation](https://clobell.xyz/developers) · [Evidence](https://clobell.xyz/evidence)
+
+1. Open Evidence for the Base Sepolia registry read, confirmed transaction links, bytecode checks, and downloadable JSON. [Evidence](https://clobell.xyz/evidence)
+2. Compare the conventional loan-to-value limit and the largest tested passing liquidity candidate. This uses pinned Base mainnet observations and an illustrative position. The separate Solidity guard calls ran on local Anvil. The snapshot cannot authorize new borrowing. [Wallet-free borrowing preview](https://clobell.xyz/vault#preview)
+3. Open the public reference Vault to see the balance layout and four action fields. Connecting through the header lets you read your account's balances. Public transaction submission is disabled. [Reference Vault](https://clobell.xyz/vault#actions)
+4. Explore the live risk engine and labelled weekend simulations. [Terminal](https://clobell.xyz/terminal) · [Scenario Lab](https://clobell.xyz/simulator)
 
 ## What to verify
 
 - The [pinned market evidence](../evidence/market-data/borrowing-preview.json) shows a liquidity pass at 9.50 USDC and a liquidity failure at 12 USDC. The full policy returned `PROTECTION` and blocked borrowing at that snapshot. The [local guard checks](../evidence/test-results/borrowing-preview-local.json) used a permissive test policy to isolate cap enforcement. The preview documents the 50% stress decline, 70% liquidation threshold, 10% bonus, 100% close factor and 20% maximum execution discount.
 - The [first Base Sepolia report](../evidence/transactions/base-sepolia-first-risk-report.json) was confirmed in a transaction and subsequently expired. The recorded evidence includes the transaction, source block, observation time and expiry. The [registry and consumer deployment](../evidence/deployments/base-sepolia-registry-consumer.json) records both addresses.
 - The test vault uses [project-issued CLNVDT](../evidence/transactions/base-sepolia-test-collateral.json) without an equity claim and Circle's Base Sepolia test USDC. The scenario treats one CLNVDT unit as one NVDAc unit when applying the verified Base mainnet market inputs. There is no conversion or redemption mechanism. Deployment and lifecycle steps appear as confirmed evidence when a receipt and state checks are recorded. A rejected read-only call has a block, calldata and returned error selector. It has no transaction hash.
-- The test operator borrowed and repaid 0.25 test USDC. The repayment left zero debt. Both confirmed transaction links are on the Evidence and Vault pages. A separate read-only request for 0.250001 test USDC returned `LiquidityCapExceeded`. See the [independent lifecycle verification](../evidence/test-results/sepolia-vault-live-lifecycle.json).
+- The operator deposited test collateral, borrowed 0.25 test USDC, and repaid it in full. The repayment left zero debt. A separate read-only request for 0.250001 test USDC returned `LiquidityCapExceeded`. [Confirmed transactions](https://clobell.xyz/evidence#lifecycle) · [Independent lifecycle verification](https://clobell.xyz/evidence/records/sepolia-vault-live-lifecycle.json)
 
 ## How the test vault works
 
@@ -21,7 +24,7 @@ This experimental integration has a prefunded test reserve, no interest or liqui
 
 ## Restricted personal-wallet test on Base Sepolia
 
-The controls below are for the restricted preview. The signed deposit, borrow, repay and withdraw sequence on the new frontend still needs verification. The public judge site shows the recorded operator lifecycle.
+The private preview has the transaction controls. The signed deposit, borrow, repay, and withdraw sequence on the new frontend still needs verification. The public site shows read-only balances and receipts for the earlier operator deposit, borrow, and repayment. The three-mode risk-engine vaults are tested locally and still await testnet deployment.
 
 Open **Vault**, then choose **Connect Wallet** and switch to Base Sepolia. The position is keyed to the account selected in the browser wallet. Deposit and repayment request an exact token allowance when needed. The wallet signs each vault write and the app links the actual receipt. A CLNVDT balance is required to open a position. CLNVDT supply is capped at one test unit, issued to the operator; a user needs a test transfer before depositing.
 

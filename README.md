@@ -7,7 +7,9 @@ A market-session-aware risk engine and price feed for Coinbase tokenized stocks 
 
 ---
 
-**Judge demo:** [clobell.xyz](https://clobell.xyz) · [Wallet-free borrowing preview](https://clobell.xyz/vault#preview) · [Onchain evidence](https://clobell.xyz/evidence). The public app does not offer live borrowing. The signed personal-wallet lifecycle on the new frontend is a separate, pending test in a restricted Base Sepolia preview.
+**Judge demo** · [Clobell](https://clobell.xyz) · [Public Developer documentation](https://clobell.xyz/developers) · [Public Evidence](https://clobell.xyz/evidence) · [Wallet-free borrowing preview](https://clobell.xyz/vault#preview)
+
+The [public reference Vault](https://clobell.xyz/vault#actions) shows the four transaction fields and Base Sepolia balances. Use Connect Wallet in the header to read balances for your account. Deposit, borrow, repay, and withdraw transactions are restricted to the private Base Sepolia preview. The signed lifecycle on the new frontend is pending verification.
 
 Coinbase’s tokenized stocks (TSLAc, NVDAc, AAPLc and more) trade on Base around the clock, but the Chainlink reference feeds they track publish **24/5**. From Friday 20:00 ET to Sunday 20:00 ET, and on exchange holidays, the reference holds its last value. In that window, the only live prices are thin on-chain pools.
 
@@ -17,8 +19,8 @@ A lending market that reads those pools will liquidate on whatever a single trad
 
 - **Uses the official reference while it is live.** Freshness is checked against a built-in NYSE calendar, the feed heartbeat and the Base sequencer.
 - **Switches to a guarded estimate when the reference freezes.** It takes a liquidity-weighted TWAP across Aerodrome Slipstream and Uniswap v3 pools, capped relative to the last official price by a band that widens with the square root of time closed.
-- **Publishes a confidence band.** Markets borrow against the lower edge and liquidate only past the upper.
-- **Separates manipulation from real moves.** Spot-vs-TWAP jumps, pulled liquidity and thin venues disagreeing count as evidence of manipulation. A move counts as real once it has held for four hours, recorded in on-chain checkpoints.
+- **Calculates a confidence band.** The risk-engine contracts and simulator use the lower edge for borrowing and the upper edge for band-gated liquidation.
+- **Evaluates manipulation signals.** Spot-vs-TWAP jumps, pulled liquidity and disagreement between thin venues contribute to the assessment. The Solidity engine can use checkpoints to evaluate whether a move has persisted for four hours.
 - **Runs a four-state machine** (`NORMAL`, `CAUTION`, `PROTECTION`, `REOPENING`). Each state maps to actions: borrows, withdrawals, standard or band-gated liquidations, or **pause liquidations**, plus an LTV haircut.
 - **Sizes the Monday gap** before it happens: σ over the closure, plus P95 and P99 downside.
 
@@ -26,7 +28,7 @@ The same maths runs in TypeScript (`@clobell/sdk`) and Solidity (`ClobellRiskEng
 
 ## On chain today
 
-A second contract stack lets an authorized publisher post expiring, sequence-checked risk reports that commit to the market evidence behind them, and a guard that refuses any borrow the policy doesn't allow. It is deployed on **Base Sepolia (84532)** and has completed a full loan cycle using Base mainnet market evidence:
+The policy registry, borrowing guard, and reference vault are deployed on **Base Sepolia (84532)**. An authorized publisher posts expiring, sequence-checked risk reports that commit to market evidence. The guard enforces the published policy. A test operator confirmed a deposit, borrow, and repayment using Base mainnet market evidence.
 
 | Contract | Address |
 |---|---|
@@ -41,7 +43,7 @@ A second contract stack lets an authorized publisher post expiring, sequence-che
 - In the separate historical NVDAc comparison, 9.50 USDC was the largest tested candidate that passed the liquidity check. The 12 USDC request failed that check, and the full `PROTECTION` policy blocked both.
 - The registry's runtime bytecode matches a fresh compile of `contracts/src` byte for byte. The other three match in every executable byte; only immutables and the metadata hash differ.
 
-Every transaction, the live registry state and the check results are on `/evidence`, backed by the files in [`evidence/`](evidence). The [judge guide](docs/JUDGE_GUIDE.md) walks through verifying them.
+The [public Evidence page](https://clobell.xyz/evidence) links to the confirmed transactions, live registry read, and evidence JSON. The [judge guide](docs/JUDGE_GUIDE.md) walks through verification.
 
 So Clobell can be consumed two ways: **compute on chain** with `ClobellRiskEngine` (reads the feeds and pools itself; tested, Sepolia deploy pending), or **publish and verify** with `ClobellPolicyRegistry` (an authorized publisher posts reports; deployed).
 
@@ -66,21 +68,21 @@ So Clobell can be consumed two ways: **compute on chain** with `ClobellRiskEngin
 | `/terminal` | Live risk state for each core asset: estimate on a band gauge, scores, recommended actions, reopening risk, venues with exclusion reasons, all 16 flags, and full provenance (feed round, block, token, sequencer). |
 | `/gaps` | Real closures replayed through the engine from archived Chainlink rounds and pool samples, with error against the reopen print for pool, Clobell and frozen. |
 | `/simulator` | Five controlled weekends (normal, thin, manipulation, crash, Monday gap) with sliders. Naive, frozen and Clobell vaults on the same path, scored against the hidden fundamental. |
-| `/vault` | The borrowing preview at a pinned Base mainnet block (LTV limit vs liquidity-checked cap), the policy vault's on-chain loan cycle, the three-mode demo vault via wagmi once deployed, and a position sandbox. |
+| `/vault` | Read-only Base Sepolia reference vault, wallet-free historical borrowing comparison, confirmed deposit, borrow and repayment receipts, and a position sandbox. The three-mode risk-engine vault contracts are tested locally and await testnet deployment. |
 | `/evidence` | A live read of the Sepolia registry, every lifecycle transaction, the bytecode checks, a real/recorded/simulated matrix and the record files. |
 | `/developers` | SDK and Solidity quickstart, Risk API, state, action, flag and parameter tables, addresses. |
 | `/methodology` | Every formula, the ordered state rules, and the backtest with an honest reading. |
 | `/brand` | Logo files, colours, type, voice. |
 | `/api/snapshot` | JSON snapshot of the live engine output (cached for 45 s). |
 
-All live numbers come from Base mainnet at a recorded block. Anything synthetic (the Scenario Lab, the position sandbox) is labelled as a simulation. Data that can’t be read is shown as unavailable, never filled in.
+Live equity market data uses Base mainnet (8453). Reference-vault balances and registry reads use Base Sepolia (84532). The Scenario Lab and position sandbox are labelled simulations. Missing data is shown as unavailable.
 
 ## Run it
 
 Requires Node 22+.
 
 ```bash
-npm install
+npm ci
 npm run dev            # http://localhost:3000
 ```
 
