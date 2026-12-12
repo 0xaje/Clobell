@@ -14,7 +14,7 @@ Record at 1440×900 or larger in dark theme, with the sidebar closed and no wall
 | 4 | 0:35 | Terminal venues and provenance | "Every number comes from Base mainnet at a recorded block. Pools that are too thin are shown and excluded, with the reason." |
 | 5 | 0:43 | `/simulator`, manipulation scenario, press play | "Same weekend, three vaults. The one that trusts the pool liquidates healthy borrowers on a 3am price push. The one that trusts the frozen feed lends through a real crash. Clobell pauses on the push and follows the real move. This part is a labelled simulation." |
 | 6 | 0:58 | `/vault#preview` | "Loan-to-value alone would let this NVDAc position borrow 13.38 USDC. Clobell quotes the sale a liquidator would have to make against the real pool, and caps it at 9.50." |
-| 7 | 1:08 | `/evidence`, the live registry, then the lifecycle | "And it's on chain. On Base Sepolia, a Clobell-guarded vault took a deposit, borrowed only what the pool could absorb, refused one unit more, and was repaid. Every step links to its transaction, and the deployed bytecode matches the source." |
+| 7 | 1:08 | `/evidence`, the live registry, then the lifecycle | "And it's on chain. On Base Sepolia, a Clobell-guarded vault took a deposit, borrowed 0.25 test USDC under a published policy and cap, refused one unit more, and was repaid. Every step links to its transaction, and the deployed bytecode matches the source." |
 | 8 | 1:22 | `/developers` quickstart | "Integration is one view call, or a Chainlink-style adapter. Clobell: the market closes, DeFi doesn't." |
 
 Don't show a wallet address, email, browser profile or `.env` file. Don't say "prevents losses", "audited" or "production-ready".
@@ -34,7 +34,7 @@ Don't show a wallet address, email, browser profile or `.env` file. Don't say "p
 
 1. > Weekend problem for tokenized stocks on Base: the Chainlink 24/5 feed holds Friday's close until Sunday night, while pools keep trading. We replayed real weekends: thin pools drifting far from the reopen. Building a risk layer for that gap.
 2. > Clobell's first on-chain report for NVDAc said PROTECTION. A 1-token sale in the pool quoted about 81% below the reference. So it set borrowing to 0%. That's the point: price what a liquidator can actually sell, not what a chart says.
-3. > Full loan cycle on Base Sepolia: deposit, borrow capped by real pool liquidity, one unit more refused with LiquidityCapExceeded, repaid. Every receipt is on our Evidence page.
+3. > Full loan cycle on Base Sepolia: deposit, a 0.25 test USDC borrow under a published policy and cap, one unit more refused with LiquidityCapExceeded, repaid. Every receipt is on our Evidence page.
 
 ## Form fields this repo can answer
 

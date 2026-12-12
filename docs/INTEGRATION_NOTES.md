@@ -27,7 +27,7 @@ The merge is a real merge commit, so both histories are kept.
   - reads `effectivePolicy` and `latestReport` from the deployed registry live (revalidated every 60 s);
   - lists the ten lifecycle transactions and the read-only `LiquidityCapExceeded` rejection;
   - shows a contracts table with bytecode results, a real/recorded/simulated matrix, the record files, and a share image.
-- **`/vault`**: the pinned-block borrowing preview (13.38 USDC from the LTV rule vs a 9.50 USDC liquidity-checked cap at Base block 68,760,210) and the policy vault's deposit, borrow and repay receipts.
+- **`/vault`**: the pinned-block borrowing preview (13.38 USDC from the LTV rule vs a 9.50 USDC liquidity-checked cap at Base block 68,760,210) and the policy vault's deposit, borrow and repay receipts. Wording was tightened by the teammate in `90dd942`: the confirmed borrow needed no stressed collateral sale, and the read-only rejection shows the published cap is enforced.
 - **Landing**: an "Already on chain" section.
 - **FAQ, footer and integrations copy**: says exactly what is deployed.
 - **Developers**: lists the deployed policy contracts.
@@ -56,4 +56,4 @@ The merge is a real merge commit, so both histories are kept.
 - The risk-engine contracts and three-mode demo vault are not deployed; they need the deployer key set through the Hardhat keystore.
 - Live borrowing from the reference vault needs the publisher key on the server running `apps/reference`. The product app only shows the recorded cycle.
 - The last registry report has expired, so `/evidence` shows `UNAVAILABLE` (fail-closed) until a new report is published.
-- Evidence-file links point at `main` and resolve once this PR is merged.
+- Evidence-file links are pinned to commit `52b1feb` (teammate's change), so they resolve before and after the merge.

@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { OG_PATHS } from '@/lib/brand-paths';
-import { BYTECODE, REJECTION, usdc, VAULT_RECORD } from '@/lib/evidence';
+import { BYTECODE, REJECTION } from '@/lib/evidence';
 
 export const alt = 'Clobell evidence: a liquidity-capped borrow and repayment on Base Sepolia, with live registry reads';
 export const size = { width: 1200, height: 630 };
@@ -20,10 +20,9 @@ function Line({ p, color, scale = 1 }: { p: { d: string; width: number }; color:
 }
 
 export default function EvidenceOgImage() {
-  const conventional = usdc(VAULT_RECORD.borrow.conventionalRaw).toFixed(2);
   const registryExact = (BYTECODE.results as Record<string, { exactMatch: boolean }>).ClobellPolicyRegistry?.exactMatch;
   const facts: [string, string][] = [
-    ['Borrow capped by pool depth', `${conventional} → ${REJECTION.cap.toFixed(2)} USDC`],
+    ['Test loan', `Borrowed and repaid ${REJECTION.cap.toFixed(2)} USDC`],
     ['One unit more', REJECTION.error],
     ['Registry bytecode', registryExact ? 'Byte-for-byte match' : 'Executable code matches'],
   ];

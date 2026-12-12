@@ -34,7 +34,7 @@ A second contract stack lets an authorized publisher post expiring, sequence-che
 | `ClobellSepoliaDemo` (operator) | [`0x0F8E29b86159c363878A06EA98cCEFd1177DD1F9`](https://sepolia.basescan.org/address/0x0F8E29b86159c363878A06EA98cCEFd1177DD1F9) |
 
 - A first NVDAc report published `PROTECTION` with 0% borrowing: a 1 NVDAc sale quoted 23.93 USDC against a $124.84 reference.
-- A later borrow of 0.25 test USDC went through with a liquidity-checked cap ([tx](https://sepolia.basescan.org/tx/0xf33ace3df004866da98706ef0af60da9e92e5ca33abdc855f2ca0233f8a2e81c)). The loan-to-value rule alone would have allowed 3.155315 USDC; a request for 0.250001 USDC reverts with `LiquidityCapExceeded`.
+- A later borrow of 0.25 test USDC went through under a newer CAUTION report and the published cap ([tx](https://sepolia.basescan.org/tx/0xf33ace3df004866da98706ef0af60da9e92e5ca33abdc855f2ca0233f8a2e81c)). The loan-to-value rule alone would have allowed 3.155315 USDC; a request for 0.250001 USDC reverts with `LiquidityCapExceeded`.
 - The loan was repaid in full ([tx](https://sepolia.basescan.org/tx/0xd391de52dba2db0d9f70390cc0af1eb6e4532ff4544c0dc28ff943294589f2f9)).
 - The registry's runtime bytecode matches a fresh compile of `contracts/src` byte for byte. The other three match in every executable byte; only immutables and the metadata hash differ.
 

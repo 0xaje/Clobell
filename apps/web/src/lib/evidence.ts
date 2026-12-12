@@ -83,7 +83,7 @@ export const LIFECYCLE: Step[] = [
   {
     key: 'borrow',
     title: `Borrow ${usdc(vaultRecord.borrow.requestedRaw)} test USDC`,
-    detail: `The conventional limit was ${usdc(vaultRecord.borrow.conventionalRaw).toFixed(6)} USDC; the liquidity-checked cap allowed ${usdc(vaultRecord.borrow.adjustedRaw)} USDC. Mined five seconds before the quote expired.`,
+    detail: `The conventional limit was ${usdc(vaultRecord.borrow.conventionalRaw).toFixed(6)} USDC; the published cap allowed ${usdc(vaultRecord.borrow.adjustedRaw)} USDC. Mined five seconds before the quote expired.`,
     hash: vaultRecord.borrow.transactionHash as Hex,
     block: vaultRecord.borrow.blockNumber,
   },
