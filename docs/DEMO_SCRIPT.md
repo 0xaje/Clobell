@@ -17,6 +17,8 @@ Record at 1440×900 or larger in dark theme, with the sidebar closed and no wall
 | 7 | 1:08 | `/evidence`, the live registry, then the lifecycle | "Separately, on Base Sepolia we confirmed a deposit, a 0.25 test-USDC borrow under a published cap, and a full repayment. That loan required no sale under stress. A read-only call above the cap returned LiquidityCapExceeded. The evidence links to the confirmed receipts." |
 | 8 | 1:22 | `/developers` quickstart | "Integration is one view call, or a Chainlink-style adapter. Clobell: the market closes, DeFi doesn't." |
 
+If you show `/vault#actions`, say: “The public Vault shows Deposit, Borrow, Repay and Withdraw. We verified the earlier deposit, borrow and repayment on Base Sepolia. The full signed wallet flow on this frontend, including withdrawal, is pending a private test.”
+
 Don't show a wallet address, email, browser profile or `.env` file. Don't say "prevents losses", "audited" or "production-ready".
 
 ## X posts (drafts, edit into your own voice)
