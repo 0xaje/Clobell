@@ -27,13 +27,14 @@ export function OnchainProof() {
             </Reveal>
             <Reveal delay={0.05}>
               <h2 className="font-display text-huge font-semibold text-balance">
-                The rule said {conventional.toFixed(2)}. <Accent className="text-muted">The pool said {REJECTION.cap.toFixed(2)}.</Accent>
+                A test loan, <Accent className="text-muted">with receipts.</Accent>
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-5 text-[17px] leading-relaxed text-muted text-pretty">
                 On Base Sepolia, a Clobell-guarded vault took test collateral standing in for NVDAc and lent against it using Base mainnet market evidence. Loan-to-value alone allowed{' '}
-                {conventional.toFixed(2)} USDC. Clobell capped it at what a liquidator could actually sell into the pool, and refused {REJECTION.amount} USDC with{' '}
+                {conventional.toFixed(2)} USDC. The test operator borrowed and repaid {REJECTION.cap.toFixed(2)} test USDC. It required zero stressed collateral sale.
+                A separate read-only request for {REJECTION.amount} test USDC returned{' '}
                 <span className="font-mono text-[15px] text-fg-2">{REJECTION.error}</span>.
               </p>
             </Reveal>

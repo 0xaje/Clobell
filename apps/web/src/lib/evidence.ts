@@ -10,7 +10,7 @@ import borrowingPreview from '../../../../evidence/market-data/borrowing-preview
 
 export const SEPOLIA_SCAN = 'https://sepolia.basescan.org';
 export const BASE_SCAN = 'https://basescan.org';
-export const REPO_BLOB = 'https://github.com/0xaje/Clobell/blob/main/';
+export const REPO_BLOB = 'https://github.com/0xaje/Clobell/blob/52b1febd8817aaa0cc48f2a29702aa7fabe1a76b/';
 
 export const txUrl = (hash: string) => `${SEPOLIA_SCAN}/tx/${hash}`;
 export const addressUrl = (a: string) => `${SEPOLIA_SCAN}/address/${a}`;
@@ -163,7 +163,8 @@ export async function readRegistry(): Promise<LiveRegistry> {
     const blockNumber = head.number - 5n;
     const registry = d.registry as Address;
     const asset = d.sourceAsset as Address;
-    const [eff, latest, emergency, operatorIsPublisher, reserve, collateral] = await Promise.all([
+    const [observedBlock, eff, latest, emergency, operatorIsPublisher, reserve, collateral] = await Promise.all([
+      client.getBlock({ blockNumber }),
       client.readContract({ address: registry, abi: registryAbi, functionName: 'effectivePolicy', args: [asset], blockNumber }),
       client.readContract({ address: registry, abi: registryAbi, functionName: 'latestReport', args: [asset], blockNumber }),
       client.readContract({ address: registry, abi: registryAbi, functionName: 'emergency', blockNumber }),
@@ -174,7 +175,7 @@ export async function readRegistry(): Promise<LiveRegistry> {
     return {
       ok: true,
       block: Number(blockNumber),
-      blockTime: Number(head.timestamp),
+      blockTime: Number(observedBlock.timestamp),
       effective: { state: POLICY_STATES[eff[0]] ?? 'UNAVAILABLE', maxBorrowBps: eff[1], haircutBps: eff[2], valid: eff[3], sequence: Number(eff[4]) },
       latest: {
         sequence: Number(latest.sequence),

@@ -1,4 +1,5 @@
 import { ArrowUpRight, Check, X } from 'lucide-react';
+import { historicalBorrowingPolicy } from '../../../../reference/lib/borrowing-evidence';
 import { Tag } from '@/components/ui';
 import { mainnetAddressUrl, mainnetBlockUrl, PREVIEW, REPO_BLOB } from '@/lib/evidence';
 
@@ -63,7 +64,7 @@ export function BorrowingPreview() {
           <div className="mt-8 space-y-5">
             {[
               { label: 'Conventional limit', sub: `${pct(s.ltvBps)} LTV minus existing debt`, value: conventional, color: 'var(--faint)' },
-              { label: 'Liquidity-checked cap', sub: 'Largest request whose liquidation the pool can absorb', value: cap, color: 'var(--ember)' },
+              { label: 'Liquidity-checked cap', sub: 'Largest tested passing candidate', value: cap, color: 'var(--ember)' },
             ].map((b) => (
               <div key={b.label}>
                 <div className="flex items-baseline justify-between gap-4">
@@ -77,8 +78,7 @@ export function BorrowingPreview() {
               </div>
             ))}
             <p className="text-[13.5px] leading-relaxed text-muted">
-              Both pass the loan-to-value check. The cap is <span className="font-mono text-fg">{n(conventional - cap, 6)} USDC</span> lower because the bigger loan could not be
-              liquidated cleanly in this pool.
+              Both requests pass the loan-to-value check. The largest tested passing candidate is <span className="font-mono text-fg">{n(conventional - cap, 6)} USDC</span> below the conventional limit.
             </p>
           </div>
         </div>
@@ -106,9 +106,13 @@ export function BorrowingPreview() {
                     <span className="text-[15px] font-medium">Borrow {n(c.request)} more USDC</span>
                     <span className={`inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-[0.1em] ${c.passes ? 'text-normal' : 'text-protection'}`}>
                       {c.passes ? <Check className="size-3.5" aria-hidden /> : <X className="size-3.5" aria-hidden />}
-                      {c.passes ? 'Passes' : 'Fails'}
+                      {c.passes ? 'Liquidity passed' : 'Liquidity failed'}
                     </span>
                   </div>
+                  <p className="mt-3 text-[13.5px] text-muted">
+                    Full policy at snapshot: <strong className="text-fg">{historicalBorrowingPolicy.state}</strong>.{' '}
+                    {historicalBorrowingPolicy.borrowingAllowed ? 'Asset policy permits borrowing.' : 'Borrowing blocked.'}
+                  </p>
                   <div className="mt-4 grid grid-cols-3 gap-3 font-mono text-[12.5px]">
                     <div>
                       <div className="font-sans text-[11.5px] text-muted">Liquidator sells</div>

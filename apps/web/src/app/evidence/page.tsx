@@ -193,7 +193,7 @@ export default async function EvidencePage() {
           <SectionHeading
             eyebrow="On chain"
             title="From empty registry to a repaid loan."
-            lede="Every step below is a mined Base Sepolia transaction. The borrow used Base mainnet market evidence, and its size was set by what the NVDAc pool could actually absorb, not by the loan-to-value ratio alone."
+            lede="Each receipt below is a mined Base Sepolia transaction. The borrow used Base mainnet market evidence and required zero stressed collateral sale."
           />
           <ol className="relative mt-12 space-y-0 border-l border-line pl-0">
             {LIFECYCLE.map((s, i) => (
@@ -229,10 +229,9 @@ export default async function EvidencePage() {
             </Reveal>
           </ol>
           <p className="mt-8 max-w-3xl text-[13.5px] leading-relaxed text-muted">
-            Why the cap was so small: the NVDAc pool is thin. At the first report it would only pay {Number(FIRST_REPORT.market.executableQuoteUsdc).toFixed(2)} USDC for one
+            At the first report, the NVDAc pool quoted {Number(FIRST_REPORT.market.executableQuoteUsdc).toFixed(2)} USDC for one
             token worth ${Number(FIRST_REPORT.market.referencePriceUsdPerToken).toFixed(2)}, so that report was PROTECTION with 0% borrowing. The borrow in{' '}
-            <Ext href={txUrl(borrow.hash)}>step {LIFECYCLE.indexOf(borrow) + 1}</Ext> ran under a newer CAUTION report, and its cap came from quoting the sale a liquidator would
-            have to make, not from the loan-to-value ratio.
+            <Ext href={txUrl(borrow.hash)}>step {LIFECYCLE.indexOf(borrow) + 1}</Ext> ran under a newer CAUTION report. The confirmed borrow required zero stressed collateral sale. The read-only rejection demonstrates enforcement of the published cap.
           </p>
         </section>
 
