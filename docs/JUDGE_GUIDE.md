@@ -24,11 +24,13 @@ This experimental integration has a prefunded test reserve, no interest or liqui
 
 ## Restricted personal-wallet test on Base Sepolia
 
-The private preview has the transaction controls. The signed deposit, borrow, repay, and withdraw sequence on the new frontend still needs verification. The public site shows read-only balances and receipts for the earlier operator deposit, borrow, and repayment. The three-mode risk-engine vaults are tested locally and still await testnet deployment.
+On December 16, 2026, the signed wallet test in the private preview confirmed a 0.05 CLNVDT deposit, a 0.25 test-USDC borrow and repayment, and a 0.05 CLNVDT withdrawal. The final position showed zero deposited collateral and zero debt. The public site shows read-only balances and receipts from the earlier operator test. The three-mode risk-engine vaults are tested locally and still await testnet deployment. [December 16 wallet receipts](../evidence/test-results/sepolia-wallet-test-2026-12-16.json)
 
 Open **Vault**, then choose **Connect Wallet** and switch to Base Sepolia. The position is keyed to the account selected in the browser wallet. Deposit and repayment request an exact token allowance when needed. The wallet signs each vault write and the app links the actual receipt. A CLNVDT balance is required to open a position. CLNVDT supply is capped at one test unit, issued to the operator; a user needs a test transfer before depositing.
 
 Borrowing uses a signed quote request and the same market, liquidity and vault rules demonstrated above. A separate authorized testnet publisher publishes the asset report and position commitment. It uses a small Sepolia gas allowance and holds no borrower funds; the borrower sends their own vault transaction. The report and commitment expire using the original market observation. Stale sources, restricted policy, changed positions and exhausted reserve block borrowing. Repayment and collateral additions use direct vault calls.
+
+During the first borrow attempt, both publisher transactions succeeded onchain, but the quote service failed to confirm them and left a publication lock. The preview was updated to poll both receipts directly within the existing quote deadline. The lock was cleared after verifying the two receipts and checking that the publisher had no pending nonce. The successful wallet test used the repaired preview.
 
 ## Reproduce
 

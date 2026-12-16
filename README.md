@@ -9,7 +9,7 @@ A market-session-aware risk engine and price feed for Coinbase tokenized stocks 
 
 **Judge demo** · [Clobell](https://clobell.xyz) · [Public Developer documentation](https://clobell.xyz/developers) · [Public Evidence](https://clobell.xyz/evidence) · [Wallet-free borrowing preview](https://clobell.xyz/vault#preview)
 
-The [public reference Vault](https://clobell.xyz/vault#actions) shows the four transaction fields and Base Sepolia balances. Use Connect Wallet in the header to read balances for your account. Deposit, borrow, repay, and withdraw transactions are restricted to the private Base Sepolia preview. The signed lifecycle on the new frontend is pending verification.
+The public reference Vault shows four transaction fields and Base Sepolia balances. Use Connect Wallet in the header to read balances for your account. Deposit, borrow, repay, and withdraw transactions are restricted to the private Base Sepolia preview. [Public reference Vault](https://clobell.xyz/vault#actions)
 
 Coinbase’s tokenized stocks (TSLAc, NVDAc, AAPLc and more) trade on Base around the clock, but the Chainlink reference feeds they track publish **24/5**. From Friday 20:00 ET to Sunday 20:00 ET, and on exchange holidays, the reference holds its last value. In that window, the only live prices are thin on-chain pools.
 
@@ -40,6 +40,7 @@ The policy registry, borrowing guard, and reference vault are deployed on **Base
 - A first NVDAc report published `PROTECTION` with 0% borrowing: a 1 NVDAc sale quoted 23.93 USDC against a $124.84 reference.
 - The operator [deposited CLNVDT](https://sepolia.basescan.org/tx/0x499bcfaf55d99eb6f34611c7e6d7f87220790f45b11c5363c7a492b43d2b47a8) and [borrowed 0.25 test USDC](https://sepolia.basescan.org/tx/0xf33ace3df004866da98706ef0af60da9e92e5ca33abdc855f2ca0233f8a2e81c) under a newer `CAUTION` report and the published cap. It required no stressed collateral sale. The loan-to-value limit was 3.155315 USDC. A separate read-only call for 0.250001 USDC returned `LiquidityCapExceeded`.
 - The loan was repaid in full ([tx](https://sepolia.basescan.org/tx/0xd391de52dba2db0d9f70390cc0af1eb6e4532ff4544c0dc28ff943294589f2f9)).
+- On December 16, 2026, a connected wallet in the private preview deposited 0.05 CLNVDT, borrowed and repaid 0.25 test USDC, then withdrew the full 0.05 CLNVDT. The final vault position had zero debt and zero deposited collateral. [Confirmed receipts and final balances](evidence/test-results/sepolia-wallet-test-2026-12-16.json)
 - In the separate historical NVDAc comparison, 9.50 USDC was the largest tested candidate that passed the liquidity check. The 12 USDC request failed that check, and the full `PROTECTION` policy blocked both.
 - The registry's runtime bytecode matches a fresh compile of `contracts/src` byte for byte. The other three match in every executable byte; only immutables and the metadata hash differ.
 

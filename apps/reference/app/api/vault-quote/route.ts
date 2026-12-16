@@ -26,6 +26,20 @@ const now=()=>Math.floor(Date.now()/1_000);
 const intents=new Map<string,number>();
 let publishing=false;
 
+async function readPublicationReceipts(hashes: readonly Hex[], validUntil: number) {
+  const reader = createPublicClient({chain:vaultChain,transport:http(process.env.BASE_SEPOLIA_RPC_URL,{timeout:2_000,retryCount:0})});
+  const receipts = new Map<Hex, Awaited<ReturnType<typeof reader.getTransactionReceipt>>>();
+  while (now() < validUntil - 8) {
+    await Promise.all(hashes.filter(hash => !receipts.has(hash)).map(async hash => {
+      const receipt = await reader.getTransactionReceipt({hash}).catch(() => undefined);
+      if (receipt) receipts.set(hash, receipt);
+    }));
+    if (receipts.size === hashes.length) return [...receipts.values()];
+    await new Promise<void>(resolve => setTimeout(resolve, 350));
+  }
+  return null;
+}
+
 export async function POST(request:Request) {
   const deployment=await readVaultConfiguration();
   const key=process.env.CLOBELL_VAULT_PUBLISHER_KEY;
@@ -104,8 +118,11 @@ export async function POST(request:Request) {
     const publication=await wallet.writeContract({...config,functionName:'publish',args:[asset,report],nonce});
     const authorization=await wallet.writeContract({...config,functionName:'publishPosition',
       args:[asset,commitment,report.observedAt,report.validUntil,sourceBlock],nonce:nonce+1});
-    const receipts=await Promise.all([publication,authorization].map(hash=>
-      client.waitForTransactionReceipt({hash,timeout:12_000})));
+    const receipts=await readPublicationReceipts([publication,authorization],observed.operationalExpiry);
+    if (!receipts) {
+      console.warn('Clobell quote receipts unavailable before deadline', {publication,authorization});
+      return response(409,'The publisher receipts could not be confirmed before the quote expired.');
+    }
     if (receipts.some(receipt=>receipt.status!=='success')||observed.operationalExpiry-now()<6)
       return response(409,'The authorization failed or expired before confirmation. Request a new quote.');
     const result:VaultQuote={amountRaw:amount.toString(),collateralValueRaw:value.toString(),
