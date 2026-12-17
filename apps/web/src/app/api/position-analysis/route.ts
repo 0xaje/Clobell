@@ -17,8 +17,8 @@ export async function GET(request: Request) {
   const collateral = readAmount(params.get('collateral'), 8);
   const debt = readAmount(params.get('debt'), 6);
   const borrow = readAmount(params.get('borrow'), 6);
-  if (collateral === null || collateral === 0n || debt === null || borrow === null || borrow === 0n) {
-    return Response.json({ error: 'Enter positive collateral and borrow amounts and debt of zero or more.' }, { status: 400, headers });
+  if (collateral === null || collateral === 0n || collateral > parseUnits('10000', 8) || debt === null || borrow === null || borrow === 0n) {
+    return Response.json({ error: 'Enter up to 10,000 NVDAc in collateral, a positive borrow amount, and debt of zero or more.' }, { status: 400, headers });
   }
   try {
     const result = await analyzeBorrowingPosition(collateral, debt, [formatUnits(borrow, 6)]);

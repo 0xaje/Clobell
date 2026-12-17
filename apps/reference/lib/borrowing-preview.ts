@@ -21,12 +21,16 @@ type PositionScenario = Pick<typeof scenario, 'ltvBps' | 'declineBps' | 'liquida
 export class BorrowingEvidenceUnavailable extends Error {}
 
 async function collectBorrowingCases(settings: PositionScenario, block?: bigint) {
-  const market = await getMarketSnapshot(settings.collateral, block);
+  const market = await getMarketSnapshot(settings.collateral, block, false);
   const {network, token, reference, usdc, pool, sequencer} = market;
   if (reference.ageSeconds != null && reference.ageSeconds > SETTINGS.maxAgeSeconds) {
     throw new BorrowingEvidenceUnavailable(`The NVDAc reference is older than the ${SETTINGS.maxAgeSeconds / 60}-minute borrowing limit. Last update ${reference.observedAt}.`);
   }
-  if ([network, token, reference, usdc, pool, sequencer].some(source => source.status !== 'available') ||
+  const failed = Object.entries({ 'Base block': network, 'NVDAc token': token, 'NVDAc reference': reference,
+    'USDC reference': usdc, 'Aerodrome pool': pool, 'Base sequencer': sequencer })
+    .filter(([, source]) => source.status !== 'available').map(([name, source]) => `${name} (${source.status})`);
+  if (failed.length) throw new BorrowingEvidenceUnavailable(`Market observations could not be verified for ${failed.join(', ')}.`);
+  if (
       token.data?.decimals !== 8 || !reference.data || !usdc.data || !pool.data || !network.data ||
       !sequencer.data?.up || reference.ageSeconds == null || reference.ageSeconds > SETTINGS.maxAgeSeconds ||
       Date.parse(network.data.blockTimestamp) / 1000 - Number(sequencer.data.recoveryAtSeconds) < 3600) {
@@ -60,8 +64,9 @@ async function collectBorrowingCases(settings: PositionScenario, block?: bigint)
     const sale = ceil(repayment * BigInt(10000 + settings.bonusBps) * SCALE * 10n**18n,
       BPS * stressedUsdc * 10n**6n);
     const saleAmount = formatUnits(sale, 8);
-    const quote = (await getMarketSnapshot(saleAmount, quoteBlock)).quote;
-    const output = quote.status === 'available' && quote.blockHash === network.blockHash &&
+    const quote = sale > collateral ? null :
+      sale === collateral ? market.quote : (await getMarketSnapshot(saleAmount, quoteBlock)).quote;
+    const output = quote?.status === 'available' && quote.blockHash === network.blockHash &&
       quote.data?.amountInRaw === sale.toString() ? BigInt(quote.data.amountOutRaw) : null;
     const spotUsdc = parseUnits(pool.data!.spotUsdcPerToken, 18);
     const spotValue = toUsdc(sale, spotUsdc);
@@ -130,7 +135,10 @@ export function borrowingRejections(input: {
   const reasons: string[] = [];
   if (input.amount <= 0n || input.amount > input.conventional) reasons.push('Exceeds the conventional collateral limit.');
   if (!input.stressedLiquidatable) return reasons;
-  if (input.sale > input.collateral) reasons.push('Stressed liquidation requires more collateral than the position holds.');
+  if (input.sale > input.collateral) {
+    reasons.push('Stressed liquidation requires more collateral than the position holds.');
+    return reasons;
+  }
   if (input.output === null || input.output <= 0n || input.discount === null) {
     reasons.push('No valid pinned quotation.');
   } else {
