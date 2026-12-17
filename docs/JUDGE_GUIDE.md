@@ -7,6 +7,8 @@ Use these links to review the demo without GitHub access or a connected wallet. 
 3. Open the public reference Vault to see the balance layout and four action fields. Connecting through the header lets you read your account's balances. Public transaction submission is disabled. [Reference Vault](https://clobell.xyz/vault#actions)
 4. Explore the live risk engine and labelled weekend simulations. [Terminal](https://clobell.xyz/terminal) · [Scenario Lab](https://clobell.xyz/simulator)
 
+The Risk Terminal describes asset-level market conditions. The NVDAc position calculator uses a proposed collateral amount, existing debt and requested borrow to evaluate the position under the private service's policy rules. The calculator returns the conventional limit, liquidity result and policy decision for a specific Base block. The private preview also checks wallet, vault reserve and short-lived onchain authorization before issuing a borrow.
+
 ## What to verify
 
 - The [pinned market evidence](../evidence/market-data/borrowing-preview.json) shows a liquidity pass at 9.50 USDC and a liquidity failure at 12 USDC. The full policy returned `PROTECTION` and blocked borrowing at that snapshot. The [local guard checks](../evidence/test-results/borrowing-preview-local.json) used a permissive test policy to isolate cap enforcement. The preview documents the 50% stress decline, 70% liquidation threshold, 10% bonus, 100% close factor and 20% maximum execution discount.
@@ -31,6 +33,10 @@ Open **Vault**, then choose **Connect Wallet** and switch to Base Sepolia. The p
 Borrowing uses a signed quote request and the same market, liquidity and vault rules demonstrated above. A separate authorized testnet publisher publishes the asset report and position commitment. It uses a small Sepolia gas allowance and holds no borrower funds; the borrower sends their own vault transaction. The report and commitment expire using the original market observation. Stale sources, restricted policy, changed positions and exhausted reserve block borrowing. Repayment and collateral additions use direct vault calls.
 
 During the first borrow attempt, both publisher transactions succeeded onchain, but the quote service failed to confirm them and left a publication lock. The preview was updated to poll both receipts directly within the existing quote deadline. The lock was cleared after verifying the two receipts and checking that the publisher had no pending nonce. The successful wallet test used the repaired preview.
+
+## Lending-team validation
+
+A pilot can use anonymized positions supplied by one lending team. At the same Base block, record each position's collateral, existing debt and proposed borrow, then compare the team's current policy with Clobell's conventional limit, stressed sale and policy decision. Include a request that needs no sale under stress, a request that requires a sale, and a stale-feed case. Review any disagreement with the team before proposing policy changes. Record the inputs, block, configuration and agreed outcomes so the comparison can be repeated.
 
 ## Reproduce
 

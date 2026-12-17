@@ -8,6 +8,7 @@ import registryDeployment from '../../../../evidence/deployments/base-sepolia-re
 import bytecode from '../../../../evidence/source-verification/sepolia-bytecode-match.json';
 import borrowingPreview from '../../../../evidence/market-data/borrowing-preview.json';
 import lifecycleVerification from '../../../../evidence/test-results/sepolia-vault-live-lifecycle.json';
+import walletTest from '../../../../evidence/test-results/sepolia-wallet-test-2026-12-16.json';
 
 export const SEPOLIA_SCAN = 'https://sepolia.basescan.org';
 export const BASE_SCAN = 'https://basescan.org';
@@ -108,6 +109,13 @@ export const FIRST_REPORT = firstReport;
 export const VAULT_RECORD = vaultRecord;
 export const BYTECODE = bytecode;
 export const PREVIEW = borrowingPreview;
+export const WALLET_TEST_FINAL = walletTest.finalState;
+export const WALLET_TEST_STEPS = [
+  { key: 'deposit', title: 'Deposit 0.05 CLNVDT' },
+  { key: 'borrow', title: 'Borrow 0.25 test USDC' },
+  { key: 'repay', title: 'Repay 0.25 test USDC' },
+  { key: 'withdraw', title: 'Withdraw 0.05 CLNVDT' },
+].map(({ key, title }) => ({ title, ...walletTest.steps[key as 'deposit' | 'borrow' | 'repay' | 'withdraw'].receipt }));
 
 export const RECORD_FILES = [
   { name: 'base-sepolia-vault.json', what: 'Vault deployment, deposit, borrow, repay and the read-only rejection, with before/after state', data: vaultRecord },
@@ -116,6 +124,7 @@ export const RECORD_FILES = [
   { name: 'sepolia-bytecode-match.json', what: 'Deployed runtime bytecode compared with a fresh local compile', data: bytecode },
   { name: 'borrowing-preview.json', what: 'Pinned Base mainnet observations and quotes for the borrowing preview', data: borrowingPreview },
   { name: 'sepolia-vault-live-lifecycle.json', what: 'Independent re-check of the lifecycle receipts and balances', data: lifecycleVerification },
+  { name: 'sepolia-wallet-test-2026-12-16.json', what: 'December 16 browser-wallet test receipts, publisher authorization and final balances', data: walletTest },
 ];
 
 export const evidenceRecordUrl = (name: string) => `/evidence/records/${name}`;

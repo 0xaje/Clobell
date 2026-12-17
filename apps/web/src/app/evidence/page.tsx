@@ -17,6 +17,10 @@ import {
   evidenceRecordUrl,
   short,
   txUrl,
+  WALLET_TEST_FINAL,
+  WALLET_TEST_STEPS,
+  clnvdt,
+  usdc,
   type LiveRegistry,
   type PolicyState,
 } from '@/lib/evidence';
@@ -187,6 +191,26 @@ export default async function EvidencePage() {
           <div className="mt-10">
             <Live r={live} />
           </div>
+        </section>
+
+        <section id="wallet-test" className="scroll-mt-28">
+          <SectionHeading
+            title="One wallet completed all four steps"
+            lede="On December 16, 2026, after the competition submission, a connected browser wallet deposited, borrowed, repaid and withdrew using the private Base Sepolia preview."
+          />
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {WALLET_TEST_STEPS.map(step => (
+              <li key={step.transactionHash} className="panel-solid p-4">
+                <p className="font-medium">{step.title}</p>
+                <p className="mt-1 text-sm text-muted">Block {Number(step.blockNumber).toLocaleString('en-US')}</p>
+                <p className="mt-2"><Ext href={txUrl(step.transactionHash)} mono={false}>View receipt</Ext></p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm text-muted">
+            At block {Number(WALLET_TEST_FINAL.block).toLocaleString('en-US')}, the wallet position held {clnvdt(WALLET_TEST_FINAL.position[0])} CLNVDT and owed {usdc(WALLET_TEST_FINAL.position[1])} test USDC.
+          </p>
+          <p className="mt-2 text-sm"><Link className="link-underline" href={evidenceRecordUrl('sepolia-wallet-test-2026-12-16.json')}>Download the wallet test record</Link></p>
         </section>
 
         <section id="lifecycle" className="scroll-mt-28">
