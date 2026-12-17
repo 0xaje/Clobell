@@ -21,10 +21,11 @@ export async function GET(request: Request) {
     return Response.json({ error: 'Enter up to 10,000 NVDAc in collateral, a positive borrow amount, and debt of zero or more.' }, { status: 400, headers });
   }
   try {
-    const result = await analyzeBorrowingPosition(collateral, debt, [formatUnits(borrow, 6)]);
+    const result = await analyzeBorrowingPosition(collateral, debt, [formatUnits(borrow, 6)], { allowPublicFailover: true });
     const [candidate] = result.candidates;
     return Response.json({
       block: result.market.network.blockNumber,
+      source: result.market.network.source,
       observedAt: result.observedAt,
       expiresAt: result.operationalExpiry,
       observationsCurrent: result.observationsCurrent,

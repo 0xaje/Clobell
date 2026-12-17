@@ -20,8 +20,9 @@ type PositionScenario = Pick<typeof scenario, 'ltvBps' | 'declineBps' | 'liquida
 
 export class BorrowingEvidenceUnavailable extends Error {}
 
-async function collectBorrowingCases(settings: PositionScenario, block?: bigint) {
-  const market = await getMarketSnapshot(settings.collateral, block, false);
+async function collectBorrowingCases(settings: PositionScenario, block?: bigint, allowPublicFailover = false) {
+  const marketOptions = { includeIssuerMetadata: false, allowPublicFailover };
+  const market = await getMarketSnapshot(settings.collateral, block, marketOptions);
   const {network, token, reference, usdc, pool, sequencer} = market;
   if (reference.ageSeconds != null && reference.ageSeconds > SETTINGS.maxAgeSeconds) {
     throw new BorrowingEvidenceUnavailable(`The NVDAc reference is older than the ${SETTINGS.maxAgeSeconds / 60}-minute borrowing limit. Last update ${reference.observedAt}.`);
@@ -65,7 +66,7 @@ async function collectBorrowingCases(settings: PositionScenario, block?: bigint)
       BPS * stressedUsdc * 10n**6n);
     const saleAmount = formatUnits(sale, 8);
     const quote = sale > collateral ? null :
-      sale === collateral ? market.quote : (await getMarketSnapshot(saleAmount, quoteBlock)).quote;
+      sale === collateral ? market.quote : (await getMarketSnapshot(saleAmount, quoteBlock, marketOptions)).quote;
     const output = quote?.status === 'available' && quote.blockHash === network.blockHash &&
       quote.data?.amountInRaw === sale.toString() ? BigInt(quote.data.amountOutRaw) : null;
     const spotUsdc = parseUnits(pool.data!.spotUsdcPerToken, 18);
@@ -90,7 +91,7 @@ export async function collectBorrowingEvidence(block: bigint) {
 }
 
 export async function analyzeBorrowingPosition(
-  collateralRaw: bigint, debtRaw: bigint, requests: readonly string[]
+  collateralRaw: bigint, debtRaw: bigint, requests: readonly string[], { allowPublicFailover = false } = {},
 ) {
   const amountPattern = /^(?:0|[1-9][0-9]{0,31})(?:\.[0-9]{1,6})?$/;
   const max = (1n << 128n) - 1n;
@@ -100,7 +101,7 @@ export async function analyzeBorrowingPosition(
         parseUnits(request, 6) > max)) throw new Error('Invalid position or requested borrowing amounts.');
   const result = await collectBorrowingCases({
     ...scenario, collateral: formatUnits(collateralRaw, 8), debt: formatUnits(debtRaw, 6), requests
-  });
+  }, undefined, allowPublicFailover);
   const now = Math.floor(Date.now() / 1000);
   const assessment = assessSnapshot(result.market, now);
   const observedAt = Math.floor(Date.parse(result.market.network.data!.blockTimestamp) / 1000);
