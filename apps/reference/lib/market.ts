@@ -1,4 +1,5 @@
 import { createPublicClient, formatUnits, http, parseAbi, parseUnits, type Address } from 'viem';
+import { base } from 'viem/chains';
 import type { SourceObservation, MarketSnapshot, FeedData, TokenData, PoolData, QuoteData } from './market-types';
 
 export const ADDRESSES = {
@@ -25,10 +26,17 @@ export function validateAmount(amount:string):bigint {
   if(raw<1n || raw>10000n*100000000n) throw new Error('Amount must be between 0.00000001 and 10000 NVDAc.');
   return raw;
 }
-export async function getMarketSnapshot(amount='1', pinnedBlock?:bigint):Promise<MarketSnapshot> {
+export async function getMarketSnapshot(amount='1', pinnedBlock?:bigint, includeIssuerMetadata = true):Promise<MarketSnapshot> {
   const amountRaw=validateAmount(amount);
   const retrievedAt=new Date().toISOString();
-  const client=createPublicClient({transport:http(process.env.BASE_RPC_URL || 'https://mainnet.base.org',{timeout:8000,retryCount:1,retryDelay:250})});
+  const client=createPublicClient({
+    chain: base,
+    // These reads target the same block. Aggregate them before sending to the RPC.
+    batch: { multicall: true },
+    transport: http(process.env.BASE_RPC_URL || base.rpcUrls.default.http[0], {
+      timeout: 4500, retryCount: 1, retryDelay: 250,
+    }),
+  });
   let blockNumber:bigint|undefined; let blockHash:string|undefined; let blockTime:bigint|undefined;
   const source='Base mainnet RPC (eth_call pinned to block)';
   const empty=<T>(name:string,address?:string,maxAgeSeconds=120):SourceObservation<T>=>({status:'unavailable',source:name,address,chainId:8453,retrievedAt,maxAgeSeconds,data:null});
@@ -38,7 +46,9 @@ export async function getMarketSnapshot(amount='1', pinnedBlock?:bigint):Promise
     return {...obs,data,blockNumber:blockNumber?.toString(),blockHash,observedAt:observed===undefined?undefined:iso(observed),ageSeconds:age,status:age===undefined||age < -5?'unavailable':age>obs.maxAgeSeconds?'stale':'available'};
   }
   const safe=async<T>(obs:SourceObservation<T>,fn:()=>Promise<SourceObservation<T>>):Promise<SourceObservation<T>>=>{try{return await fn();}catch{return {...obs,error:'Source query or validation failed; no substitute data used.'};}};
-  const issuerTask=pinnedBlock!==undefined ? Promise.resolve({...result.issuerApi,error:'HTTP metadata is not historically pinned.'}) : safe(result.issuerApi,async()=>{
+  const issuerTask=pinnedBlock!==undefined || !includeIssuerMetadata
+    ? Promise.resolve({...result.issuerApi,error:pinnedBlock!==undefined ? 'HTTP metadata is not historically pinned.' : 'Issuer HTTP metadata was skipped for the policy calculation.'})
+    : safe(result.issuerApi,async()=>{
     const response=await fetch(result.issuerApi.source,{signal:AbortSignal.timeout(6000),cache:'no-store'});
     if(!response.ok)throw new Error('Issuer API unavailable');
     const json=await response.json() as {tokens?:Record<string,unknown>[]};
@@ -48,7 +58,7 @@ export async function getMarketSnapshot(amount='1', pinnedBlock?:bigint):Promise
   });
   try {
     if(await client.getChainId()!==8453)throw new Error('Wrong chain');
-    const block=await client.getBlock(pinnedBlock===undefined ? {} : {blockNumber:pinnedBlock});
+    const block=await client.getBlock(pinnedBlock===undefined ? {blockTag:'latest'} : {blockNumber:pinnedBlock});
     blockNumber=block.number;blockHash=block.hash;blockTime=block.timestamp;
     result.network=fill(result.network,{blockNumber:block.number.toString(),blockHash:block.hash,blockTimestamp:iso(block.timestamp)});
   }catch{result.network.error='Base chain identity or block query unavailable.';result.issuerApi=await issuerTask;return result;}

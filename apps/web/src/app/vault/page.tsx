@@ -6,7 +6,10 @@ import { PageHero } from '@/components/page-hero';
 import { Container, SectionHeading, Tag } from '@/components/ui';
 import { BorrowingPreview } from '@/components/vault/borrowing-preview';
 import { PositionSandbox } from '@/components/vault/position-sandbox';
+import { PositionCalculator } from '@/components/vault/position-calculator';
 import { ReferenceVaultReadOnly } from '@/components/vault/reference-vault-read-only';
+import { ReferenceVault } from '@/components/vault/reference-vault';
+import { referencePreviewBorrower, referenceQuoteReady } from '@/lib/reference-vault-preview';
 import { VaultLive } from '@/components/vault/vault-live';
 import { getDeployment } from '@/lib/deployments';
 import { highlight } from '@/lib/highlight';
@@ -48,6 +51,7 @@ canWithdraw = actions & ALLOW_WITHDRAW != 0;   // bit 1
 export default async function VaultPage() {
   const d = getDeployment();
   const reference = VAULT_RECORD.deployment;
+  const previewBorrower = referenceQuoteReady() ? referencePreviewBorrower() : null;
   const code = await highlight(POLICY, 'solidity');
   return (
     <>
@@ -66,6 +70,7 @@ export default async function VaultPage() {
           <Tag>Demo tokens only · no value</Tag>
           <Tag>Not audited</Tag>
         </div>
+        <Link href="/vault#calculator" className="link-underline mt-4 inline-block text-sm">Try the NVDAc position calculator</Link>
       </PageHero>
 
       <Container className="space-y-20">
@@ -85,9 +90,22 @@ export default async function VaultPage() {
         <section id="actions" aria-labelledby="reference-vault-title" className="scroll-mt-28">
           <h2 id="reference-vault-title" className="font-display text-huge font-semibold tracking-tight text-balance">Base Sepolia reference vault</h2>
           <p id="reference-vault-status" className="mt-4 max-w-prose text-muted">
-            View CLNVDT collateral and test USDC balances. Transaction submission is restricted to the private preview.
+            {previewBorrower ? 'Restricted Base Sepolia test with CLNVDT collateral and test USDC.' : 'View CLNVDT collateral and test USDC balances. Transaction submission is restricted to the private preview.'}
           </p>
-          <ReferenceVaultReadOnly vault={reference.vault as Address} collateral={reference.collateral as Address} settlement={reference.settlement as Address} />
+          {previewBorrower ? (
+            <div className="mt-8">
+              <ReferenceVault deployment={{
+                vault: reference.vault as Address, collateral: reference.collateral as Address,
+                settlement: reference.settlement as Address, registry: reference.registry as Address,
+                consumer: reference.consumer as Address,
+              }} allowedBorrower={previewBorrower} quoteReady />
+            </div>
+          ) : <ReferenceVaultReadOnly vault={reference.vault as Address} collateral={reference.collateral as Address} settlement={reference.settlement as Address} />}
+        </section>
+
+        <section id="calculator" className="scroll-mt-28">
+          <SectionHeading title="Evaluate an NVDAc position" lede="Use current Base market data to check a hypothetical position and borrow amount. This read-only calculation requires no wallet and authorizes no transaction." />
+          <PositionCalculator />
         </section>
 
         <section id="preview" className="scroll-mt-28">

@@ -39,7 +39,7 @@ The Sepolia reference vault and its single-operator proof contract passed the lo
 
 The retried Hatchway deployment confirmed at block 70335392. A deposit of 0.05 CLNVDT confirmed at block 70336168, and the vault received 0.50 test USDC for borrowing. The [vault evidence file](../evidence/transactions/base-sepolia-vault.json) records these actual events.
 
-The public Vault page connects browser wallets, reads their own Base Sepolia positions, and requests wallet approval for each transaction. A separate registry publisher has a small testnet gas allowance for genuine market and position authorizations. The borrowing preflight blocks when the NVDAc reference exceeds its one-hour freshness limit. Repayment and withdrawals use the existing vault rules.
+The public Vault page reads wallet positions on Base Sepolia. The restricted preview requests wallet approval for transaction writes and uses a separate registry publisher for market and position authorizations. Borrowing preflight blocks when the NVDAc reference exceeds its one-hour freshness limit. The December 16 post-submission wallet test confirmed deposit, borrow, repayment and withdrawal. [Wallet test receipts](../evidence/test-results/sepolia-wallet-test-2026-12-16.json)
 
 ## Confirmed Base Sepolia borrowing and repayment
 
