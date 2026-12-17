@@ -76,7 +76,16 @@ async function readMarketSnapshot(
   });
   try {
     if(await client.getChainId()!==8453)throw new Error('Wrong chain');
-    const block=await client.getBlock(pinnedBlock===undefined ? {blockTag:'latest'} : {blockNumber:pinnedBlock});
+    let block=await client.getBlock(pinnedBlock===undefined ? {blockTag:'latest'} : {blockNumber:pinnedBlock});
+    if (bounded && pinnedBlock === undefined) {
+      const now = BigInt(Math.floor(Date.now() / 1000));
+      // Some Base RPC heads are slightly ahead of the request clock.
+      // Read an earlier block rather than treating future-dated evidence as current.
+      if (block.timestamp > now && block.timestamp <= now + 5n && block.number > 30n) {
+        block = await client.getBlock({ blockNumber: block.number - 30n });
+      }
+      if (block.timestamp > BigInt(Math.floor(Date.now() / 1000))) throw new Error('Base head is ahead of the request clock.');
+    }
     blockNumber=block.number;blockHash=block.hash;blockTime=block.timestamp;
     result.network=fill(result.network,{blockNumber:block.number.toString(),blockHash:block.hash,blockTimestamp:iso(block.timestamp)});
   }catch{result.network.error='Base chain identity or block query unavailable.';result.issuerApi=await issuerTask;return result;}
