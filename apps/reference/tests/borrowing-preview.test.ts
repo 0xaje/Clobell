@@ -33,7 +33,7 @@ it('skips the stressed-sale RPC quote when pinned candidates require no sale', a
   try {
     const block = BigInt(snapshot.network.blockNumber!);
     const result = await collectBorrowingEvidence(block);
-    expect(fetchSnapshot).toHaveBeenCalledExactlyOnceWith('0.22',block,false);
+    expect(fetchSnapshot).toHaveBeenCalledExactlyOnceWith('0.22', block, { includeIssuerMetadata: false, allowPublicFailover: false });
     expect(result.candidates).toHaveLength(2);
     for (const candidate of result.candidates) {
       expect(candidate).toMatchObject({passes:true,saleAmount:'0',quote:null,discount:null});
@@ -49,7 +49,7 @@ it('rejects a sale greater than the collateral without making an out-of-range qu
   const fetchSnapshot = vi.spyOn(market, 'getMarketSnapshot').mockResolvedValue(snapshot);
   try {
     const result = await analyzeBorrowingPosition(5000000n, 0n, ['1000000']);
-    expect(fetchSnapshot).toHaveBeenCalledExactlyOnceWith('0.05', undefined, false);
+    expect(fetchSnapshot).toHaveBeenCalledExactlyOnceWith('0.05', undefined, { includeIssuerMetadata: false, allowPublicFailover: false });
     expect(result.candidates[0]).toMatchObject({ passes: false, quote: null });
     expect(result.capRaw).toBe('0');
   } finally {

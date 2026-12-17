@@ -26,19 +26,37 @@ export function validateAmount(amount:string):bigint {
   if(raw<1n || raw>10000n*100000000n) throw new Error('Amount must be between 0.00000001 and 10000 NVDAc.');
   return raw;
 }
-export async function getMarketSnapshot(amount='1', pinnedBlock?:bigint, includeIssuerMetadata = true):Promise<MarketSnapshot> {
+export async function getMarketSnapshot(
+  amount = '1', pinnedBlock?: bigint, { includeIssuerMetadata = true, allowPublicFailover = false } = {},
+): Promise<MarketSnapshot> {
+  const primary = process.env.BASE_RPC_URL || base.rpcUrls.default.http[0];
+  const snapshot = await readMarketSnapshot(amount, pinnedBlock, includeIssuerMetadata, primary, 'Base mainnet RPC', allowPublicFailover);
+  if (!allowPublicFailover) return snapshot;
+  const sources = [snapshot.network, snapshot.token, snapshot.reference, snapshot.usdc, snapshot.pool, snapshot.sequencer, snapshot.quote];
+  if (snapshot.network.status === 'available' && !sources.some(source => source.status === 'unavailable')) return snapshot;
+
+  const alternate = 'https://base.drpc.org';
+  if (primary === alternate) return snapshot;
+  return readMarketSnapshot(amount, pinnedBlock, includeIssuerMetadata, alternate, 'dRPC Base mainnet', true);
+}
+
+async function readMarketSnapshot(
+  amount: string, pinnedBlock: bigint | undefined, includeIssuerMetadata: boolean,
+  rpcUrl: string, provider: string, bounded: boolean,
+): Promise<MarketSnapshot> {
   const amountRaw=validateAmount(amount);
   const retrievedAt=new Date().toISOString();
   const client=createPublicClient({
     chain: base,
     // These reads target the same block. Aggregate them before sending to the RPC.
     batch: { multicall: true },
-    transport: http(process.env.BASE_RPC_URL || base.rpcUrls.default.http[0], {
-      timeout: 4500, retryCount: 1, retryDelay: 250,
+    transport: http(rpcUrl, {
+      timeout: 4500, retryCount: bounded ? 0 : 1, retryDelay: 250,
+      fetchOptions: bounded ? { signal: AbortSignal.timeout(5000) } : undefined,
     }),
   });
   let blockNumber:bigint|undefined; let blockHash:string|undefined; let blockTime:bigint|undefined;
-  const source='Base mainnet RPC (eth_call pinned to block)';
+  const source=`${provider} (eth_call pinned to block)`;
   const empty=<T>(name:string,address?:string,maxAgeSeconds=120):SourceObservation<T>=>({status:'unavailable',source:name,address,chainId:8453,retrievedAt,maxAgeSeconds,data:null});
   const result:MarketSnapshot={asset:'NVDAc',chainId:8453,requestedAmount:formatUnits(amountRaw,8),retrievedAt,network:empty(source),token:empty(source,ADDRESSES.token),reference:empty('Chainlink Coinbase NVDA 24/5',ADDRESSES.reference,86400),usdc:empty('Chainlink USDC / USD',ADDRESSES.usdcFeed,86400),pool:empty('Aerodrome Slipstream Gauges V3',ADDRESSES.pool),quote:empty('Aerodrome Slipstream V3 Quoter eth_call',ADDRESSES.quoter,30),issuerApi:empty('https://api.coinbase.com/v1/tokenized-stocks?page_size=500',undefined,86400),sequencer:empty('Chainlink Base sequencer uptime',ADDRESSES.sequencer),session:{state:'UNKNOWN',reason:'An authoritative exchange calendar is not yet integrated. No calendar-based healthy state is inferred.'},limitations:['Single verified pool, not an aggregate best-execution route.','Quote includes pool trading fee and price impact, excludes gas and MEV, and is not guaranteed execution.','24/5 NAV already includes the issuer multiplier; do not multiply it again.','Read-only public data does not establish a partnership or issuer creditworthiness.','Authoritative market-session calendar is not yet verified; session remains UNKNOWN.']};
   function fill<T>(obs:SourceObservation<T>,data:T,observed=blockTime):SourceObservation<T>{

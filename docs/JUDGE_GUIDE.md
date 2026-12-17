@@ -9,7 +9,7 @@ Use these links to review the demo without GitHub access or a connected wallet. 
 
 The Risk Terminal describes asset-level market conditions. The NVDAc position calculator uses a proposed collateral amount, existing debt and requested borrow to evaluate the position under the private service's policy rules. The calculator returns the conventional limit, liquidity result and policy decision for a specific Base block. The private preview also checks wallet, vault reserve and short-lived onchain authorization before issuing a borrow.
 
-The calculator batches contract reads at the same Base block and skips optional issuer HTTP metadata during the calculation. If a required source fails validation or the NVDAc reference is more than 60 minutes old, it reports the unavailable source or last update. The historical comparison remains available with its original block and policy decision.
+The calculator batches contract reads at the same Base block and skips optional issuer HTTP metadata. If the primary RPC cannot supply a complete snapshot, the public calculator can retry the snapshot through dRPC and reports which provider supplied the data. Stressed-sale quotes must still match the original block hash. If a required source remains unavailable or the NVDAc reference is more than 60 minutes old, the calculator reports the unavailable source or last update. The historical comparison remains available with its original block and policy decision.
 
 ## What to verify
 
